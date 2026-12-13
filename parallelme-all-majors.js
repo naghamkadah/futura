@@ -1,73 +1,1380 @@
-/* ParallelMe AI — Comprehensive major details for the eight majors in the journey.
- * This script loads after the existing inline journey code. Does not alter the intro or video.
- * Tuition estimates are illustrative and are NOT institution quotes. */
-(function(){
-'use strict';
-const DATA={"cs":{"ar":{"about":"دراسة كيف تُبنى البرامج والأنظمة، وكيف تُحل المشاكل باستخدام الخوارزميات والرياضيات والتفكير المنطقي.","subjects":["مبادئ البرمجة وهياكل البيانات","الخوارزميات والرياضيات المتقطعة","قواعد البيانات وأنظمة التشغيل","هندسة البرمجيات ومشاريع الفريق"],"day":"محاضرة في الخوارزميات، تمرين برمجة، فحص أخطاء في مشروع جماعي، وتسليم واجب.","jobs":["مطوّر/ة برمجيات","مهندس/ة فحص وجودة برمجيات","مطور/ة نظم خلفية أو واجهات","أدوار بيانات بعد اكتساب مهارات مناسبة"],"workday":"مراجعة طلبات المنتج، كتابة واختبار كود، مراجعة تغييرات الزملاء ومتابعة الأعطال.","challenge":"رياضيات ومنطق، مشاريع مستمرة، وتغيّر الأدوات بسرعة. الحصول على أول وظيفة يحتاج مهارات ومشاريع، ولا يوجد ضمان توظيف.","admission":"متطلبات الرياضيات واللغة والقبول تتغير حسب الجامعة والمسار؛ افحص صفحة القبول الرسمية للبرنامج المحدد."},"he":{"about":"לומדים לבנות תוכנה ומערכות ולפתור בעיות באמצעות אלגוריתמים, מתמטיקה וחשיבה לוגית.","subjects":["מבוא לתכנות ומבני נתונים","אלגוריתמים ומתמטיקה בדידה","מסדי נתונים ומערכות הפעלה","הנדסת תוכנה ופרויקטים בצוות"],"day":"הרצאה באלגוריתמים, תרגול תכנות, איתור באגים בפרויקט צוות והגשת מטלה.","jobs":["פיתוח תוכנה","בדיקות תוכנה ואוטומציה","פיתוח צד שרת או ממשקים","תפקידי דאטה עם הכשרה מתאימה"],"workday":"סקירת משימות, כתיבה ובדיקה של קוד, code review ופתרון תקלות.","challenge":"עומס מתמטי, למידה מתמשכת וטכנולוגיות משתנות. תואר אינו מבטיח משרה ראשונה.","admission":"דרישות המתמטיקה, השפה והקבלה שונות בין מוסדות ומסלולים; יש לבדוק את אתר התוכנית."},"en":{"about":"Learn to design software systems and solve problems through algorithms, mathematics and logical reasoning.","subjects":["Programming and data structures","Algorithms and discrete mathematics","Databases and operating systems","Software engineering and team projects"],"day":"An algorithms lecture, coding lab, debugging a team project, and a graded assignment.","jobs":["Software developer","Software QA and test automation","Backend or frontend developer","Data roles with additional skills"],"workday":"Review product tasks, write and test code, review colleagues’ changes and fix defects.","challenge":"Mathematical workload and continual learning. The degree alone does not guarantee an entry-level job.","admission":"Math, language and admissions requirements vary across institutions and tracks; consult the official program page."}},"psych":{"ar":{"about":"دراسة السلوك والعمليات النفسية والبحث العلمي. اللقب الأول لا يمنح وحده ترخيص علاج نفسي.","subjects":["علم النفس التطوري والاجتماعي والمعرفي","إحصاء وطرق البحث","علم النفس البيولوجي","قراءة أبحاث ومشاريع بحثية"],"day":"محاضرة عن السلوك، تحليل نتائج دراسة، قراءة مقال علمي وعرض مشروع بحث.","jobs":["مساعد/ة بحث بعد استيفاء المتطلبات","موارد بشرية واستقطاب","خدمات اجتماعية أو تربوية مساندة بحسب شروط الوظيفة"],"workday":"جمع بيانات بحثية، مقابلات ضمن الصلاحيات، إعداد تقرير أو تنسيق مبادرة في مؤسسة.","challenge":"العمل كأخصائي/ة نفسية مرخّص/ة يتطلب دراسة وتأهيلًا إضافيًا وفق شروط التسجيل والترخيص؛ لقب أول لا يكفي.","admission":"شروط البجروت/السيخومتري واللغة ومعدلات القبول مختلفة، والتخصصات العلاجية اللاحقة لها شروط منفصلة."},"he":{"about":"חקר התנהגות ותהליכים נפשיים בשיטות מדעיות. תואר ראשון כשלעצמו אינו מסמיך לטיפול פסיכולוגי.","subjects":["פסיכולוגיה התפתחותית, חברתית וקוגניטיבית","סטטיסטיקה ושיטות מחקר","פסיכוביולוגיה","קריאת מאמרים ועבודות מחקר"],"day":"הרצאה על התנהגות, ניתוח נתוני מחקר, קריאת מאמר והצגת פרויקט.","jobs":["עוזר/ת מחקר בהתאם לתנאי התפקיד","גיוס ומשאבי אנוש","תפקידי סיוע בחינוך ובקהילה לפי דרישות התפקיד"],"workday":"איסוף נתונים, ראיונות במסגרת סמכות התפקיד, כתיבת דוח ותיאום פעילות.","challenge":"כדי לעסוק בפסיכולוגיה טיפולית נדרשים לימודים והכשרה נוספים ורישוי בהתאם לדין; תואר ראשון אינו מספיק.","admission":"תנאי הבגרות, הפסיכומטרי והשפה משתנים; לתארים טיפוליים מתקדמים תנאי קבלה נפרדים."},"en":{"about":"A scientific study of behavior and mental processes. A bachelor’s degree alone does not qualify someone to practise as a clinical psychologist.","subjects":["Developmental, social and cognitive psychology","Statistics and research methods","Biological psychology","Research reading and projects"],"day":"A behavioral science lecture, data analysis, a journal article and a group research presentation.","jobs":["Research assistant subject to role criteria","Recruitment and HR","Support roles in education or community services, as qualified"],"workday":"Collect research data, conduct role-appropriate interviews, prepare reports or coordinate programs.","challenge":"Clinical practice requires further education, supervised training and applicable registration/licensing. A BA alone is insufficient.","admission":"Entry thresholds and language requirements vary; advanced clinical programs have separate admission requirements."}},"data":{"ar":{"about":"جمع وتنظيف وتحليل البيانات وبناء نماذج تساعد المؤسسات تفهم الواقع وتتخذ قرارات.","subjects":["احتمالات وإحصاء","برمجة Python أو R وقواعد بيانات","تعلم آلة وتحليل بيانات","عرض بيانات ومشاريع تطبيقية"],"day":"محاضرة إحصاء، تنظيف ملف بيانات، اختبار نموذج وشرح النتائج أمام فريق.","jobs":["محلل/ة بيانات","محلل/ة ذكاء أعمال BI","مساعد/ة في علم البيانات","تطوير تقارير ولوحات معلومات"],"workday":"تحديد سؤال تجاري، استخراج بيانات، فحص جودتها وإنتاج لوحة مؤشرات وتوصيات.","challenge":"رياضيات وبرمجة وتفسير النتائج بشكل مسؤول؛ مسميات العمل تختلف والخبرة العملية مهمة.","admission":"متطلبات الرياضيات والإنجليزية وطرق القبول تختلف؛ بعض الجامعات تتيح مسارات قبول بديلة."},"he":{"about":"איסוף, ניקוי וניתוח נתונים ובניית מודלים לקבלת החלטות מבוססות מידע.","subjects":["הסתברות וסטטיסטיקה","תכנות Python או R ומסדי נתונים","למידת מכונה וניתוח נתונים","הדמיית נתונים ופרויקטים יישומיים"],"day":"שיעור בסטטיסטיקה, ניקוי קובץ, בדיקת מודל והצגת ממצאים לצוות.","jobs":["אנליסט/ית נתונים","אנליסט/ית BI","תפקידי דאטה התחלתיים","פיתוח דוחות ודשבורדים"],"workday":"מגדירים שאלה עסקית, שולפים נתונים, מבקרים איכות, מציגים מדדים ומסקנות.","challenge":"נדרשים מתמטיקה, קוד ופרשנות אחראית. ניסיון בפרויקטים חשוב לשוק העבודה.","admission":"דרישות מתמטיקה, אנגלית ותנאי קבלה משתנים; בחלק מהמוסדות מסלולים חלופיים."},"en":{"about":"Collect, clean and analyze data, build models and help organizations make evidence-based decisions.","subjects":["Probability and statistics","Python or R and databases","Machine learning and data analysis","Data visualization and applied projects"],"day":"A statistics class, cleaning a dataset, testing a model and explaining findings to teammates.","jobs":["Data analyst","Business intelligence analyst","Junior data science roles","Reporting and dashboard developer"],"workday":"Define a question, retrieve and validate data, build dashboards and communicate recommendations.","challenge":"Substantial maths and coding; interpreting results responsibly and building practical projects matters.","admission":"Math, English and entry requirements differ by institution; alternative admission routes may exist."}},"nursing":{"ar":{"about":"دراسة العلوم الصحية ورعاية المرضى، تجمع بين الدراسة النظرية والتطبيق السريري، مع شروط تسجيل وترخيص مهني.","subjects":["تشريح وفسيولوجيا وأدوية","أسس التمريض وسلامة المريض","تدريب سريري في أقسام مختلفة","تواصل مهني وأخلاقيات وممارسة مبنية على الأدلة"],"day":"درس عن رعاية المرضى، محاكاة مهارات، ثم تدريب سريري تحت إشراف حسب مرحلة الدراسة.","jobs":["ممرض/ة مؤهل/ة بعد اجتياز شروط الترخيص","أقسام مستشفيات وعيادات","رعاية مجتمع وتخصصات مهنية إضافية"],"workday":"استلام مناوبة، متابعة حالة المرضى، إعطاء رعاية ضمن الصلاحيات، وتوثيق وتسليم المناوبة.","challenge":"مناوبات، ضغط ومسؤولية كبيرة. ممارسة المهنة مرتبطة بشروط التسجيل/الامتحانات والتأهيل.","admission":"القبول قد يشمل متطلبات أكاديمية ولغوية وصحية؛ التدريب السريري والترخيص يخضعان للشروط الرسمية."},"he":{"about":"לימודי מדעי הבריאות וטיפול באנשים, המשלבים לימוד עיוני עם התנסות קלינית ודרישות רישום ורישוי.","subjects":["אנטומיה, פיזיולוגיה ופרמקולוגיה","יסודות האחיוּת ובטיחות מטופל","התנסויות קליניות במסגרות שונות","תקשורת טיפולית ואתיקה מקצועית"],"day":"שיעור בטיפול, סימולציה של מיומנויות ולאחר מכן התנסות קלינית מודרכת בהתאם לשלב הלימודים.","jobs":["אח/ות מוסמך/ת לאחר עמידה בדרישות הרישוי","מחלקות בתי חולים ומרפאות","שירותי קהילה והתמחויות נוספות"],"workday":"קבלת משמרת, מעקב אחר מטופלים, טיפול במסגרת סמכות ותיעוד ומסירת משמרת.","challenge":"משמרות, לחץ ואחריות. העיסוק מחייב עמידה בדרישות ההסמכה והרישוי.","admission":"ייתכנו תנאים אקדמיים, לשוניים ובריאותיים; ההתנסות והרישוי כפופים לדרישות רשמיות."},"en":{"about":"Health sciences and patient care combining classroom learning with clinical placements, subject to professional registration and licensing.","subjects":["Anatomy, physiology and pharmacology","Fundamentals of nursing and patient safety","Supervised clinical placements","Therapeutic communication and professional ethics"],"day":"Clinical theory, skills simulation and a supervised placement appropriate to the year of study.","jobs":["Registered nurse after meeting licensing requirements","Hospitals and community clinics","Further nursing specializations"],"workday":"Receive a shift handover, monitor patients, deliver care within scope, document and hand over.","challenge":"Shift work, high responsibility and pressure. Practice depends on formal licensing and qualifications.","admission":"Academic, language and health requirements may apply; placement and licensing rules must be checked."}},"design":{"ar":{"about":"بتتعلّم كيف تحوّل أفكار ورسائل لتجارب بصرية مفهومة: براندينغ، مواقع، مطبوعات وحركة.","subjects":["التكوين والألوان والطباعة","هوية بصرية وعلامات تجارية","تصميم واجهات UX/UI","مشاريع ستوديو وملف أعمال"],"day":"نقد مشروع بالستوديو، بحث مستخدمين، تصميم نموذج أولي وتعديل بعد ملاحظات.","jobs":["مصمم/ة براندينغ وهوية بصرية","مصمم/ة UX/UI","مصمم/ة محتوى رقمي","مصمم/ة Motion مع مهارات مناسبة"],"workday":"جلسة مع عميل، تطوير نماذج، اختبار واجهات وإجراء مراجعات قبل التسليم.","challenge":"منافسة عالية، مواعيد تسليم، وأهمية ملف الأعمال والتجربة العملية.","admission":"غالبًا يوجد تمارين أو مراحل فرز و/أو ملف أعمال؛ تختلف التفاصيل بين الكليات."},"he":{"about":"עיצוב מסרים וחוויות חזותיות: מיתוג, אתרים, דפוס, איור ותנועה.","subjects":["קומפוזיציה, צבע וטיפוגרפיה","זהות חזותית ומותגים","עיצוב ממשקים UX/UI","פרויקטי סטודיו ותיק עבודות"],"day":"ביקורת עבודות בסטודיו, מחקר משתמשים, אבטיפוס ותיקון על בסיס משוב.","jobs":["מעצב/ת מותג וזהות חזותית","מעצב/ת UX/UI","עיצוב תוכן דיגיטלי","Motion design עם מיומנויות נוספות"],"workday":"פגישה עם לקוח, פיתוח חלופות, בדיקות ממשק ושינויים לפני מסירה.","challenge":"תחרות, מועדי הגשה וחשיבות גבוהה לניסיון ולתיק עבודות.","admission":"לעיתים נדרשים תרגילי מיון ו/או תיק עבודות; התהליך שונה בין מוסדות."},"en":{"about":"Design visual messages and experiences across brands, websites, print, illustration and motion.","subjects":["Composition, color and typography","Brand identity","User interface and UX/UI design","Studio projects and portfolio work"],"day":"A studio critique, user research, prototyping and iteration from feedback.","jobs":["Brand and visual identity designer","UX/UI designer","Digital content designer","Motion designer with additional skills"],"workday":"Meet a client, create and test concepts, refine interfaces and deliver assets.","challenge":"Competition, deadlines, frequent revision and a strong portfolio matter.","admission":"Selection exercises and/or portfolio reviews may apply; exact process varies by school."}},"business":{"ar":{"about":"دراسة كيف تُدار المؤسسات: التسويق، الماليات، العمليات، الاستراتيجية والموارد البشرية.","subjects":["مبادئ الإدارة والمحاسبة","تسويق وتمويل","إحصاء وتحليل قرارات","استراتيجية ومشاريع أعمال"],"day":"تحليل حالة شركة، مشروع جماعي، قراءة تقرير مالي وعرض اقتراحات.","jobs":["تنسيق مشاريع وعمليات","تسويق ومبيعات","تحليل أعمال مبتدئ","أدوار موارد بشرية بعد التدريب المناسب"],"workday":"اجتماع فريق، مراجعة مؤشرات أداء، إعداد خطة تسويق أو متابعة مشروع.","challenge":"الشهادة وحدها لا تحدد وظيفة أو راتب؛ الخبرة والتخصص الداخلي مهمان.","admission":"القبول ومتطلبات الرياضيات واللغة تختلف؛ الرسوم قد تكون مرتفعة بالمؤسسات غير المموّلة."},"he":{"about":"ניהול ארגונים דרך שיווק, מימון, תפעול, אסטרטגיה ומשאבי אנוש.","subjects":["מבוא לניהול וחשבונאות","שיווק ומימון","סטטיסטיקה וקבלת החלטות","אסטרטגיה ופרויקטים עסקיים"],"day":"ניתוח מקרה של חברה, עבודת צוות, סקירת דוח כספי והצגת המלצות.","jobs":["רכז/ת פרויקטים ותפעול","שיווק ומכירות","אנליסט/ית עסקי/ת מתחיל/ה","משאבי אנוש לאחר הכשרה מתאימה"],"workday":"ישיבות, סקירת מדדי ביצוע, בניית תוכנית שיווק או מעקב פרויקט.","challenge":"התואר לבדו אינו קובע תפקיד או שכר; התנסות והתמחות מעשית חשובות.","admission":"תנאי קבלה, מתמטיקה ושפה משתנים; מוסדות לא מתוקצבים עשויים לגבות שכר לימוד שונה."},"en":{"about":"Learn how organizations work through marketing, finance, operations, strategy and people management.","subjects":["Management and accounting foundations","Marketing and finance","Statistics and decision analysis","Strategy and business projects"],"day":"Analyze a company case, work with a team, read financial reports and present recommendations.","jobs":["Project or operations coordinator","Marketing and sales roles","Junior business analyst","HR roles with suitable experience"],"workday":"Team meetings, KPI review, campaign planning or project follow-up.","challenge":"The degree does not guarantee a management job or salary; experience and specialization matter.","admission":"Admissions and language requirements vary; private/non-funded tuition can differ substantially."}},"biology":{"ar":{"about":"فهم الحياة من الخلية والجينات لحد الأنظمة البيئية، باستخدام تجارب وتحليل علمي.","subjects":["بيولوجيا الخلية والجينات","كيمياء وبيوكيمياء","مختبرات وتقنيات بحث","إحصاء وبيئة أو فسيولوجيا"],"day":"محاضرة وراثة، تجربة مخبرية، تحليل النتائج وكتابة تقرير.","jobs":["مساعد/ة مختبر بحسب متطلبات الوظيفة","فني/ة في قطاعات الأحياء والجودة حسب المؤهلات","بحث أكاديمي بعد دراسة متقدمة"],"workday":"تحضير عينات، تنفيذ بروتوكول مختبر، فحص جودة النتائج وكتابة سجلات.","challenge":"العمل البحثي المستقل غالبًا يحتاج لقبًا متقدمًا؛ وبعض وظائف المختبر لها شروط خاصة.","admission":"متطلبات العلوم والرياضيات واللغة تختلف بين البرامج، وبعضها فيه مسارات تخصصية."},"he":{"about":"הבנת החיים מהתא והגנים ועד מערכות אקולוגיות באמצעות ניסויים וניתוח מדעי.","subjects":["ביולוגיה של התא וגנטיקה","כימיה וביוכימיה","מעבדות ושיטות מחקר","סטטיסטיקה, אקולוגיה או פיזיולוגיה"],"day":"הרצאה בגנטיקה, ניסוי מעבדה, ניתוח תוצאות וכתיבת דוח.","jobs":["עוזר/ת מעבדה בהתאם לדרישות","תפקידי ביולוגיה ובקרת איכות לפי הכשרה","מחקר אקדמי לאחר לימודים מתקדמים"],"workday":"הכנת דגימות, ביצוע פרוטוקול מעבדה, בקרת תוצאות וכתיבת רישום.","challenge":"למחקר עצמאי נדרש לרוב תואר מתקדם; לתפקידים מסוימים דרישות ייחודיות.","admission":"דרישות מדעים, מתמטיקה ושפה משתנות, ומסלולים שונים מכוונים להתמחויות שונות."},"en":{"about":"Study life from cells and genes to ecosystems through experiments and scientific analysis.","subjects":["Cell biology and genetics","Chemistry and biochemistry","Laboratory and research methods","Statistics, ecology or physiology"],"day":"A genetics lecture, lab experiment, analysis of findings and a lab report.","jobs":["Laboratory assistant subject to requirements","Biology and quality control roles as qualified","Research careers after further study"],"workday":"Prepare samples, run laboratory protocols, check quality and document findings.","challenge":"Independent research often requires postgraduate study; some lab positions require extra credentials.","admission":"Science, maths and language requirements differ by program and specialization."}},"education":{"ar":{"about":"تعلّم كيف يتطوّر الطلاب وكيف نخطّط وندير التعليم. المسار اللي بيؤهل للتدريس لازم يتضمن الشهادة والتطبيق المطلوبين.","subjects":["نمو الطفل وعلم النفس التربوي","طرق التدريس والتقييم","إدارة صف وتربية شاملة","تطبيق عملي بالمدارس بحسب المسار"],"day":"درس تربوي، إعداد خطة حصة، تدريب عملي ومراجعة مع المرشد.","jobs":["تدريس بعد استيفاء شروط شهادة التدريس","إرشاد تربوي ومشاريع تعليمية بحسب المؤهلات","تعليم غير رسمي وخدمات مجتمعية"],"workday":"تحضير دروس، تعليم الطلاب، تقييم أعمالهم والتواصل مع الأهل والفريق.","challenge":"جهد عاطفي وإداري، إدارة صف، ومتطلبات اعتماد وتدريب تختلف حسب المسار.","admission":"تختلف شروط الشهادة والتطبيق والقبول؛ مش كل لقب تربية لحاله يعطي رخصة تدريس."},"he":{"about":"לומדים כיצד תלמידים מתפתחים וכיצד מתכננים ומנהלים הוראה. מסלול להוראה צריך לכלול הכשרה ותעודה נדרשות.","subjects":["התפתחות הילד ופסיכולוגיה חינוכית","שיטות הוראה והערכה","ניהול כיתה וחינוך משלב","התנסות מעשית בהתאם למסלול"],"day":"שיעור פדגוגי, הכנת מערך שיעור, התנסות בבית ספר ומשוב מהמדריך/ה.","jobs":["הוראה לאחר עמידה בדרישות תעודת הוראה","תפקידים חינוכיים לפי הכשרה","חינוך בלתי פורמלי ויוזמות קהילתיות"],"workday":"תכנון שיעורים, הוראה, הערכה ושיח עם הורים וצוות.","challenge":"עומס רגשי ומינהלי ודרישות הסמכה המשתנות לפי מסלול.","admission":"דרישות הקבלה ותעודת ההוראה משתנות; לא כל תואר בחינוך מקנה כשלעצמו רישיון הוראה."},"en":{"about":"Learn how students develop and how to plan teaching. Routes leading to classroom teaching require the proper training and credentials.","subjects":["Child development and educational psychology","Teaching and assessment methods","Classroom and inclusive education","Supervised teaching practice where relevant"],"day":"A pedagogy class, lesson planning, teaching placement and feedback from a mentor.","jobs":["Teacher after required credentials","Education program roles as qualified","Non-formal education and community programs"],"workday":"Plan lessons, teach, assess work and communicate with families and colleagues.","challenge":"Emotional and administrative workload; teaching credentials and pathways vary.","admission":"Admissions and certification vary by institution. A general education BA alone does not always confer a teaching license."}}};
-const SCHOOLS={"cs":[["Tel Aviv University · אוניברסיטת תל אביב","https://exact-sciences.tau.ac.il/yedion_computer_programs_bsc"]],"psych":[["University of Haifa · אוניברסיטת חיפה","https://admissions.haifa.ac.il/social-sciences/program/3268/"]],"data":[["University of Haifa · אוניברסיטת חיפה","https://shnaton2027.haifa.ac.il/2026/06/30/232-%D7%AA%D7%95%D7%90%D7%A8-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%91%D7%9E%D7%93%D7%A2%D7%99-%D7%94%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D-b-sc/"]],"nursing":[["Tel Aviv University · אוניברסיטת תל אביב","https://go.tau.ac.il/he/med/ba/nursing?v=about"],["University of Haifa · אוניברסיטת חיפה","https://admissions.haifa.ac.il/social-welfare-health-sciences/program/2973/"]],"design":[["Shenkar · שנקר","https://www.shenkar.ac.il/design/bachelors/visual_communication/"],["Bezalel · בצלאל","https://www.bezalel.ac.il/academics/bachelor_degree/viscom/program"]],"business":[["Reichman University · אוניברסיטת רייכמן","https://www.runi.ac.il/schools/business/undergraduate/ba"]],"biology":[["Tel Aviv University · אוניברסיטת תל אביב","https://go.m.tau.ac.il/he/life/ba/bio?v=about"]],"education":[["Oranim College · מכללת אורנים","https://www.oranim.ac.il/sites/heb/interested/ba/pages/default.aspx"]]};
-const labels={
- ar:{heading:'دليل التخصص الكامل',about:'شو هو هاد التخصص؟',subjects:'شو المواد اللي بتدرسها؟',day:'يوم محتمل بالجامعة',jobs:'شو الوظائف الممكنة؟',workday:'كيف ممكن يكون يوم العمل؟',challenge:'التحديات الحقيقية',admission:'شروط القبول والمسار',schools:'أين ممكن تدرس بإسرائيل؟',cost:'حاسبة تكلفة الدراسة',year:'سنة/سنوات',base:'القسط السنوي الافتراضي بمؤسسة ممولة (₪)',months:'أشهر المصاريف بالسنة',monthly:'المصاريف الشهرية التقديرية (₪)',extra:'معدات ورسوم إضافية بالسنة (₪)',total:'التكلفة الإجمالية التوضيحية',tuition:'القسط خلال اللقب',living:'المصاريف المعيشية',extras:'الرسوم والمعدات',source:'البرنامج الرسمي',warning:'الأرقام في الحاسبة للتوضيح فقط، مش عرض سعر ولا إثبات إن الجامعة تفرض هذا القسط. المصاريف حسب مدخلاتك، والمنح حسب الأهلية. تحقّق من القسط، مدة البرنامج، شروط القبول والمنح في موقع المؤسسة.',sourceNote:'هاي مؤسسات عندها صفحات برامج مرتبطة بالمجال. القائمة مش حصر لكل المؤسسات، والتفاصيل بتختلف حسب المسار.',degree:'المدة الافتراضية للبرنامج',profile:'ليش انقترح إلك؟',unverified:'القبول والرسوم الخاصة والمنح: لازم التأكد من الموقع الرسمي لكل مؤسسة.',generic:'إذا كان البرنامج غير ممول، لا تستخدم القسط المرجعي كأنه السعر الفعلي.'},
- he:{heading:'מדריך מפורט לתחום',about:'מהו התחום?',subjects:'מה לומדים בפועל?',day:'יום אפשרי כסטודנט/ית',jobs:'לאילו תפקידים אפשר להגיע?',workday:'איך יכול להיראות יום עבודה?',challenge:'האתגרים האמיתיים',admission:'קבלה והסמכה',schools:'איפה אפשר ללמוד בישראל?',cost:'מחשבון עלות לימודים',year:'שנות לימוד',base:'שכר לימוד שנתי להמחשה במוסד מתוקצב (₪)',months:'חודשי הוצאות בשנה',monthly:'הוצאות חודשיות משוערות (₪)',extra:'ציוד ותשלומים נלווים לשנה (₪)',total:'עלות כוללת להמחשה',tuition:'שכר לימוד לתואר',living:'הוצאות מחיה',extras:'הוצאות נוספות',source:'תוכנית רשמית',warning:'המחשבון מיועד להמחשה, לא להצעת מחיר ולא לאישור שכר לימוד של מוסד. הוצאות המחיה לפי נתוני המשתמש; מלגות תלויות בזכאות. בדקו באתר המוסד שכר לימוד, משך המסלול, קבלה ומלגות.',sourceNote:'אלה מוסדות עם דפי תוכנית בתחום. הרשימה אינה מלאה, והתנאים תלויים במסלול.',degree:'משך לימודים לדוגמה',profile:'מדוע הומלץ לכם?',unverified:'תנאי קבלה, חיובים מיוחדים ומלגות: יש לאמת מול כל מוסד.',generic:'אם התוכנית אינה מתוקצבת, אין להתייחס לסכום הבסיס כמחיר בפועל.'},
- en:{heading:'Complete field guide',about:'What is this major?',subjects:'What would you study?',day:'A possible student day',jobs:'Possible careers',workday:'A possible working day',challenge:'Real challenges',admission:'Admissions and qualifications',schools:'Where could you study in Israel?',cost:'Study cost estimator',year:'Years of study',base:'Illustrative annual funded tuition (₪)',months:'Expense months per year',monthly:'Estimated monthly expenses (₪)',extra:'Extra equipment and fees per year (₪)',total:'Illustrative total cost',tuition:'Total tuition',living:'Living and travel expenses',extras:'Extra expenses',source:'Official program',warning:'This calculator is illustrative, not an institution quote or confirmation of its tuition. Living expenses use your inputs and scholarships depend on eligibility. Verify actual tuition, duration, admissions and grants on the institution’s website.',sourceNote:'These are institutions with relevant program pages, not a complete list. Details vary by track.',degree:'Example degree length',profile:'Why suggested for you?',unverified:'Admissions, extra charges and scholarships need institution-specific confirmation.',generic:'For non-funded programs, do not treat the sample funded amount as the real price.'}
-};
-const css=`
-#pmMoreDetails{display:none!important}
-#pmVerifiedDesign{display:none!important}
-#pm-allmajors{margin:20px 0 30px;color:#eaf4ed;text-align:start}
-#pm-allmajors .pmf-title{color:#f4d69a;font-weight:800;font-size:clamp(23px,3.4vw,36px);margin:0 0 18px}
-#pm-allmajors .pmf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#pm-allmajors .pmf-card{border:1px solid #90dab766;border-radius:18px;background:linear-gradient(145deg,#154539ee,#0b2c28ee);padding:clamp(17px,2.8vw,25px);box-shadow:0 12px 30px #030f0b40}
-#pm-allmajors h3{font-size:clamp(17px,2vw,22px);color:#efd18e;margin:0 0 10px}
-#pm-allmajors p,#pm-allmajors li{color:#e0f2e8;font-size:clamp(14px,1.5vw,17px);line-height:1.85}
-#pm-allmajors ul{padding-inline-start:23px;margin:8px 0}
-#pm-allmajors .pmf-wide{grid-column:1/-1}
-#pm-allmajors .pmf-schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-#pm-allmajors .pmf-school{padding:16px;border-radius:13px;border:1px solid #a0d4ad70;background:#0e352d}
-#pm-allmajors a{color:#ffdda0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-#pm-allmajors .pmf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#pm-allmajors label{display:flex;flex-direction:column;gap:6px;color:#d4eadc;font-size:14px}
-#pm-allmajors input{width:100%;border:1px solid #8cceac;border-radius:10px;background:#082923;color:#fff;padding:10px 12px;font-size:17px}
-#pm-allmajors .pmf-total{font-size:clamp(24px,4vw,38px);color:#f6d792;font-weight:850;padding:12px 0}
-#pm-allmajors .pmf-note{font-size:13px;color:#b6d5c7}
-@media(max-width:720px){#pm-allmajors .pmf-grid,#pm-allmajors .pmf-fields{grid-template-columns:1fr}}
-`;
-const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
-const E=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const section=(title,contents,wide=false)=>`<section class="pmf-card ${wide?'pmf-wide':''}"><h3>${E(title)}</h3>${contents}</section>`;
-const p=s=>`<p>${E(s)}</p>`;
-const list=items=>`<ul>${items.map(v=>`<li>${E(v)}</li>`).join('')}</ul>`;
-function render(){
-  const id=typeof activeMajor!=='undefined'&&activeMajor?.id; if(!id||!DATA[id])return;
-  const lang=['ar','he','en'].includes(language)?language:'ar';const l=labels[lang];const d=DATA[id][lang];
-  let root=document.getElementById('pm-allmajors');
-  if(!root){root=document.createElement('div');root.id='pm-allmajors'; const parent=document.getElementById('pmMoreDetails');if(!parent)return;parent.insertAdjacentElement('afterend',root)}
-  const sc=SCHOOLS[id]||[];
-  const sources=sc.map(([name,url])=>`<div class="pmf-school"><strong>${E(name)}</strong><p><a href="${E(url)}" target="_blank" rel="noopener noreferrer">${E(l.source)} ↗</a></p></div>`).join('');
-  root.innerHTML=`<h2 class="pmf-title">✦ ${E(l.heading)} — ${E(activeMajor.name[lang])}</h2><div class="pmf-grid">
-   ${section('🔎 '+l.about,p(d.about))}
-   ${section('📚 '+l.subjects,list(d.subjects))}
-   ${section('🎓 '+l.day,p(d.day))}
-   ${section('💼 '+l.workday,p(d.workday))}
-   ${section('🧭 '+l.jobs,list(d.jobs))}
-   ${section('⚖️ '+l.challenge,p(d.challenge))}
-   ${section('🧾 '+l.admission,p(d.admission)+`<p class="pmf-note">${E(l.unverified)}</p>`)}
-   ${section('✨ '+l.profile,p(typeof reason==='function'?reason(activeMajor):''))}
-   ${section('🏛️ '+l.schools,`<p class="pmf-note">${E(l.sourceNote)}</p><div class="pmf-schools">${sources}</div>`,true)}
-   ${section('💰 '+l.cost,`<div class="pmf-fields">
-    <label>${E(l.degree)}<input id="pmf-years" type="number" min="1" max="8" value="${Number(activeMajor.years)||3}"></label>
-    <label>${E(l.base)}<input id="pmf-base" type="number" min="0" max="200000" value="12203"></label>
-    <label>${E(l.monthly)}<input id="pmf-monthly" type="number" min="0" max="50000" value="1800"></label>
-    <label>${E(l.months)}<input id="pmf-months" type="number" min="0" max="12" value="10"></label>
-    <label>${E(l.extra)}<input id="pmf-extra" type="number" min="0" max="50000" value="2500"></label>
-   </div><div class="pmf-total" id="pmf-total"></div><div id="pmf-breakdown"></div>
-   <p class="pmf-note">${E(l.warning)}</p><p class="pmf-note">${E(l.generic)}</p>
-   <p><a target="_blank" rel="noopener noreferrer" href="https://www.tau.ac.il/tuition-booklet-2?tab=0">${E(l.base)} — Tel Aviv University ↗</a></p>`,true)}
-  </div>`;
-  const vals=()=>{const v=i=>Math.max(0,Number(root.querySelector('#'+i)?.value)||0);const years=Math.min(8,v('pmf-years'));const fee=years*v('pmf-base');const living=years*Math.min(12,v('pmf-months'))*v('pmf-monthly');const extra=years*v('pmf-extra');root.querySelector('#pmf-total').textContent=E(l.total)+': '+(fee+living+extra).toLocaleString('en-US')+' ₪';root.querySelector('#pmf-breakdown').textContent=`${l.tuition}: ${fee.toLocaleString('en-US')} ₪ · ${l.living}: ${living.toLocaleString('en-US')} ₪ · ${l.extras}: ${extra.toLocaleString('en-US')} ₪`};
-  root.querySelectorAll('input').forEach(input=>input.addEventListener('input',vals));vals();
-}
-if(typeof buildExplore!=='function')return;
-const oldBuild=buildExplore;
-buildExplore=function(){oldBuild();render()};
-if(typeof activeMajor!=='undefined'&&activeMajor&&typeof current!=='undefined'&&current==='explore')render();
+/* ParallelMe AI — Comprehensive 8-Major Guide, Verified Israeli Institutions,
+   Detailed Cost Calculator & Side-by-Side Track Comparison (v2).
+   Official funded base tuition reference: 12,203 NIS/year (CHE/MALAG 2026/27).
+   Private tuition, scholarships, living costs & dynamic cutoffs are explicitly labeled. */
+(function () {
+  "use strict";
+
+  const CALC_STORAGE_KEY = "parallelme_cost_calc_v2";
+
+  const DATA = {
+    cs: {
+      he: {
+        about: "תואר מדעי-הנדסי הבונה בסיס מתמטי ותיאורטי חזק לצד פיתוח תוכנה, אלגוריתמים, מבני נתונים וארכיטקטורת מערכות מחשב.",
+        subjects: ["מבוא למדעי המחשב ותכנות (Python / Java / C)", "מתמטיקה בדידה, אינפי ולינארית", "מבני נתונים ואלגוריתמים", "מערכות הפעלה, רשתות ומסדי נתונים", "הנדסת תוכנה, סייבר ובינה מלאכותית"],
+        duration: "3–3.5 שנים לתואר ראשון (B.Sc.) במסלול מלא.",
+        difficulty: "גבוהה — שנה א׳ עמוסה במתמטיקה מופשטת ותרגילי תכנות ארוכים; נדרשת התמדה ועבודה עצמית מרובה.",
+        studentDay: "09:00 הרצאה באלגוריתמים והוכחות נכונות; 12:00 מעבדת תכנות ב-C/Python; 15:30 עבודה בזוגות על פרויקט מערכות הפעלה; 18:30 דיבאגינג והגשת מטלת קוד.",
+        careers: ["מפתח/ת תוכנה (Backend / Frontend / Full-Stack)", "מהנדס/ת DevOps, ענן ואבטחת מידע", "מהנדס/ת QA ואוטומציה", "תפקידי AI / Machine Learning (לרוב עם רקע מתאים או תואר מתקדם)"],
+        workday: "09:30 פגישת סטנד-אפ קצרה; 10:15 כתיבת פיצ׳ר ובדיקות אוטומטיות; 13:30 Code Review ותכנון ארכיטקטורה עם מנהל מוצר; 16:30 פתרון תקלות בסביבת בדיקות.",
+        continuation: "תואר שני (M.Sc.) במדעי המחשב, בינה מלאכותית או סייבר, וכן התמחויות תעשייתיות במערכות מבוזרות וענן.",
+        pros: ["ביקוש טכנולוגי רחב ופוטנציאל שכר גבוה", "כישורים אנליטיים ומעשיים שמאפשרים גמישות תעסוקתית ועבודה היברידית"],
+        cons: ["מתמטיקה אינטנסיבית בשנה א׳–ב׳", "שוק ג׳וניורים תחרותי — התואר לבדו אינו מבטיח משרה ראשונה ללא תיק פרויקטים"],
+        idealFor: "מי שנהנה מפתרון בעיות לוגיות ומורכבות, ישיבה ממושכת מול קוד, דיוק מחשבתי ולמידה טכנולוגית מתמדת.",
+        skillsToBuild: "חיזוק מתמטיקה (4–5 יח״ל), אנגלית טכנית, תרגול לוגיקה ותכנות בסיסי ובניית פרויקטים עצמאיים."
+      },
+      ar: {
+        about: "لقب علمي يجمع بين الأساس الرياضي والنظري المتين وبين تطوير البرمجيات، الخوارزميات، هياكل البيانات وبناء الأنظمة.",
+        subjects: ["مقدمة في علوم الحاسوب والبرمجة (Python / Java / C)", "الرياضيات المتقطعة، التفاضل والتكامل والجبر الخطي", "هياكل البيانات والخوارزميات", "أنظمة التشغيل، الشبكات وقواعد البيانات", "هندسة البرمجيات، الأمن السيبراني والذكاء الاصطناعي"],
+        duration: "3–3.5 سنوات للّقب الأول (B.Sc.) في المسار الاعتيادي.",
+        difficulty: "مرتفعة — السنة الأولى مكثفة بالرياضيات المجردة وواجبات البرمجة الطويلة؛ يتطلب مثابرة وتعلّمًا ذاتيًا.",
+        studentDay: "09:00 محاضرة خوارزميات وبراهين؛ 12:00 مختبر برمجة؛ 15:30 عمل ثنائي على مشروع أنظمة؛ 18:30 فحص أخطاء وتسليم مهمة برمجية.",
+        careers: ["مطوّر/ة برمجيات (Backend / Frontend / Full-Stack)", "مهندس/ة DevOps وسحابة وأمن معلومات", "مهندس/ة فحص جودة وأتمتة", "أدوار ذكاء اصطناعي وتعلّم آلي مع مهارات أو لقب متقدم"],
+        workday: "09:30 اجتماع فريق سريع؛ 10:15 تطوير ميزة وكتابة اختبارات؛ 13:30 مراجعة كود وتخطيط مع مدير المنتج؛ 16:30 معالجة أعطال تقنية.",
+        continuation: "لقب ثانٍ (M.Sc.) في علوم الحاسوب أو الذكاء الاصطناعي أو السايبر، ومسارات تخصص في السحابة والأنظمة.",
+        pros: ["طلب واسع في سوق التكنولوجيا وإمكانات دخل عالية", "مهارات تحليلية وعملية تتيح مرونة وظيفية وعملًا هجينًا"],
+        cons: ["عبء رياضي مكثف في السنتين الأولى والثانية", "منافسة قوية على وظائف الخريجين الجدد — الشهادة وحدها لا تضمن الوظيفة الأولى"],
+        idealFor: "من يستمتع بحلّ المسائل المنطقية المعقدة، البرمجة، الدقة الفكرية والتعلّم التقني المستمر.",
+        skillsToBuild: "تقوية الرياضيات (4–5 وحدات)، الإنجليزية التقنية، ممارسة البرمجة وبناء مشاريع عملية."
+      },
+      en: {
+        about: "A rigorous scientific degree combining mathematical foundations with software engineering, algorithms, data structures, and computer systems.",
+        subjects: ["Intro to CS & Programming (Python / Java / C)", "Discrete Math, Calculus & Linear Algebra", "Data Structures & Algorithms", "Operating Systems, Networks & Databases", "Software Engineering, Security & AI"],
+        duration: "3–3.5 years for a B.Sc. (full-time).",
+        difficulty: "High — Year 1 is math-heavy with demanding weekly coding labs requiring persistence and self-study.",
+        studentDay: "09:00 Algorithms lecture; 12:00 C/Python lab; 15:30 pair programming on OS project; 18:30 debugging and submitting weekly code.",
+        careers: ["Software Engineer (Backend / Frontend / Full-Stack)", "Cloud / DevOps / Security Engineer", "QA & Test Automation Engineer", "AI / ML Engineer (often with advanced study or strong portfolio)"],
+        workday: "09:30 Team standup; 10:15 feature coding & automated tests; 13:30 code review & architecture sync; 16:30 investigating staging issues.",
+        continuation: "M.Sc. in Computer Science, AI, or Cybersecurity, plus industry specializations in distributed systems.",
+        pros: ["Strong technical demand and competitive compensation potential", "Transferable problem-solving skills and hybrid work flexibility"],
+        cons: ["Heavy theoretical math in early semesters", "Competitive entry-level market — portfolio and internships matter beyond grades"],
+        idealFor: "Students who enjoy sustained logical problem-solving, coding, precision, and continuous self-learning.",
+        skillsToBuild: "4–5 unit Math fluency, technical English, coding practice, and personal software projects."
+      }
+    },
+    psych: {
+      he: {
+        about: "חקר מדעי של תהליכים קוגניטיביים, רגשיים, התפתחותיים וחברתיים באדם. חשוב לדעת: תואר ראשון לבדו אינו מקנה רישיון לטיפול פסיכולוגי.",
+        subjects: ["מבוא לפסיכולוגיה ופסיכולוגיה קוגניטיבית", "פסיכולוגיה התפתחותית וחברתית", "פסיכופתולוגיה ופסיכוביולוגיה", "סטטיסטיקה, SPSS ושיטות מחקר ניסוייות", "קריאת מאמרים וסמינר מחקרי"],
+        duration: "3 שנים לתואר ראשון (B.A.); מסלול קליני/טיפולי מחייב תואר שני (2–3 שנים) והתמחות ארוכה.",
+        difficulty: "בינונית-גבוהה — היקף קריאה אקדמית גדול (כולל באנגלית), סטטיסטיקה ותחרות גבוהה על ממוצע לתואר שני.",
+        studentDay: "09:30 הרצאה בפסיכולוגיה קוגניטיבית; 12:00 תרגול סטטיסטיקה וניתוח שאלונים; 15:00 סמינר מחקר וקריאת מאמרים; 17:30 התנדבות שבועית בקהילה.",
+        careers: ["מחקר, סקרים ועבודה בארגוני מחקר (כעוזר/ת מחקר)", "גיוס, משאבי אנוש ופיתוח ארגוני", "הדרכה, חינוך ושירותי רווחה וקהילה", "לאחר תואר שני ורישוי: פסיכולוגיה קלינית, חינוכית, שיקומית או ארגונית"],
+        workday: "לבוגרי תואר ראשון ב-HR/ארגון: 09:00 ראיונות עומק ומיון; 12:30 ניתוח מדדי עובדים ושימור; 15:30 פגישות ליווי מנהלים ותכנון סדנאות.",
+        continuation: "תואר שני (M.A.) בפסיכולוגיה קלינית/חינוכית/תעסוקתית/מחקרית (קבלה תחרותית עם מתא״ם וראיונות), או ייעוץ חינוכי/עבודה סוציאלית.",
+        pros: ["העמקה מרתקת בנפש האדם, התנהגות ומחקר", "אפשרויות תעסוקה בפריסה ארצית בתחום האנושי והארגוני"],
+        cons: ["תואר ראשון אינו מסמיך כמטפל/ת", "קבלה לתואר שני קליני תחרותית מאוד ומצריכה ממוצע גבוה, מבחן מתא״ם והתנסות בשטח"],
+        idealFor: "מי שסקרן לגבי התנהגות אנושית, נהנה מקריאה וכתיבה מחקרית, אמפתי ומוכן למסלול המשך אם ירצה טיפול.",
+        skillsToBuild: "שליטה באנגלית אקדמית לקריאת מאמרים, בסיס בסטטיסטיקה, כתיבה מדעית והתנדבות חברתית."
+      },
+      ar: {
+        about: "دراسة علمية للعمليات الإدراكية والانفعالية والنمائية والاجتماعية. ملاحظة أساسية: اللقب الأول وحده لا يؤهل لممارسة العلاج النفسي.",
+        subjects: ["مقدمة في علم النفس وعلم النفس الإدراكي", "علم النفس النمائي والاجتماعي", "علم النفس المرضي والبيولوجي", "الإحصاء ومناهج البحث التجريبي", "قراءة الأبحاث وحلقة بحث"],
+        duration: "3 سنوات للّقب الأول (B.A.)؛ المسار العلاجي يتطلب لقبًا ثانيًا (2–3 سنوات) وتخصصًا طويلاً.",
+        difficulty: "متوسطة إلى مرتفعة — قراءة أكاديمية مكثفة بالإنجليزية، إحصاء، ومنافسة عالية على المعدل للقب الثاني.",
+        studentDay: "09:30 محاضرة علم نفس إدراكي؛ 12:00 تطبيق إحصاء وتحليل بيانات؛ 15:00 قراءة أبحاث؛ 17:30 تطوع ميداني أسبوعي.",
+        careers: ["مساعد/ة بحث ومراكز دراسات", "الموارد البشرية والتوظيف والتطوير التنظيمي", "أطر تربوية ومجتمعية ومساندة", "بعد اللقب الثاني والترخيص: علم نفس علاجي، تربوي أو تنظيمي"],
+        workday: "لخريج لقب أول في الموارد البشرية: 09:00 مقابلات تقييم؛ 12:30 تحليل مؤشرات الموظفين؛ 15:30 جلسات توجيه وإعداد ورشات.",
+        continuation: "لقب ثانٍ (M.A.) في علم النفس العلاجي/التربوي/التنظيمي/البحثي (يتطلب معدلًا عاليًا وامتحان متآم)، أو استشارة تربوية.",
+        pros: ["فهم عميق لسلوك الإنسان والدوافع النفسية", "فرص عمل منتشرة في مختلف المناطق في الأطر الإنسانية والتنظيمية"],
+        cons: ["اللقب الأول وحده لا يمنح رخصة علاج نفسي", "المنافسة على اللقب الثاني العلاجي شديدة وتستغرق سنوات إضافية"],
+        idealFor: "من يهتم بسلوك الإنسان، يجيد القراءة والبحث، يتمتع بالتعاطف ومستعد لمسار متابعة إذا أراد العلاج.",
+        skillsToBuild: "إنجليزية أكاديمية لقراءة المقالات، أساس في الإحصاء، كتابة علمية وتجربة تطوعية."
+      },
+      en: {
+        about: "Scientific study of cognition, emotion, human development, and social behavior. Key fact: a bachelor's degree alone does not license clinical therapy.",
+        subjects: ["Intro & Cognitive Psychology", "Developmental & Social Psychology", "Psychopathology & Psychobiology", "Statistics & Experimental Research Methods", "Research Seminar & Academic Literature"],
+        duration: "3 years for a B.A.; clinical practice requires an M.A. (2–3 years) plus supervised internship.",
+        difficulty: "Moderate-High — heavy academic reading (often English), statistics, and competitive GPA pressure for graduate admission.",
+        studentDay: "09:30 Cognitive psychology lecture; 12:00 statistics lab; 15:00 research seminar & journal critique; 17:30 community volunteering.",
+        careers: ["Research Assistant & Behavioral Analytics", "HR, Recruitment & Organizational Development", "Educational & Community Support Roles", "After M.A. & licensing: Clinical, Educational, or Organizational Psychologist"],
+        workday: "In HR/Org roles: 09:00 candidate interviews; 12:30 employee survey analysis; 15:30 coaching managers & workshop planning.",
+        continuation: "Competitive M.A. tracks (Clinical, Educational, Social, Organizational) requiring MITAM exam and interviews, or Social Work / Counseling.",
+        pros: ["Deep insight into human behavior and scientific research", "Broad nationwide demand across people-focused and organizational roles"],
+        cons: ["BA alone does not permit independent therapy", "Very competitive bottleneck into clinical Master's programs"],
+        idealFor: "Curious observers of human behavior who enjoy research reading, empathy, and multi-stage academic planning.",
+        skillsToBuild: "Academic English reading, foundational statistics, scientific writing, and community volunteering."
+      }
+    },
+    data: {
+      he: {
+        about: "תחום בינתחומי המשלב סטטיסטיקה, תכנות, אלגוריתמים ולמידת מכונה כדי להפיק תובנות, תחזיות והחלטות מנתונים מורכבים.",
+        subjects: ["הסתברות, סטטיסטיקה מתמטית והסקה סטטיסטית", "תכנות ב-Python / R ומבני נתונים", "בסיסי נתונים (SQL) והנדסת נתונים", "למידת מכונה (Machine Learning) וכריית נתונים", "ויזואליזציה של נתונים ופרויקט סיום יישומי"],
+        duration: "3–4 שנים לתואר ראשון (B.Sc., תלוי מוסד ומסלול — חלק מהתוכניות 4-שנתיות בהנדסת נתונים).",
+        difficulty: "גבוהה — שילוב תובעני של מתמטיקה (אינפי, לינארית, הסתברות) ותכנות יישומי.",
+        studentDay: "09:00 שיעור הסתברות וסטטיסטיקה; 12:00 תרגול Python וניקוי דאטה; 15:00 בניית מודל חיזוי בפרויקט צוות; 18:00 ניתוח שגיאות והכנת מצגת ממצאים.",
+        careers: ["אנליסט/ית נתונים (Data Analyst / BI)", "מדען/ית נתונים (Data Scientist)", "מהנדס/ת נתונים (Data Engineer)", "אנליטיקה פיננסית, רפואית או שיווקית"],
+        workday: "09:30 הגדרת מדדי מוצר עם מנהלים; 11:00 שליפת נתונים ב-SQL וניקוי אנומליות; 14:00 אימון ובדיקת מודל ב-Python; 16:30 הצגת דשבורד והמלצות.",
+        continuation: "תואר שני במדעי הנתונים, סטטיסטיקה, בינה מלאכותית או הנדסת תעשייה וניהול.",
+        pros: ["כישורים מבוקשים במגוון רחב של תעשיות (הייטק, בנקאות, בריאות, שיווק)", "שילוב מרתק בין מתמטיקה, קוד ושאלות מהעולם האמיתי"],
+        cons: ["דורש בסיס מתמטי חזק ומתמטיקה של הסתברות", "קשה יותר להתקבל לתפקידי Data Scientist מובהקים מיד אחרי תואר ראשון ללא ניסיון"],
+        idealFor: "אוהבי מספרים, חשיבה הסתברותית, תכנות, זיהוי דפוסים והסקת מסקנות מבוססות ראיות.",
+        skillsToBuild: "מתמטיקה 4–5 יח״ל, היכרות עם Python ו-SQL, חשיבה סטטיסטית ואנגלית טכנית."
+      },
+      ar: {
+        about: "مجال متعدد التخصصات يدمج الإحصاء والبرمجة وتعلّم الآلة لاستخلاص الرؤى والتنبؤات واتخاذ القرارات من البيانات الضخمة.",
+        subjects: ["الاحتمالات والإحصاء الرياضي والاستدلال الإحصائي", "البرمجة بلغة Python / R وهياكل البيانات", "قواعد البيانات SQL وهندسة البيانات", "تعلّم الآلة واستخراج البيانات", "تصوّر البيانات ومشروع تطبيقي"],
+        duration: "3–4 سنوات للّقب الأول (B.Sc.؛ بعض المسارات كـهندسة البيانات مدتها 4 سنوات).",
+        difficulty: "مرتفعة — يتطلب الجمع بين الرياضيات المتقدمة (التحليل والاحتمالات) والبرمجة التطبيقية.",
+        studentDay: "09:00 محاضرة احتمالات وإحصاء؛ 12:00 مختبر Python وتنظيف بيانات؛ 15:00 بناء نموذج تنبؤ؛ 18:00 إعداد عرض للنتائج.",
+        careers: ["محلل/ة بيانات وذكاء أعمال (BI / Data Analyst)", "عالم/ة بيانات (Data Scientist)", "مهندس/ة بيانات (Data Engineer)", "تحليلات طبية أو مالية أو تسويقية"],
+        workday: "09:30 تحديد سؤال العمل؛ 11:00 استخراج بيانات عبر SQL وتنقيتها؛ 14:00 تدريب نموذج إحصائي؛ 16:30 عرض لوحة المؤشرات للإدارة.",
+        continuation: "لقب ثانٍ في علم البيانات، الإحصاء، الذكاء الاصطناعي أو الهندسة الصناعية.",
+        pros: ["مهارات مطلوبة في قطاعات متنوعة (الهايتك، البنوك، الصحة، التجارة)", "دمج ممتع بين الرياضيات والبرمجة وحلّ مشكلات واقعية"],
+        cons: ["يستلزم أساسًا رياضيًا قويًا في الجبر والاحتمالات", "الأدوار المتقدمة غالبًا تحتاج خبرة عملية أو لقبًا ثانيًا"],
+        idealFor: "محبو الأرقام، التفكير الاحتمالي، البرمجة واكتشاف الأنماط من البيانات.",
+        skillsToBuild: "رياضيات 4–5 وحدات، أساسيات Python وSQL، وتفكير إحصائي."
+      },
+      en: {
+        about: "An interdisciplinary degree blending statistics, programming, and machine learning to turn raw data into evidence-based decisions.",
+        subjects: ["Probability & Mathematical Statistics", "Python / R Programming & Data Structures", "SQL Databases & Data Engineering", "Machine Learning & Data Mining", "Data Visualization & Capstone Project"],
+        duration: "3–4 years for a B.Sc. (4 years for Data Engineering tracks such as Technion).",
+        difficulty: "High — demands both rigorous probability/calculus math and hands-on coding.",
+        studentDay: "09:00 Probability lecture; 12:00 Python data-cleaning lab; 15:00 team predictive modeling; 18:00 evaluating errors & preparing insights.",
+        careers: ["Data Analyst / BI Analyst", "Data Scientist", "Data Engineer", "Healthcare, Fintech, or Marketing Analytics"],
+        workday: "09:30 Aligning KPIs with stakeholders; 11:00 SQL extraction & data quality checks; 14:00 Python modeling; 16:30 presenting dashboards.",
+        continuation: "M.Sc. in Data Science, Statistics, Machine Learning, or Industrial Engineering.",
+        pros: ["Versatile skillset across tech, finance, health, and research", "Bridges quantitative theory with practical business/scientific questions"],
+        cons: ["Heavy probability and linear algebra requirements", "Pure Data Scientist roles often favor graduate study or prior analyst experience"],
+        idealFor: "Analytical thinkers who enjoy statistics, coding, and finding meaningful patterns in evidence.",
+        skillsToBuild: "4–5 unit Math, Python/SQL fundamentals, statistical intuition, and clear communication."
+      }
+    },
+    nursing: {
+      he: {
+        about: "מקצוע בריאות קליני המשלב מדעי הרפואה והחיים עם הכשרה מעשית אינטנסיבית בבתי חולים ובקהילה, לקראת רישוי כאח/ות מוסמך/ת.",
+        subjects: ["אנטומיה, פיזיולוגיה ופתופיזיולוגיה", "פרמקולוגיה ומיקרוביולוגיה", "יסודות הסיעוד, בטיחות המטופל ואתיקה", "סיעוד מבוגרים, ילדים, נשים, בריאות הנפש וקהילה", "התנסויות קליניות מודרכות בבתי חולים ומרפאות"],
+        duration: "4 שנים לתואר ראשון בסיעוד (B.S.N. / B.A. בסיעוד), ולאחריו בחינת רישוי ממשלתית.",
+        difficulty: "גבוהה — שילוב של לימודים מדעיים עיוניים, חובת נוכחות, אחריות קלינית והתנסויות במשמרות.",
+        studentDay: "07:30 התייצבות במחלקה בבית חולים להתנסות קלינית מודרכת; 13:30 תדרוך מקרים עם המדריכה; 15:30 הרצאה בפרמקולוגיה; 19:00 הכנת תיק מטופל.",
+        careers: ["אח/ות מוסמך/ת במחלקות אשפוז, מיון וטיפול נמרץ", "אח/ות בקהילה (קופות חולים, טיפת חלב)", "ניהול סיעוד, הדרכה קלינית ובריאות הציבור", "התמחויות על-בסיסיות (מיילדות, טיפול נמרץ, אונקולוגיה ועוד)"],
+        workday: "07:00 העברת משמרת במחלקה; 08:00 אומדן מטופלים, מתן תרופות ותיאום עם רופאים; 12:30 ליווי משפחות ותיעוד רפואי; 15:00 מסירת משמרת.",
+        continuation: "קורסים על-בסיסיים, תואר שני בסיעוד/מנהל מערכות בריאות/בריאות הציבור, ומסלול אח/ות מומחה/ית קליני/ת.",
+        pros: ["יציבות תעסוקתית גבוהה וביקוש מתמשך בכל רחבי הארץ", "עבודה בעלת משמעות אנושית ישירה והשפעה על חיי מטופלים"],
+        cons: ["משמרות (בוקר/ערב/לילה/שבתות), עומס רגשי ופיזי ואחריות גבוהה", "מעבר של בחינת הרישוי הממשלתית ועמידה בדרישות חיסונים/בריאות חובה"],
+        idealFor: "מי שאכפתי, עמיד במצבי לחץ, מסוגל לעבוד בצוות רפואי ובשטח, ומחפש מקצוע יציב עם שליחות.",
+        skillsToBuild: "ידע במדעים/ביולוגיה, עברית טובה (רמת יע״ל נדרשת), תקשורת אמפתית וחוסן רגשי."
+      },
+      ar: {
+        about: "تخصص صحي سريري يجمع بين العلوم الطبية والحيوية والتدريب العملي المكثف في المستشفيات والعيادات للحصول على ترخيص ممرض/ة مؤهل/ة.",
+        subjects: ["التشريح، علم وظائف الأعضاء والفيزيولوجيا المرضية", "علم الأدوية والأحياء الدقيقة", "أسس التمريض، سلامة المريض والأخلاقيات", "تمريض البالغين، الأطفال، النساء، الصحة النفسية والمجتمع", "تطبيقات سريرية موجّهة في المستشفيات"],
+        duration: "4 سنوات للّقب الأول في التمريض (B.S.N.)، يتبعها امتحان الترخيص الحكومي.",
+        difficulty: "مرتفعة — يجمع بين المواد العلمية المكثفة والالتزام بالحضور والتدريب السريري والمناوبات.",
+        studentDay: "07:30 تدريب سريري صباحي في قسم المستشفى؛ 13:30 نقاش حالات مع المرشدة؛ 15:30 محاضرة أدوية؛ 19:00 توثيق متطلبات التدريب.",
+        careers: ["ممرض/ة مؤهل/ة في أقسام المستشفيات والطوارئ والعناية المركزة", "ممرض/ة في صناديق المرضى وعيادات المجتمع", "إدارة التمريض والإرشاد السريري والصحة العامة", "دورات تخصص متقدمة (القبالة، العناية المركزة، الأورام...)"],
+        workday: "07:00 استلام المناوبة؛ 08:00 متابعة المرضى وإعطاء الأدوية والتنسيق مع الأطباء؛ 12:30 إرشاد العائلات والتوثيق؛ 15:00 تسليم المناوبة.",
+        continuation: "دورات تخصصية متقدمة، لقب ثانٍ في التمريض أو إدارة النظم الصحية أو الصحة العامة، ومسار ممرض أخصائي.",
+        pros: ["طلب مستمر واستقرار وظيفي في جميع أنحاء البلاد", "رسالة إنسانية واضحة وتأثير مباشر على حياة المرضى"],
+        cons: ["عمل بنظام مناوبات (صباح/مساء/ليل)، ضغط جسدي ونفسي ومسؤولية كبيرة", "يتطلب اجتياز امتحان الترخيص الحكومي وشروط التطعيمات والصحة"],
+        idealFor: "من يتحلى بالتعاطف، الثبات تحت الضغط، العمل ضمن فريق طبي والبحث عن مهنة مستقرة وإنسانية.",
+        skillsToBuild: "تقوية العلوم والأحياء، إتقان العبرية (امتحان يعيل)، التواصل المهني والمرونة النفسية."
+      },
+      en: {
+        about: "A clinical healthcare degree combining biomedical sciences with extensive supervised hospital and community placements toward RN licensure.",
+        subjects: ["Anatomy, Physiology & Pathophysiology", "Pharmacology & Microbiology", "Fundamentals of Nursing & Patient Safety", "Adult, Pediatric, Maternal, Mental Health & Community Care", "Supervised Hospital & Clinic Rotations"],
+        duration: "4 years for a B.S.N., followed by the national licensing examination.",
+        difficulty: "High — combines demanding life-science exams with mandatory attendance and clinical shift rotations.",
+        studentDay: "07:30 Hospital ward clinical rotation; 13:30 clinical debrief; 15:30 pharmacology lecture; 19:00 patient care plan review.",
+        careers: ["Registered Nurse in Hospital Wards, ER & ICU", "Community Clinic & Public Health Nurse", "Nursing Management & Clinical Instruction", "Post-basic specializations (Midwifery, ICU, Oncology)"],
+        workday: "07:00 Shift handover; 08:00 patient assessments, medications & physician rounds; 12:30 family guidance & charting; 15:00 handover.",
+        continuation: "Post-basic certifications, M.S.N. / Health Systems Management / Public Health, and Nurse Practitioner tracks.",
+        pros: ["Strong nationwide job stability and continuous healthcare demand", "Meaningful, hands-on human impact every workday"],
+        cons: ["Shift work (evenings, nights, weekends), emotional/physical strain", "Requires passing national licensing and meeting clinical health clearances"],
+        idealFor: "Empathetic, resilient individuals who work well in medical teams and want hands-on clinical impact.",
+        skillsToBuild: "Biology/chemistry readiness, Hebrew/English clinical communication, and stress resilience."
+      }
+    },
+    design: {
+      he: {
+        about: "תואר יצירתי-יישומי העוסק בהפיכת רעיונות ומסרים מורכבים לשפה חזותית חיה: מיתוג, טיפוגרפיה, ממשקים דיגיטליים (UX/UI), איור ואנימציה.",
+        subjects: ["יסודות העיצוב, קומפוזיציה ותורת הצבע", "טיפוגרפיה ועיצוב אותיות", "מיתוג, זהות תאגידית ופרסום", "עיצוב דיגיטלי וחוויית משתמש (UX/UI)", "איור, Motion Design ופרויקטי סטודיו"],
+        duration: "4 שנים לתואר ראשון בעיצוב (B.Des.).",
+        difficulty: "גבוהה בעומס פרויקטים — מעט מבחנים עיוניים, אך שעות סטודיו רבות, הגשות תכופות וביקורות עבודות.",
+        studentDay: "09:00 שיעור סטודיו וביקורת עבודות (קריטיק) מול מרצה וכיתה; 13:00 עבודה על אבטיפוס ב-Figma/Illustrator; 17:00 מחקר משתמשים ושיפור סקיצות.",
+        careers: ["מעצב/ת UX/UI ואפיון מוצר דיגיטלי", "מעצב/ת מיתוג וזהות חזותית", "מעצב/ת Motion ואנימציה", "ארט-דירקשן, פרילנס או עבודה בסטודיו ובהייטק"],
+        workday: "09:30 בריף עם לקוח או מנהל מוצר; 11:00 מחקר מתחרים ועיצוב מסכים ב-Figma; 14:30 פגישת משוב עם מפתחים; 16:30 תיקונים והכנת קבצי ייצור.",
+        continuation: "תואר שני בעיצוב, אינטראקציה וטכנולוגיה, ניהול עיצוב או התמחות בפיתוח Front-End / Product.",
+        pros: ["ביטוי יצירתי משמעותי לצד השתלבות בתעשייה הדיגיטלית ובהייטק (UX/UI)", "מיעוט מבחנים מסורתיים — הלמידה מבוססת עשייה ותיק עבודות"],
+        cons: ["קבלה מותנית בתרגילי מיון, תיק עבודות וראיון אישי", "עלות גבוהה של ציוד (לפטופ חזק, תוכנות, הדפסות) ותחרות על תפקידים ראשונים"],
+        idealFor: "מי שחושב ויזואלית, סקרן לאסתטיקה ולחוויית משתמש, פתוח לביקורת בונה ומוכן לעבודת סטודיו אינטנסיבית.",
+        skillsToBuild: "בניית תיק עבודות מקורי, התנסות ב-Figma/Adobe, פיתוח עין ביקורתית והכנה לתרגילי מיון."
+      },
+      ar: {
+        about: "تخصص إبداعي تطبيقي يحوّل الأفكار والرسائل إلى لغة بصرية واضحة عبر الهوية البصرية، الطباعة، واجهات UX/UI، الرسم والتحريك.",
+        subjects: ["أسس التصميم، التكوين ونظرية الألوان", "الطباعة وتصميم الحروف (Typography)", "بناء الهوية البصرية والعلامات التجارية", "تصميم الواجهات وتجربة المستخدم UX/UI", "الرسوم المتحركة ومشاريع الستوديو"],
+        duration: "4 سنوات للّقب الأول في التصميم (B.Des.).",
+        difficulty: "مرتفعة في عبء المشاريع — امتحانات نظرية قليلة مقابل ساعات ستوديو طويلة وتسليمات ونقد مستمر.",
+        studentDay: "09:00 حصة ستوديو ونقد مشاريع؛ 13:00 العمل على نموذج واجهة في Figma/Illustrator؛ 17:00 بحث مستخدمين وتطوير مسودات.",
+        careers: ["مصمم/ة UX/UI وتجربة منتجات رقمية", "مصمم/ة براندينغ وهوية بصرية", "مصمم/ة Motion ورسوم متحركة", "إدارة فنية أو عمل حر أو شركات تقنية"],
+        workday: "09:30 اجتماع مع العميل أو مدير المنتج؛ 11:00 تصميم واجهات وتجارب؛ 14:30 مراجعة مع المطورين؛ 16:30 تعديلات وتسليم الملفات.",
+        continuation: "لقب ثانٍ في التصميم والتفاعل والتكنولوجيا، أو تخصص في تصميم المنتجات والواجهات.",
+        pros: ["تعبير إبداعي عملي مع فرص دخول للهايتك في UX/UI", "التقييم يعتمد على المشاريع وملف الأعمال أكثر من الحفظ"],
+        cons: ["القبول يشمل اختبارات قدرات إبداعية وملف أعمال ومقابلة", "مصاريف إضافية للمعدات والطباعة والحاسوب، ومنافسة قوية على الوظائف"],
+        idealFor: "أصحاب الحس البصري والاهتمام بتجربة المستخدم، ممن يتقبلون النقد البنّاء ويحبون العمل الإبداعي المكثف.",
+        skillsToBuild: "تجهيز ملف أعمال شخصي، تجربة أدوات التصميم مثل Figma/Adobe والتحضير لامتحانات الفرز."
+      },
+      en: {
+        about: "An applied creative degree transforming ideas into visual communication across branding, typography, UX/UI, illustration, and motion.",
+        subjects: ["Design Foundations, Composition & Color", "Typography & Editorial Design", "Branding & Visual Identity", "Digital Interfaces & UX/UI Design", "Illustration, Motion & Studio Critiques"],
+        duration: "4 years for a B.Des. degree.",
+        difficulty: "High project workload — fewer traditional exams, but intense studio hours, deadlines, and iterative critiques.",
+        studentDay: "09:00 Studio critique session; 13:00 prototyping in Figma/Adobe; 17:00 user testing & refining visual iterations.",
+        careers: ["UX/UI & Product Designer", "Brand & Visual Identity Designer", "Motion / Multimedia Designer", "Creative Studio, Agency, Tech, or Freelance"],
+        workday: "09:30 Product/client brief; 11:00 wireframing & visual prototypes; 14:30 developer handoff sync; 16:30 design refinements.",
+        continuation: "Master's in Design, Human-Computer Interaction (HCI), or Product Management.",
+        pros: ["Creative expression combined with digital tech demand (UX/UI)", "Portfolio-driven, hands-on studio education"],
+        cons: ["Admissions require creative tests, portfolio, and interviews", "Additional hardware/software/printing expenses and portfolio competition"],
+        idealFor: "Visual thinkers passionate about aesthetics, user experience, storytelling, and iterative feedback.",
+        skillsToBuild: "Original portfolio projects, Figma/Adobe practice, and creative problem-solving exercises."
+      }
+    },
+    business: {
+      he: {
+        about: "תואר המקנה הבנה מערכתית של ארגונים, ניהול, מימון, שיווק, אסטרטגיה וקבלת החלטות עסקיות — עם אפשרות להתמחות במערכות מידע, פיננסים או שיווק.",
+        subjects: ["מיקרו ומאקרו כלכלה", "יסודות החשבונאות ומימון תאגידי", "התנהגות ארגונית, משאבי אנוש וניהול פרויקטים", "שיווק דיגיטלי ואסטרטגיה עסקית", "סטטיסטיקה וניתוח החלטות עסקיות"],
+        duration: "3 שנים לתואר ראשון (B.A.).",
+        difficulty: "בינונית — משלב הבנה כמותית בסיסית, עבודות צוות, ניתוח מקרים ומבחנים; מאפשר לרוב לשלב עבודה.",
+        studentDay: "09:00 הרצאה במימון או כלכלה; 12:00 ניתוח מקרה (Case Study) בשיווק עם צוות; 15:30 עבודת סטודנט חלקית בחברה או לימוד למבחן.",
+        careers: ["ניהול פרויקטים ותפעול", "שיווק דיגיטלי, מיתוג ומכירות B2B", "אנליזה עסקית, פיננסים ובנקאות", "משאבי אנוש, פיתוח עסקי ויזמות"],
+        workday: "09:00 סקירת מדדי מכירות וביצוע (KPIs); 11:30 ישיבת תקציב עם צוות תפעול ושיווק; 14:30 משא ומתן עם ספקים/לקוחות; 17:00 תכנון רבעוני.",
+        continuation: "תואר שני במנהל עסקים (MBA), התמחות בייעוץ השקעות/פיננסים או תואר נוסף משלים.",
+        pros: ["גמישות תעסוקתית רחבה וזיקה לשילוב עבודה במהלך התואר", "בסיס טוב למי שרוצה להבין כסף, ניהול ויזמות"],
+        cons: ["תואר כללי יחסית — התמחות מעשית וניסיון עבודה קריטיים כדי לבלוט", "מוסדות פרטיים בתחום יקרים משמעותית ממוסדות מתוקצבים"],
+        idealFor: "מי שאוהב לשלב בין אנשים, מספרים עסקיים, יוזמה, שיווק והובלת פרויקטים.",
+        skillsToBuild: "אקסל, אנגלית עסקית, יוזמות מעשיות והתמחות ממוקדת (כגון מימון, דאטה או שיווק)."
+      },
+      ar: {
+        about: "لقب يمنح فهمًا شاملاً لكيفية عمل المؤسسات عبر الإدارة، التسويق، التمويل، المحاسبة والاستراتيجية واتخاذ القرار.",
+        subjects: ["الاقتصاد الجزئي والكلي", "مبادئ المحاسبة والتمويل", "السلوك التنظيمي وإدارة المشاريع", "التسويق الرقمي والاستراتيجية", "الإحصاء وتحليل القرارات التجارية"],
+        duration: "3 سنوات للّقب الأول (B.A.).",
+        difficulty: "متوسطة — يجمع بين الأساس الكمّي، دراسة الحالات، مشاريع الفريق والامتحانات؛ يتيح غالبًا العمل الجزئي.",
+        studentDay: "09:00 محاضرة تمويل أو اقتصاد؛ 12:00 تحليل حالة شركة مع فريق؛ 15:30 عمل طلابي جزئي أو تحضير عرض.",
+        careers: ["إدارة المشاريع والتشغيل", "التسويق الرقمي والمبيعات", "التحليل المالي والبنوك والمبيعات", "الموارد البشرية، تطوير الأعمال والريادة"],
+        workday: "09:00 مراجعة مؤشرات الأداء؛ 11:30 اجتماع ميزانية وتسويق؛ 14:30 تواصل مع عملاء وموردين؛ 17:00 تخطيط خطوة العمل القادمة.",
+        continuation: "لقب ثانٍ في إدارة الأعمال (MBA)، أو شهادات مالية واستثمارية مهنية.",
+        pros: ["مرونة مهنية واسعة وإمكانية دمج العمل أثناء الدراسة", "قاعدة قوية لفهم الإدارة والمال والريادة"],
+        cons: ["شهادة عامة نسبيًا — الخبرة العملية والتخصص الداخلي مهمان للتميّز", "الأقساط في الكليات الخاصة مرتفعة مقارنة بالمؤسسات المموّلة"],
+        idealFor: "من يحب الجمع بين التواصل مع الناس، التفكير التجاري، المبادرة وقيادة المشاريع.",
+        skillsToBuild: "إتقان Excel، الإنجليزية التجارية، وبناء خبرة عملية أو تخصص واضح في التمويل أو البيانات."
+      },
+      en: {
+        about: "Builds a broad organizational foundation across management, marketing, finance, accounting, operations, and business strategy.",
+        subjects: ["Micro & Macroeconomics", "Accounting & Corporate Finance", "Organizational Behavior & Project Management", "Digital Marketing & Strategy", "Business Statistics & Decision Analysis"],
+        duration: "3 years for a B.A.",
+        difficulty: "Moderate — combines quantitative basics, case studies, and teamwork; typically compatible with part-time student jobs.",
+        studentDay: "09:00 Finance lecture; 12:00 group marketing case study; 15:30 part-time student internship or exam prep.",
+        careers: ["Project & Operations Coordinator", "Digital Marketing & Account Management", "Financial / Business Analyst", "HR, Business Development & Entrepreneurship"],
+        workday: "09:00 Reviewing KPIs; 11:30 budget & campaign sync; 14:30 client or vendor negotiations; 17:00 quarterly planning.",
+        continuation: "MBA, Finance/Investment certifications, or Analytics specializations.",
+        pros: ["Broad career versatility and friendly schedule for working students", "Practical overview of leadership, markets, and finance"],
+        cons: ["General degree — internships and specialization (e.g., finance/analytics) matter to stand out", "Private colleges charge significantly higher tuition than funded institutions"],
+        idealFor: "Goal-oriented students who enjoy people, numbers, initiative, and cross-functional projects.",
+        skillsToBuild: "Excel/data fluency, business English, and early internships."
+      }
+    },
+    biology: {
+      he: {
+        about: "תואר מדעי החוקר את עולם החי והאורגניזמים — מגנטיקה וביוכימיה מולקולרית ועד אקולוגיה ופיזיולוגיה, כולל עבודת מעבדה מעשית.",
+        subjects: ["ביולוגיה של התא וביולוגיה מולקולרית", "גנטיקה ואבולוציה", "ביוכימיה וכימיה אורגנית", "מיקרוביולוגיה, אימונולוגיה ופיזיולוגיה", "מעבדות ניסוי וניתוח נתונים ביולוגיים"],
+        duration: "3 שנים לתואר ראשון (B.Sc.). תפקידי מחקר ופיתוח עצמאיים דורשים לרוב תואר שני/שלישי.",
+        difficulty: "בינונית-גבוהה — שילוב של כימיה, פיזיקה וסטטיסטיקה, מעבדות חובה וכתיבת דוחות מדעיים.",
+        studentDay: "09:00 הרצאה בגנטיקה מולקולרית; 12:00 מעבדת מיקרוביולוגיה של 4 שעות; 17:00 ניתוח תוצאות ניסוי וכתיבת דוח מעבדה.",
+        careers: ["טכנאי/ת ועוזר/ת מעבדה בתעשיית הביוטק, הפארמה והמזון", "בקרת איכות (QA/QC) וניסויים קליניים (CRA)", "מסלול הסבה/הוראת מדעים או בסיס ללימודי רפואה 4-שנתיים", "לאחר תואר שני/דוקטורט: חוקר/ת בפארמה ובאקדמיה"],
+        workday: "08:30 הכנת דגימות ותמיסות במעבדה; 11:30 הרצת בדיקות PCR/בקרת איכות; 14:30 ניתוח ממצאים בישיבת צוות R&D; 16:30 תיעוד פרוטוקולים.",
+        continuation: "תואר שני/שלישי במדעי החיים, ביוטכנולוגיה, ביואינפורמטיקה, או מועמדות למסלול רפואה 4-שנתי (בכפוף לתנאי הקבלה).",
+        pros: ["בסיס מדעי מרתק עם מגוון מסלולי המשך בביוטק, מחקר ובריאות", "שילוב מוחשי בין חומר תיאורטי לניסויים במעבדה"],
+        cons: ["תואר ראשון בלבד מגביל חלק ממשרות המחקר והשכר — רבים ממשיכים לתואר מתקדם", "תואר בביולוגיה אינו מקנה רישיון לעסוק ברפואה"],
+        idealFor: "מי שסקרן להבין איך פועלים תאים, גנים וגוף האדם, נהנה ממעבדה ומדיוק מדעי.",
+        skillsToBuild: "בסיס במתמטיקה ובמדעים (ביולוגיה/כימיה), אנגלית מדעית וסקרנות מחקרית."
+      },
+      ar: {
+        about: "لقب علمي يبحث في الحياة والكائنات من الجينات والبيوكيمياء الجزيئية حتى علم البيئة والفيزيولوجيا مع تدريب مخبري عملي.",
+        subjects: ["بيولوجيا الخلية والبيولوجيا الجزيئية", "علم الوراثة والتطور", "الكيمياء الحيوية والعضوية", "الأحياء الدقيقة والمناعة والفيزيولوجيا", "مختبرات تجريبية وتحليل نتائج علمية"],
+        duration: "3 سنوات للّقب الأول (B.Sc.)؛ البحث والتطوير المستقل يتطلب غالبًا لقبًا ثانيًا أو دكتوراه.",
+        difficulty: "متوسطة إلى مرتفعة — يشمل كيمياء وإحصاء ومختبرات إلزامية وكتابة تقارير علمية.",
+        studentDay: "09:00 محاضرة وراثة جزيئية؛ 12:00 مختبر أحياء دقيقة لمدة 4 ساعات؛ 17:00 تحليل النتائج وكتابة تقرير المختبر.",
+        careers: ["فني/ة ومساعد/ة مختبر في التكنولوجيا الحيوية والأدوية والغذاء", "مراقبة الجودة والتجارب السريرية (QC/CRA)", "تدريس العلوم أو أساس للتقديم لمسار الطب الرباعي", "بعد اللقب الثاني/الدكتوراه: باحث/ة في الصناعات الدوائية والأكاديميا"],
+        workday: "08:30 تحضير العينات والمحاليل في المختبر؛ 11:30 إجراء فحوصات مخبرية وضبط الجودة؛ 14:30 تحليل النتائج مع الفريق؛ 16:30 توثيق السجلات.",
+        continuation: "لقب ثانٍ أو دكتوراه في علوم الحياة، البيوتكنولوجيا، المعلوماتية الحيوية، أو التقديم لمسار الطب ذي الـ4 سنوات (حسب الشروط).",
+        pros: ["فهم علمي عميق للحياة ومسارات متعددة في الأبحاث والتكنولوجيا الحيوية", "دمج واضح بين المحاضرات والتجربة المخبرية العملية"],
+        cons: ["اللقب الأول وحده يحدّ من وظائف البحث المستقل — كثيرون يكملون للّقب الثاني", "شهادة الأحياء لا تعطي رخصة لممارسة الطب"],
+        idealFor: "من تثيره الخلية والجينات والطبيعة، ويستمتع بالتجارب المخبرية والدقة العلمية.",
+        skillsToBuild: "تقوية العلوم والرياضيات، الإنجليزية العلمية، ودقة الملاحظة والتحليل."
+      },
+      en: {
+        about: "A life-sciences degree exploring living systems from molecular genetics and biochemistry to ecology and physiology, with hands-on lab work.",
+        subjects: ["Cell & Molecular Biology", "Genetics & Evolution", "Biochemistry & Organic Chemistry", "Microbiology, Immunology & Physiology", "Experimental Labs & Data Analysis"],
+        duration: "3 years for a B.Sc.; independent R&D roles typically require M.Sc./Ph.D.",
+        difficulty: "Moderate-High — blends chemistry, statistics, mandatory lab hours, and technical lab reports.",
+        studentDay: "09:00 Molecular genetics lecture; 12:00 4-hour microbiology lab; 17:00 data analysis & lab report writing.",
+        careers: ["Lab Technician / Assistant in Biotech, Pharma & Food", "Quality Control (QC) & Clinical Research Associate (CRA)", "Science Teaching (with cert) or 4-year Med School applicant", "After M.Sc./Ph.D.: Research Scientist in Biotech or Academia"],
+        workday: "08:30 Sample & reagent prep; 11:30 running assays/QC tests; 14:30 R&D data review meeting; 16:30 protocol documentation.",
+        continuation: "M.Sc./Ph.D. in Life Sciences, Biotechnology, Bioinformatics, or 4-year MD track (subject to admission).",
+        pros: ["Strong scientific foundation opening research, biotech, and health gateways", "Concrete blend of theory and experimental lab practice"],
+        cons: ["Advancement in research usually requires postgraduate degrees", "A Biology B.Sc. does not qualify for medical practice"],
+        idealFor: "Curious minds drawn to genetics, lab experiments, healthcare science, and systematic discovery.",
+        skillsToBuild: "Science/math foundation, scientific English, and methodical lab habits."
+      }
+    },
+    education: {
+      he: {
+        about: "תואר העוסק בהתפתחות הילד והאדם, פדגוגיה, הוראה, חינוך מיוחד והובלת תהליכי למידה. חשוב לוודא שהמסלול כולל תעודת הוראה אם המטרה היא הוראה בבתי ספר.",
+        subjects: ["פסיכולוגיה התפתחותית וחינוכית", "תורת ההוראה (פדגוגיה) והערכת למידה", "חינוך מיוחד, לקויות למידה והכלה", "סוציולוגיה ומדיניות חינוך", "התנסות מעשית (פרקטיקום) במוסדות חינוך"],
+        duration: "3–4 שנים (תואר B.Ed. כולל לרוב תעודת הוראה ב־4 שנים כולל סטאז׳; תואר B.A. כללי בחינוך הוא 3 שנים ולעיתים דורש השלמת תעודת הוראה).",
+        difficulty: "בינונית — הדגש הוא על עבודות, תכנון שיעורים, רפלקציה, התנסות בשטח ועמידה מול קהל.",
+        studentDay: "08:30 סדנת פרקטיקום בבית ספר יסודי/תיכון; 13:00 הרצאה בפסיכולוגיה חינוכית; 16:00 בניית מערך שיעור ופעילות מותאמת.",
+        careers: ["הוראה בבתי ספר וגנים (בכפוף לתעודת הוראה וסטאז׳)", "חינוך מיוחד והוראה מתקנת", "פיתוח הדרכה ולמידה בארגונים (EdTech / L&D)", "חינוך בלתי פורמלי, ניהול תוכניות נוער והכוונה לייעוץ חינוכי"],
+        workday: "08:00 הוראה בכיתה או קבוצה קטנה; 11:30 פגישת צוות רב-מקצועי ותוכנית אישית לתלמיד; 14:30 שיחות הורים, משוב והכנת חומרי למידה.",
+        continuation: "תואר שני בייעוץ חינוכי, לקויות למידה, ניהול מערכות חינוך, או טיפול בהבעה ויצירה.",
+        pros: ["השפעה ישירה ומשמעותית על הדור הצעיר", "במסלולי הוראה מסוימים קיימות מלגות ייעודיות/הלוואות מותנות מטעם משרד החינוך"],
+        cons: ["שחיקה רגשית, ניהול כיתה ועומס הכנות", "לא כל תואר ראשון בחינוך (B.A.) מקנה רישיון הוראה בלי תעודת הוראה וסטאז׳"],
+        idealFor: "מי שנהנה מהסברה, סבלנות, תקשורת עם ילדים או נוער, ורצון להשפיע חברתית.",
+        skillsToBuild: "כישורי הדרכה והצגה, ניסיון בהוראה/נוער, שפה גבוהה (כולל יע״ל במידת הצורך) ואינטליגנציה רגשית."
+      },
+      ar: {
+        about: "تخصص يركز على نمو الطفل والإنسان، طرائق التدريس، التربية الخاصة وقيادة عمليات التعلّم. تأكّد من شمول شهادة التدريس إذا كان هدفك التعليم المدرسي.",
+        subjects: ["علم النفس النمائي والتربوي", "طرائق التدريس والتقييم التربوي", "التربية الخاصة وصعوبات التعلّم والدمج", "علم اجتماع التربية والسياسات التعليمية", "تطبيق عملي ميداني في المدارس والروضات"],
+        duration: "3–4 سنوات (B.Ed. يشمل عادة شهادة تدريس في 4 سنوات مع ستاج؛ B.A. في التربية 3 سنوات وقد يحتاج استكمال شهادة تدريس).",
+        difficulty: "متوسطة — التركيز على الأبحاث التربوية، التخطيط، الوقوف أمام الصفوف والتطبيق العملي.",
+        studentDay: "08:30 تطبيق عملي في مدرسة؛ 13:00 محاضرة علم نفس تربوي؛ 16:00 تحضير خطة درس وتنسيق مع المرشد.",
+        careers: ["معلم/ة في المدارس والروضات (بعد شهادة التدريس والستاج)", "التربية الخاصة والتعليم العلاجي", "تطوير التدريب والتعلّم الرقمي (EdTech)", "التربية اللامنهجية وتنسيق البرامج المجتمعية"],
+        workday: "08:00 تدريس في الصف؛ 11:30 اجتماع طاقم لبناء خطة دعم لطالب؛ 14:30 تواصل مع الأهل وتقييم مهام وتحضير الدروس.",
+        continuation: "لقب ثانٍ في الاستشارة التربوية، صعوبات التعلّم، إدارة المؤسسات التربوية أو العلاج بالفنون.",
+        pros: ["أثر إنساني ومجتمعي مباشر في حياة الطلاب", "تتوفر أحيانًا منح وقروض مشروطة من وزارة التربية لمسارات التدريس"],
+        cons: ["جهد عاطفي وإداري ومواجهة ضغوط الصف", "ليس كل لقب B.A. في التربية يمنح رخصة تدريس بدون شهادة تدريس وستاج"],
+        idealFor: "من يملك الصبر، مهارة الشرح، محبة العمل مع الأطفال والشباب والرغبة في إحداث تغيير مجتمعي.",
+        skillsToBuild: "خبرة في الإرشاد أو الشباب، مهارات تواصل، إتقان اللغة المطلوبة والمرونة التربوية."
+      },
+      en: {
+        about: "Explores child/human development, pedagogy, inclusive education, and curriculum design. Check whether your track includes a Teaching Certificate if you aim to teach in schools.",
+        subjects: ["Developmental & Educational Psychology", "Pedagogy, Curriculum & Assessment", "Special Education & Inclusion", "Sociology of Education", "Supervised School Practicum"],
+        duration: "3–4 years (B.Ed. usually integrates a Teaching Certificate over 4 years with internship; a general Education B.A. is 3 years and may require adding certification).",
+        difficulty: "Moderate — emphasizes lesson planning, reflective writing, classroom management, and fieldwork.",
+        studentDay: "08:30 Supervised school practicum; 13:00 educational psychology lecture; 16:00 designing differentiated lesson materials.",
+        careers: ["School / Early Childhood Teacher (with teaching credential & internship)", "Special Education & Learning Specialist", "Instructional Design / EdTech / L&D", "Youth Programs & Non-Formal Education (or School Counseling after M.A.)"],
+        workday: "08:00 Teaching classes; 11:30 multidisciplinary student-support meeting; 14:30 parent updates, grading & lesson prep.",
+        continuation: "M.A. in Educational Counseling, Learning Disabilities, Educational Leadership, or Expressive Arts Therapy.",
+        pros: ["Direct human impact and meaningful community work", "Ministry of Education conditional loans/scholarships often exist in teaching tracks"],
+        cons: ["Emotional and administrative workload in classrooms", "A general B.A. in Education does not grant a teaching license without certification"],
+        idealFor: "Patient communicators who enjoy mentoring youth, explaining ideas, and shaping learning environments.",
+        skillsToBuild: "Youth mentoring/tutoring experience, communication clarity, language fluency, and emotional resilience."
+      }
+    }
+  };
+
+  // Real Israeli universities & colleges per major (with explicit verification flags & official URLs)
+  const INSTITUTIONS_BY_MAJOR = {
+    cs: [
+      {
+        id: "tau", region: "center", type: "university", funded: true,
+        name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        program: { he: "תואר ראשון במדעי המחשב (B.Sc.)", ar: "لقب أول في علوم الحاسوب (B.Sc.)", en: "B.Sc. in Computer Science" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "סכם מדעים מדויקים ~705+, פסיכומטרי 660+, מתמטיקה 5 יח״ל 80+ או 4 יח״ל 88+ (או בחינת סיווג).", ar: "سخم ~705+، بسيخومتري 660+، رياضيات 5 وحدات 80+ أو 4 وحدات 88+.", en: "Composite cutoff ~705+, Psychometric 660+, Math 5u 80+ or 4u 88+ (or placement test)." },
+        psychoBagrut: { he: "פסיכומטרי 660+ ושקלול בגרויות גבוה", ar: "بسيخومتري 660+ ومعدل بجروت عالٍ", en: "Psychometric 660+ & high Bagrut" },
+        languageReq: { he: "סיווג אנגלית (לפחות מתקדמים א׳; פטור עד סוף שנה א׳) ועברית/יע״ל לפי תקנון האוניברסיטה.", ar: "تصنيف إنجليزية + متطلبات العبرية/يعيل وفق أنظمة الجامعة.", en: "English classification + Hebrew/YAEL per university rules." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה (תשפ״ז, לפני נלווים).", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة (قبل الإضافات).", en: "Publicly funded base ~₪12,203/yr (2026/27, excl. extras)." },
+        scholarships: { he: "מלגות סיוע כלכלי, הצטיינות ופר״ח (זכאות נבדקת באתר המלגות).", ar: "منح اقتصادية، تفوّق وبيرح (تُفحص الأهلية في موقع الجامعة).", en: "Need/merit grants & Perach (verify eligibility)." },
+        dorms: { he: "יש מעונות (כגון מעונות איינשטיין, כ־2,100–2,200 ₪/חודש לחדר משותף לדוגמה — לבדוק מחירון עדכני).", ar: "يتوفر سكن طلابي (~2,100–2,200 ₪/شهر كمثال تقريبي — يجب فحص التسعيرة).", en: "Student dorms available (check current rates & eligibility)." },
+        dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
+        url: "https://exact-sciences.tau.ac.il/yedion_computer_programs_bsc"
+      },
+      {
+        id: "haifa", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "תואר ראשון במדעי המחשב (B.Sc.)", ar: "لقب أول في علوم الحاسوب (B.Sc.)", en: "B.Sc. in Computer Science" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "סכם 700+ (המתנה 680–699), מתמטיקה 5 יח״ל 75+ או 4 יח״ל 90+; קיימים גם אפיקי קבלה חלופיים.", ar: "سخم 700+ (انتظار 680–699)، رياضيات 5 وحدات 75+ أو 4 وحدات 90+.", en: "Composite 700+ (waitlist 680–699), Math 5u 75+ or 4u 90+." },
+        psychoBagrut: { he: "סכם 700+ (או מסלול מותאם לפי תקנון)", ar: "سخم 700+ أو مسار بديل وفق الأنظمة", en: "Composite 700+ or alternative track" },
+        languageReq: { he: "אנגלית רמת טרום-בסיסי ומעלה, ועמידה בדרישות הידע בעברית (יע״ל/יעלנ״ט במידת הצורך).", ar: "إنجليزية مستوى تمهيدي على الأقل + متطلبات اللغة العبرية (يعيل).", en: "English placement & Hebrew/YAEL requirement where applicable." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה (תשפ״ז).", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות דיקנאט הסטודנטים, מלגות חברתיות ופר״ח (בכפוף לתנאי זכאות).", ar: "منح عمادة الطلبة ومنح اجتماعية وبيرح (حسب الأهلية).", en: "Dean of Students grants & Perach (verify eligibility)." },
+        dorms: { he: "יש מעונות בקמפוס (מעונות פדרמן/טליה — יש לבדוק זמינות ומחירון באתר המעונות).", ar: "يتوفر سكن داخل الحرم (يجب فحص التوفر والأسعار بالموقع).", en: "On-campus dorms available (verify rates)." },
+        dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
+        url: "https://admissions.haifa.ac.il/"
+      },
+      {
+        id: "mta", region: "center", type: "college", funded: true,
+        name: { he: "המכללה האקדמית תל אביב-יפו (MTA)", ar: "الكلية الأكاديمية تل أبيب–يافا (MTA)", en: "Academic College of Tel Aviv–Yaffo" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب–يافا", en: "Tel Aviv–Yaffo" },
+        program: { he: "תואר ראשון במדעי המחשב (B.Sc.)", ar: "لقب أول في علوم الحاسوب (B.Sc.)", en: "B.Sc. in Computer Science" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "מתמטיקה 4 יח״ל 90+ או 5 יח״ל 70+, ציון משולב 630+ או פסיכומטרי 670+ או בגרות 102+ (ויש מסלולים מתוגברים/מכינה).", ar: "رياضيات 4 وحدات 90+ أو 5 وحدات 70+، علامة مدمجة 630+ أو بسيخومتري 670+ أو بجروت 102+.", en: "Math 4u 90+ or 5u 70+, combined 630+ or Psychometric 670+ or Bagrut 102+ (prep tracks exist)." },
+        psychoBagrut: { he: "פסיכומטרי 670+ או משולב 630+ או בגרות 102+", ar: "بسيخومتري 670+ أو مدمج 630+ أو بجروت 102+", en: "Psychometric 670+ / combined 630+ / Bagrut 102+" },
+        languageReq: { he: "אנגלית 100+ בפרק האנגלית/אמי״ר; דרישות עברית לפי תקנון המכללה.", ar: "إنجليزية 100+ في البسيخومتري/أمير؛ ومتطلبات العبرية حسب النظام.", en: "English 100+ (Psychometric/AMIR) + Hebrew requirement." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי, בכפוף למודל וינוגרד).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded university-rate tuition (~₪12,203/yr base)." },
+        scholarships: { he: "מלגות משרד הביטחון, דיקנאט, פר״ח ומלגות הצטיינות (בבדיקה באתר המכללה).", ar: "منح تفوّق، عمادة الطلبة وبيرح (تُفحص في موقع الكلية).", en: "Dean & merit scholarships (verify online)." },
+        dorms: { he: "יש מעונות סטודנטים בקמפוס יפו.", ar: "يوجد سكن طلابي تابع للكلية.", en: "Student dorms available." },
+        dormUrl: "https://www.mta.ac.il/dormitories",
+        url: "https://www.mta.ac.il/"
+      },
+      {
+        id: "colman", region: "center", type: "college", funded: false,
+        name: { he: "המסלול האקדמי המכללה למינהל", ar: "الكلية الأكاديمية للإدارة (ريشون لتسيون)", en: "College of Management Academic Studies" },
+        city: { he: "ראשון לציון", ar: "ريشون لتسيون", en: "Rishon LeZion" },
+        program: { he: "תואר ראשון במדעי המחשב (B.Sc.)", ar: "لقب أول في علوم الحاسوب (B.Sc.)", en: "B.Sc. in Computer Science" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "בגרות 85+ עם מתמטיקה 5 יח״ל 70+ / 4 יח״ל 80+ ומבדק פנימי, או פסיכומטרי 600+ וכמותי 120+.", ar: "بجروت 85+ مع رياضيات 5 وحدات 70+ / 4 وحدات 80+ وفحص داخلي، أو بسيخومتري 600+ وكمّي 120+.", en: "Bagrut 85+ with Math 5u 70+ / 4u 80+ & internal test, or Psychometric 600+ (quant 120+)." },
+        psychoBagrut: { he: "פסיכומטרי 600+ או בגרות 85+ עם מבדק פנימי", ar: "بسيخومتري 600+ أو بجروت 85+ مع اختبار داخلي", en: "Psychometric 600+ or Bagrut 85+ + internal exam" },
+        languageReq: { he: "אנגלית ודרישות קבלה לשפה בהתאם לתקנון המכללה (יש לאמת פרטים באתר).", ar: "شروط الإنجليزية واللغة وفق أنظمة الكلية (يُرجى التحقق).", en: "English & language placement per college rules (verify online)." },
+        tuition: { he: "מוסד פרטי (לא מתוקצב) — אומדן שנה א׳ סביב 38,900 ₪ (יש לאמת בתקנון השנתי).", ar: "مؤسسة خاصة غير مموّلة — تقدير السنة الأولى نحو 38,900 ₪ (يجب التأكد).", en: "Private (non-funded) — Year 1 estimate ~₪38,900 (confirm official tariff)." },
+        scholarships: { he: "מלגות סיוע והצטיינות של המכללה (זכאות משתנה לפי תקנון).", ar: "منح مساعدة وتفوّق من الكلية (حسب الأهلية).", en: "Institutional merit & need grants (verify online)." },
+        dorms: { he: "לא דווחו מעונות מוסדיים במאגר הקיים — יש לבדוק פתרונות דיור בסביבה.", ar: "لا معلومات مؤكدة عن سكن تابع للمؤسسة — افحص السكن في المنطقة.", en: "Institution-run dorms not confirmed — check nearby housing." },
+        url: "https://www.colman.ac.il/"
+      }
+    ],
+    psych: [
+      {
+        id: "mta", region: "center", type: "college", funded: true,
+        name: { he: "המכללה האקדמית תל אביב-יפו (MTA)", ar: "الكلية الأكاديمية تل أبيب–يافا (MTA)", en: "Academic College of Tel Aviv–Yaffo" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب–يافا", en: "Tel Aviv–Yaffo" },
+        program: { he: "תואר ראשון בפסיכולוגיה (B.A.)", ar: "لقب أول في علم النفس (B.A.)", en: "B.A. in Psychology" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "פסיכומטרי 605+, או ציון משולב 620+, או בגרות 104+ (102+ עם 4 יח״ל מתמטיקה 75+); מתמטיקה 3 יח״ל 80+ / 4–5 יח״ל 55+.", ar: "بسيخومتري 605+، أو علامة مدمجة 620+، أو بجروت 104+؛ رياضيات 3 وحدات 80+ أو 4–5 وحدات 55+.", en: "Psychometric 605+, combined 620+, or Bagrut 104+; Math 3u 80+ or 4–5u 55+." },
+        psychoBagrut: { he: "פסיכומטרי 605+ / משולב 620+ / בגרות 104+", ar: "بسيخومتري 605+ / مدمج 620+ / بجروت 104+", en: "Psychometric 605+ / combined 620+ / Bagrut 104+" },
+        languageReq: { he: "רמת אנגלית לפי סיווג פסיכומטרי/אמי״ר; יע״ל בעברית במידת הצורך.", ar: "مستوى الإنجليزية وفق البسيخومتري/أمير؛ ويعيل في العبرية عند اللزوم.", en: "English placement & Hebrew YAEL where required." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base tuition (~₪12,203/yr)." },
+        scholarships: { he: "מלגות סיוע, דיקנאט ופר״ח (לפי זכאות).", ar: "منح عمادة، مساعدة مالية وبيرح.", en: "Dean, need-based & Perach grants." },
+        dorms: { he: "יש מעונות סטודנטים בקמפוס.", ar: "يوجد سكن طلابي في الحرم.", en: "On-campus dorms available." },
+        dormUrl: "https://www.mta.ac.il/dormitories",
+        url: "https://www.mta.ac.il/"
+      },
+      {
+        id: "haifa", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "תואר ראשון בפסיכולוגיה (B.A.)", ar: "لقب أول في علم النفس (B.A.)", en: "B.A. in Psychology" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "ציון סכם 650+ (טווח המתנה 630–649) ותעודת בגרות מלאה.", ar: "سخم 650+ (نطاق انتظار 630–649) وشهادة بجروت كاملة.", en: "Composite score 650+ (waitlist 630–649) & full Bagrut." },
+        psychoBagrut: { he: "סכם משוקלל 650+ (בגרות + פסיכומטרי)", ar: "سخم موزون 650+ (بجروت + بسيخومتري)", en: "Composite 650+ (Bagrut + Psychometric)" },
+        languageReq: { he: "אנגלית טרום-בסיסי ומעלה; לבוגרי תיכון לא-עברי: יע״ל/יעלנ״ט 90+ (או השלמה בשנה א׳).", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 90+ لخريجي المدارس غير العبرية.", en: "English placement + Hebrew YAEL 90+ if non-Hebrew high school." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע כלכלי, הצטיינות ופר״ח באתר דיקנאט הסטודנטים.", ar: "منح اقتصادية وتفوّق وبيرح عبر عمادة الطلبة.", en: "Dean of Students grants & Perach." },
+        dorms: { he: "יש מעונות בקמפוס הכרמל.", ar: "يتوفر سكن في الحرم الجامعي.", en: "On-campus dorms available." },
+        dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
+        url: "https://admissions.haifa.ac.il/social-sciences/program/3268/"
+      },
+      {
+        id: "tau", region: "center", type: "university", funded: true,
+        name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        program: { he: "תואר ראשון במדעי הפסיכולוגיה (B.A.)", ar: "لقب أول في علم النفس (B.A.)", en: "B.A. in Psychological Sciences" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "ציון התאמה סביב 660+ (משתנה לפי שנתון), או פסיכומטרי 730+ עם בגרות, או חלופות קורסים מקוונים.", ar: "علامة ملاءمة ~660+، أو بسيخومتري 730+ مع بجروت، أو مسارات بديلة عبر مساقات.", en: "Composite cutoff ~660+, or Psychometric 730+ with Bagrut, or online-course tracks." },
+        psychoBagrut: { he: "סכם ~660+ / פסיכומטרי 730+", ar: "سخم ~660+ / بسيخومتري 730+", en: "Composite ~660+ / Psychometric 730+" },
+        languageReq: { he: "אנגלית ועברית (יע״ל) בהתאם לדרישות הכלל-אוניברסיטאיות.", ar: "متطلبات الإنجليزية والعبرية (يعيل) وفق أنظمة الجامعة.", en: "University-wide English & Hebrew (YAEL) rules." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע והצטיינות של דקאנט הסטודנטים (נבדק לפי זכאות).", ar: "منح مساعدة وتفوّق من عمادة الطلبة.", en: "TAU Dean financial & merit aid." },
+        dorms: { he: "יש מעונות סטודנטים.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
+        dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
+        url: "https://www.tau.ac.il/"
+      },
+      {
+        id: "colman", region: "center", type: "college", funded: false,
+        name: { he: "המסלול האקדמי המכללה למינהל", ar: "الكلية الأكاديمية للإدارة", en: "College of Management Academic Studies" },
+        city: { he: "ראשון לציון", ar: "ريشون لتسيون", en: "Rishon LeZion" },
+        program: { he: "תואר ראשון בפסיכולוגיה (B.A.)", ar: "لقب أول في علم النفس (B.A.)", en: "B.A. in Psychology" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "ממוצע בגרות משוקלל 94+, או פסיכומטרי 590+ עם בגרות 85+, או אקדמאים 85+.", ar: "معدل بجروت موزون 94+، أو بسيخومتري 590+ مع بجروت 85+، أو لقب أول 85+.", en: "Weighted Bagrut 94+, or Psychometric 590+ with Bagrut 85+, or prior degree 85+." },
+        psychoBagrut: { he: "בגרות 94+ או פסיכומטרי 590+ + בגרות 85+", ar: "بجروت 94+ أو بسيخومتري 590+ وبجروت 85+", en: "Bagrut 94+ or Psychometric 590+ & Bagrut 85+" },
+        languageReq: { he: "רמות אנגלית ועברית לפי תקנון המוסד.", ar: "متطلبات اللغة حسب أنظمة المؤسسة.", en: "English & Hebrew placement per college rules." },
+        tuition: { he: "פרטי (לא מתוקצב) — אומדן ~37,900 ₪ שנה א׳ ו-~33,900 ₪ בשנים מתקדמות (~105,700 ₪ לתואר, ללא נלווים; יש לאמת בתקנון).", ar: "خاص غير مموّل — تقدير ~37,900 ₪ سنة أولى و~33,900 ₪ لاحقًا (يجب التأكد من الكلية).", en: "Private (non-funded) — est. ~₪37,900 Yr1 & ~₪33,900 Yr2–3 (verify online)." },
+        scholarships: { he: "מלגות מכללה לפי תנאים (לבדוק באתר המוסד).", ar: "منح داخلية وفق شروط المؤسسة.", en: "Institutional scholarships (verify eligibility)." },
+        dorms: { he: "לא אומתו מעונות מוסדיים.", ar: "لم يؤكد سكن تابع للمؤسسة.", en: "Institution-run dorms not confirmed." },
+        url: "https://www.colman.ac.il/"
+      }
+    ],
+    data: [
+      {
+        id: "haifa", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "תואר ראשון במדעי הנתונים (B.Sc.)", ar: "لقب أول في علم البيانات (B.Sc.)", en: "B.Sc. in Data Science" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "סכם 700+ (המתנה 680–699), מתמטיקה 4 יח״ל 90+ או 5 יח״ל 75+; קיימים מסלולי קבלה חלופיים (כגון אופק).", ar: "سخم 700+ (انتظار 680–699)، رياضيات 4 وحدات 90+ أو 5 وحدات 75+.", en: "Composite 700+ (waitlist 680–699), Math 4u 90+ or 5u 75+." },
+        psychoBagrut: { he: "סכם 700+ ומתמטיקה מוגברת", ar: "سخم 700+ ورياضيات متقدمة", en: "Composite 700+ & strong Math" },
+        languageReq: { he: "אנגלית טרום-בסיסי ומעלה; יע״ל/יעלנ״ט 120+ למי שנדרש בעברית.", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 120+ بالعبرية لمن يلزم.", en: "English placement; Hebrew YAEL 120+ where required." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע והצטיינות דרך דיקנאט הסטודנטים.", ar: "منح مساعدة وتفوّق عبر عمادة الطلبة.", en: "Dean of Students grants." },
+        dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
+        dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
+        url: "https://shnaton2027.haifa.ac.il/2026/06/30/232-%D7%AA%D7%95%D7%90%D7%A8-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%91%D7%9E%D7%93%D7%A2%D7%99-%D7%94%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D-b-sc/"
+      },
+      {
+        id: "technion", region: "north", type: "university", funded: true,
+        name: { he: "הטכניון", ar: "التخنيון", en: "Technion" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "הנדסת נתונים ומידע (B.Sc.)", ar: "هندسة البيانات والمعلومات (B.Sc.)", en: "B.Sc. in Data & Information Engineering" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "סכם טכניוני משוער סביב ~91, מתמטיקה 5 יח״ל 70+ (או 4 יח״ל עם סיווג); קבלה תחרותית.", ar: "سخم تخنيوني تقديري نحو ~91، رياضيات 5 وحدات 70+.", en: "Estimated Technion cutoff ~91, Math 5u 70+ (competitive)." },
+        psychoBagrut: { he: "סכם ~91 (שקלול בגרות ריאלית ופסיכומטרי)", ar: "سخم ~91 (موزون بجروت علمي وبسيخومتري)", en: "Technion score ~91" },
+        languageReq: { he: "אנגלית 104+ בפסיכומטרי/אמי״ר; עברית לפי תקנון הטכניון.", ar: "إنجليزية 104+ في البسيخومتري/أمير؛ والعبرية حسب نظام التخنيون.", en: "English 104+ (Psychometric/AMIR) + Hebrew requirement." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה (ל־4 שנים).", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة (لـ4 سنوات).", en: "Publicly funded base ~₪12,203/yr (4 years)." },
+        scholarships: { he: "מלגות סיוע, הצטיינות ופר״ח (בכפוף לתנאים).", ar: "منح مساعدة وتفوّق وبيرح.", en: "Merit, need & Perach scholarships." },
+        dorms: { he: "יש מעונות נרחבים בקמפוס הטכניון.", ar: "يتوفر سكن طلابي واسع في الحرم.", en: "Extensive on-campus dorms." },
+        dormUrl: "https://dean.technion.ac.il/dormitories/",
+        url: "https://www.technion.ac.il/"
+      },
+      {
+        id: "afeka", region: "center", type: "college", funded: true,
+        name: { he: "מכללת אפקה להנדסה", ar: "كلية أفيكا للهندسة", en: "Afeka College of Engineering" },
+        city: { he: "תל אביב", ar: "تل أبيب", en: "Tel Aviv" },
+        program: { he: "תואר ראשון במדעי הנתונים ובינה מלאכותית (B.Sc.)", ar: "لقب أول في علم البيانات والذكاء الاصطناعي (B.Sc.)", en: "B.Sc. in Data Science & AI" },
+        duration: { he: "3–4 שנים (לבדוק מבנה מסלול עדכני באתר)", ar: "3–4 سنوات (راجع هيكل المسار بالموقع)", en: "3–4 years (confirm current track length)" },
+        admission: { he: "ללא פסיכומטרי: מתמטיקה 4 יח״ל 85–90+ או 5 יח״ל 75–80+ (תלוי מוגבר מדעי) ואנגלית 4 יח״ל 70+/5 יח״ל 60+; או פסיכומטרי 600–620+ (כמותי 115+).", ar: "بدون بسيخومتري: رياضيات 4 وحدات 85–90+ أو 5 وحدات 75–80+؛ أو بسيخومتري 600–620+ (كمّي 115+).", en: "No-Psychometric Bagrut track (Math 4u 85–90+ / 5u 75–80+) or Psychometric 600–620+ (quant 115+)." },
+        psychoBagrut: { he: "בגרות מדעית גבוהה או פסיכומטרי 600–620+", ar: "بجروت علمي عالٍ أو بسيخومتري 600–620+", en: "High science Bagrut or Psychometric 600–620+" },
+        languageReq: { he: "אנגלית בבגרות 4 יח״ל 70+ / 5 יח״ל 60+ וסיווג אקדמי/עברית לפי התקנון.", ar: "إنجليزية بجروت 4 وحدات 70+ / 5 وحدات 60+ وتصنيف لغة.", en: "English 4u 70+ / 5u 60+ plus placement rules." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base tuition (~₪12,203/yr)." },
+        scholarships: { he: "מלגות מכללה, קרן לחיילים משוחררים ופר״ח.", ar: "منح الكلية وبيرح حسب الأهلية.", en: "College & Perach grants (verify eligibility)." },
+        dorms: { he: "לא אומתו מעונות של המוסד עצמו.", ar: "لم يؤكد سكن تابع للكلية نفسها.", en: "Institution-run dorms not confirmed." },
+        url: "https://www.afeka.ac.il/academic-departments/"
+      }
+    ],
+    nursing: [
+      {
+        id: "tau", region: "center", type: "university", funded: true,
+        name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        program: { he: "תואר ראשון במדעי האחיוּת / סיעוד (B.S.N.)", ar: "لقب أول في علوم التمريض (B.S.N.)", en: "B.S.N. in Nursing Sciences" },
+        duration: { he: "3.5–4 שנים (כולל הסמכה קלינית)", ar: "3.5–4 سنوات (مع التأهيل السريري)", en: "3.5–4 years (incl. clinical certification)" },
+        admission: { he: "פסיכומטרי 520+, ציון התאמה מינימלי 530+, מבדק התאמה למקצוע טיפולי וראיון לפי החלטת ועדת הקבלה.", ar: "بسيخومتري 520+، علامة ملاءمة 530+، اختبار ملاءمة لمهنة علاجية ومقابلة شخصية.", en: "Psychometric 520+, composite 530+, suitability screening & interview." },
+        psychoBagrut: { he: "פסיכומטרי 520+ וסכם 530+", ar: "بسيخومتري 520+ وملاءمة 530+", en: "Psychometric 520+ & composite 530+" },
+        languageReq: { he: "דרישות אנגלית ועברית (יע״ל) כלליות של האוניברסיטה, וכן אישורי חיסונים ובריאות.", ar: "شروط الإنجليزية والعبرية (يعيل) إضافة لشروط التطعيمات الصحية.", en: "University English/Hebrew rules plus mandatory health/vaccine clearances." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות משרד הבריאות/דקאנט והלוואות מותנות לעידוד אחים/ות (לבדוק זכאות).", ar: "منح وقروض وزارة الصحة والعمادة (تُفحص الأهلية).", en: "Ministry of Health / Dean grants (verify eligibility)." },
+        dorms: { he: "יש מעונות (למשל איינשטיין, כ־2,100–2,200 ₪/חודש לדוגמה).", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
+        dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
+        url: "https://go.tau.ac.il/he/med/ba/nursing?v=about"
+      },
+      {
+        id: "haifa", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "תואר ראשון במדעי האחיוּת (B.S.N.)", ar: "لقب أول في علوم التمريض (B.S.N.)", en: "B.S.N. in Nursing" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "סכם 580+ (המתנה 570–579), פסיכומטרי גולמי 550+, לפחות 8 יח״ל מדעיות בבגרות, ומבחן אינטליגנציה רגשית ממוחשב.", ar: "سخم 580+ (انتظار 570–579)، بسيخومتري 550+، 8 وحدات علمية على الأقل بالبجروت، واختبار ذكاء عاطفي.", en: "Composite 580+ (waitlist 570–579), Psychometric 550+, 8+ science Bagrut units, emotional intelligence screening." },
+        psychoBagrut: { he: "פסיכומטרי 550+ וסכם 580+ + 8 יח״ל מדעיות", ar: "بسيخومتري 550+ وسخم 580+ و8 وحدات علمية", en: "Psychometric 550+, composite 580+, 8 science units" },
+        languageReq: { he: "אנגלית טרום-בסיסי ומעלה, ועמידה בסף עברית (יע״ל/יעב״ץ) כנדרש.", ar: "إنجليزية تمهيدي على الأقل واجتياز متطلب العبرية (يعيل).", en: "English placement & Hebrew (YAEL) proficiency required." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות משרד הבריאות/דיקנאט ופר״ח (לפי תנאי שנת הרישום).", ar: "منح وزارة الصحة والعمادة وبيرح.", en: "Ministry of Health / Dean grants (verify online)." },
+        dorms: { he: "יש מעונות בקמפוס הכרמל.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
+        dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
+        url: "https://admissions.haifa.ac.il/social-welfare-health-sciences/program/2973/"
+      },
+      {
+        id: "ashkelon", region: "south", type: "college", funded: true,
+        name: { he: "המכללה האקדמית אשקלון", ar: "الكلية الأكاديمية أشكلون", en: "Ashkelon Academic College" },
+        city: { he: "אשקלון", ar: "أشكلون", en: "Ashkelon" },
+        program: { he: "תואר ראשון בסיעוד (B.S.N.)", ar: "لقب أول في التمريض (B.S.N.)", en: "B.S.N. in Nursing" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "קבלה מבוססת בגרות מלאה, פסיכומטרי וראיון/התאמה — יש לבדוק ספי פסיכומטרי ובגרות עדכניים באתר המכללה.", ar: "يتطلب بجروت كامل وبسيخومتري ومقابلة ملاءمة — راجع الحدود المحدثة بموقع الكلية.", en: "Requires full Bagrut, Psychometric & screening interview — check current cutoffs online." },
+        psychoBagrut: { he: "ספי פסיכומטרי ובגרות לפי שנתון המכללה (לבדוק באתר)", ar: "حدود البسيخومتري والبجروت حسب السنة الدراسية بالموقع", en: "Annual Psychometric & Bagrut cutoffs (verify online)" },
+        languageReq: { he: "רמת עברית (יע״ל) ואנגלית בהתאם לדרישות החוג והרישוי.", ar: "مستوى العبرية (يعيل) والإنجليزية وفق شروط القسم والترخيص.", en: "Hebrew (YAEL) & English per department & licensing rules." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base tuition (~₪12,203/yr)." },
+        scholarships: { he: "מלגות פריפריה, משרד הבריאות ודיקנאט (בכפוף לזכאות).", ar: "منح الجنوب ووزارة الصحة والعمادة.", en: "Periphery, Health Ministry & Dean grants." },
+        dorms: { he: "יש מעונות מכללה.", ar: "يتوفر سكن طلابي.", en: "College dorms available." },
+        dormUrl: "https://www.aac.ac.il/dean/%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94/",
+        url: "https://www.aac.ac.il/"
+      }
+    ],
+    design: [
+      {
+        id: "shenkar", region: "center", type: "college", funded: true,
+        name: { he: "שנקר — הנדסה, עיצוב ואמנות", ar: "شنكار — هندسة وتصميم وفنون", en: "Shenkar – Engineering, Design and Art" },
+        city: { he: "רמת גן", ar: "رمات غان", en: "Ramat Gan" },
+        program: { he: "תקשורת חזותית (B.Des.)", ar: "الاتصال البصري (B.Des.)", en: "B.Des. in Visual Communication" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "בגרות מלאה (או חלופה), בחינות מיון מעשיות, תיק עבודות וראיון אישי — המיון היצירתי מכריע.", ar: "بجروت كامل، امتحانات فرز عملية، ملف أعمال ومقابلة شخصية.", en: "Full Bagrut plus creative admission tasks, portfolio review and interview." },
+        psychoBagrut: { he: "בגרות מלאה (תיק עבודות ומיון מעשי מרכזיים)", ar: "بجروت كامل (ملف الأعمال والفرز العملي أساسيان)", en: "Full Bagrut (portfolio & tasks are central)" },
+        languageReq: { he: "רמת עברית ואנגלית לפי תקנון שנקר (יע״ל/אמי״ר במידת הצורך).", ar: "مستوى العبرية والإنجليزية حسب أنظمة شنكار.", en: "Hebrew & English placement per Shenkar rules." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי, לפני עלויות ציוד סטודיו).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي، قبل تكاليف معدات الستوديو).", en: "Publicly funded base (~₪12,203/yr, excl. studio supplies)." },
+        scholarships: { he: "מלגות סיוע, דיקנאט ומלגות יצירה (לבדוק באתר שנקר).", ar: "منح مساعدة وإبداع (راجع موقع شنكار).", en: "Dean & creative grants (verify online)." },
+        dorms: { he: "לא אומתו מעונות מוסדיים במאגר — יש לבדוק מגורים באזור רמת גן/ת״א.", ar: "لم يؤكد سكن تابع للمؤسسة — افحص السكن في منطقة رمات غان/تل أبيب.", en: "Institution-run dorms not confirmed — check nearby housing." },
+        url: "https://www.shenkar.ac.il/design/bachelors/visual_communication/admission/"
+      },
+      {
+        id: "bezalel", region: "jerusalem", type: "college", funded: true,
+        name: { he: "בצלאל — אקדמיה לאמנות ועיצוב", ar: "أكاديمية بتسلئيل للفنون والتصميم", en: "Bezalel Academy of Arts and Design" },
+        city: { he: "ירושלים", ar: "القدس", en: "Jerusalem" },
+        program: { he: "תקשורת חזותית (B.Des.)", ar: "الاتصال البصري (B.Des.)", en: "B.Des. in Visual Communication" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "זכאות לבגרות מלאה + תרגיל בית, תיק עבודות ושלבי מיון וראיון.", ar: "بجروت كامل + تمرين منزلي وملف أعمال ومقابلة فرز.", en: "Full Bagrut + home assignment, portfolio & selection interview." },
+        psychoBagrut: { he: "בגרות מלאה (תיק עבודות וראיון מכריעים)", ar: "بجروت كامل (ملف الأعمال والمقابلة أساسيان)", en: "Full Bagrut (portfolio & interview decisive)" },
+        languageReq: { he: "דרישות עברית (יע״ל) ואנגלית אקדמית לפי תקנון בצלאל.", ar: "متطلبات العبرية (يعيل) والإنجليزية وفق أنظمة بتسلئيل.", en: "Hebrew (YAEL) & English per Bezalel rules." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        scholarships: { he: "מלגות דיקנאט ומלגות סיוע לסטודנטים בירושלים (לבדוק זכאות).", ar: "منح عمادة ومنح دعم للطلبة في القدس.", en: "Dean & Jerusalem student grants (verify online)." },
+        dorms: { he: "יש מעונות/פתרונות דיור לסטודנטים של בצלאל בירושלים.", ar: "يتوفر سكن طلابي لطلبة بتسلئيل في القدس.", en: "Bezalel student housing options in Jerusalem." },
+        dormUrl: "https://www.bezalel.ac.il/services/dean/residence_jerusalem",
+        url: "https://www.bezalel.ac.il/academics/bachelor_degree/viscom"
+      },
+      {
+        id: "haifa_design", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה (מרכז ויצו לשעבר)", ar: "جامعة حيفا (مركز فيتسو سابقًا)", en: "University of Haifa (Design)" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "תואר ראשון בתקשורת חזותית (B.Des. / הוראת עיצוב בהתאם למסלול)", ar: "لقب أول في الاتصال البصري", en: "Visual Communication Design Program" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "בגרות מלאה, תיק עבודות ומבחן/ראיון מיון של בית הספר לעיצוב.", ar: "بجروت كامل، ملف أعمال واختبار/مقابلة القبول.", en: "Full Bagrut, portfolio & design school interview/test." },
+        psychoBagrut: { he: "בגרות + תיק עבודות וראיון", ar: "بجروت + ملف أعمال ومقابلة", en: "Bagrut + portfolio & interview" },
+        languageReq: { he: "אנגלית ועברית לפי תקנון אוניברסיטת חיפה.", ar: "إنجليزية وعبرية حسب أنظمة جامعة حيفا.", en: "English & Hebrew per University of Haifa rules." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        scholarships: { he: "מלגות דיקנאט והצטיינות.", ar: "منح عمادة وتفوّق.", en: "Dean & merit scholarships." },
+        dorms: { he: "אפשרות למעונות אוניברסיטת חיפה.", ar: "إمكانية السكن في سكن جامعة حيفا.", en: "University of Haifa dorm options." },
+        dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
+        url: "https://admissions.haifa.ac.il/nb-haifa-design/program/2937/"
+      }
+    ],
+    business: [
+      {
+        id: "ruppin", region: "center", type: "college", funded: true,
+        name: { he: "המרכז האקדמי רופין", ar: "المركز الأكاديمي روبين", en: "Ruppin Academic Center" },
+        city: { he: "עמק חפר (שרון)", ar: "عيمق حيفر (الشارون)", en: "Emek Hefer" },
+        program: { he: "תואר ראשון במנהל עסקים (B.A.)", ar: "لقب أول في إدارة الأعمال (B.A.)", en: "B.A. in Business Administration" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "בגרות מלאה, מתמטיקה 4–5 יח״ל 70+, וכן ממוצע בגרות 100+ או פסיכומטרי 580+ או סכם 102+ עם פסיכומטרי 540+ (או כמותי 120+).", ar: "بجروت كامل، رياضيات 4–5 وحدات 70+، ومعدل بجروت 100+ أو بسيخومتري 580+ أو سخم 102+.", en: "Full Bagrut, Math 4–5u 70+, plus Bagrut 100+ or Psychometric 580+ or Ruppin score 102+." },
+        psychoBagrut: { he: "בגרות 100+ / פסיכומטרי 580+ / סכם 102+", ar: "بجروت 100+ / بسيخومتري 580+ / سخم 102+", en: "Bagrut 100+ / Psychometric 580+ / score 102+" },
+        languageReq: { he: "סיווג אנגלית (אמי״ר/פסיכומטרי) ודרישות עברית לפי תקנון המרכז.", ar: "تصنيف الإنجليزية (أمير/بسيخومتري) ومتطلبات العبرية.", en: "English placement & Hebrew rules per Ruppin." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        scholarships: { he: "מלגות סיוע, דיקנאט ופר״ח (בבדיקה באתר רופין).", ar: "منح عمادة، مساعدة مالية وبيرح.", en: "Dean, need & Perach grants." },
+        dorms: { he: "יש מעונות סטודנטים בקמפוס רופין.", ar: "يتوفر سكن طلابي في الحرم.", en: "On-campus dorms available." },
+        dormUrl: "https://www.ruppin.ac.il/campus-life/ruppin-dormitory/",
+        url: "https://www.ruppin.ac.il/ba/"
+      },
+      {
+        id: "colman", region: "center", type: "college", funded: false,
+        name: { he: "המסלול האקדמי המכללה למינהל", ar: "الكلية الأكاديمية للإدارة", en: "College of Management Academic Studies" },
+        city: { he: "ראשון לציון", ar: "ريشون لتسيون", en: "Rishon LeZion" },
+        program: { he: "תואר ראשון במנהל עסקים (B.A.) עם התמחויות", ar: "لقب أول في إدارة الأعمال (B.A.) مع تخصصات", en: "B.A. in Business Administration" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "ממוצע בגרות משוקלל 100+, או פסיכומטרי 555+ (כמותי 100+), או מכינת שחקים / תנאי 85–100 בהתאמה.", ar: "معدل بجروت موزون 100+، أو بسيخومتري 555+ (كمّي 100+)، أو سنة تحضيرية شحاكيم.", en: "Weighted Bagrut 100+, or Psychometric 555+ (quant 100+), or Shachakim prep." },
+        psychoBagrut: { he: "בגרות 100+ או פסיכומטרי 555+", ar: "بجروت 100+ أو بسيخومتري 555+", en: "Bagrut 100+ or Psychometric 555+" },
+        languageReq: { he: "רמות אנגלית ועברית לפי תקנון המכללה.", ar: "مستوى الإنجليزية والعبرية حسب نظام الكلية.", en: "English & Hebrew per college policy." },
+        tuition: { he: "פרטי (לא מתוקצב) — לרוב סביב ~30,000–33,000 ₪ לשנה (יש לאמת במדור שכ״ל).", ar: "خاص غير مموّل — غالبًا نحو 30,000–33,000 ₪/سنة (يُرجى التحقق).", en: "Private (non-funded) — typically ~₪30,000–33,000/yr (verify online)." },
+        scholarships: { he: "מלגות סיוע והצטיינות של המכללה.", ar: "منح مساعدة وتفوّق من الكلية.", en: "Institutional merit & need grants." },
+        dorms: { he: "לא אומתו מעונות מוסדיים.", ar: "لم يؤكد سكن تابع للمؤسسة.", en: "Institution-run dorms not confirmed." },
+        url: "https://www.colman.ac.il/"
+      },
+      {
+        id: "reichman", region: "center", type: "university", funded: false,
+        name: { he: "אוניברסיטת רייכמן", ar: "جامعة رايخمان", en: "Reichman University" },
+        city: { he: "הרצליה", ar: "هرتسليا", en: "Herzliya" },
+        program: { he: "תואר ראשון במנהל עסקים (B.A.)", ar: "لقب أول في إدارة الأعمال (B.A.)", en: "B.A. in Business Administration" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "בגרות 100+, או ציון מתואם 630+, או פסיכומטרי 650+; אנגלית 5 יח״ל 75+ / 4 יח״ל 90+; בחלק מהמסלולים ראיון.", ar: "بجروت 100+ أو علامة مدمجة 630+ أو بسيخومتري 650+؛ إنجليزية 5 وحدات 75+ / 4 وحدات 90+.", en: "Bagrut 100+, composite 630+, or Psychometric 650+; English 5u 75+ / 4u 90+." },
+        psychoBagrut: { he: "בגרות 100+ / מתואם 630+ / פסיכומטרי 650+", ar: "بجروت 100+ / مدمج 630+ / بسيخومتري 650+", en: "Bagrut 100+ / composite 630+ / Psychometric 650+" },
+        languageReq: { he: "אנגלית 5 יח״ל 75+ / 4 יח״ל 90+ (או סיווג); קיימים גם מסלולים באנגלית.", ar: "إنجليزية 5 وحدات 75+ / 4 وحدات 90+ (وتتوفر مسارات بالإنجليزية).", en: "English 5u 75+ / 4u 90+ (English-taught tracks exist)." },
+        tuition: { he: "פרטי (לא מתוקצב) — שכר לימוד שנתי ~53,900 ₪/שנה (לבדוק עדכון בתקנון).", ar: "خاص غير مموّل — قسط سنوي نحو 53,900 ₪/سنة (يُرجى التحقق).", en: "Private (non-funded) — ~₪53,900/yr (verify current tariff)." },
+        scholarships: { he: "תכניות מלגות סיוע והצטיינות של רייכמן (לבדוק תנאים).", ar: "منح مساعدة وتفوّق خاصة بالجامعة.", en: "Reichman merit & financial aid." },
+        dorms: { he: "יש מעונות סטודנטים בקמפוס.", ar: "يتوفر سكن طلابي في الحرم.", en: "On-campus student dorms." },
+        dormUrl: "https://www.runi.ac.il/students/dormitories/",
+        url: "https://www.runi.ac.il/schools/business/undergraduate/ba"
+      }
+    ],
+    biology: [
+      {
+        id: "tau", region: "center", type: "university", funded: true,
+        name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        program: { he: "תואר ראשון בביולוגיה / מדעי החיים (B.Sc.)", ar: "لقب أول في الأحياء / علوم الحياة (B.Sc.)", en: "B.Sc. in Biology / Life Sciences" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "ציון התאמה ~576+ למסלול הרגיל, או פסיכומטרי 700+ עם שני מקצועות ריאליים, או בגרות 106+ ללא פסיכומטרי (עם 5 יח״ל מדע ואנגלית).", ar: "علامة ملاءمة ~576+، أو بسيخومتري 700+، أو بجروت 106+ مع تخصص علمي وإنجليزي 5 وحدات.", en: "Composite ~576+, or Psychometric 700+, or Bagrut 106+ with 5u science & English." },
+        psychoBagrut: { he: "סכם ~576+ / בגרות 106+ / פסיכומטרי 700+", ar: "سخم ~576+ / بجروت 106+ / بسيخومتري 700+", en: "Composite ~576+ / Bagrut 106+ / Psychometric 700+" },
+        languageReq: { he: "דרישות אנגלית ועברית (יע״ל) של האוניברסיטה.", ar: "شروط الإنجليزية والعبرية (يعيل) الجامعية.", en: "University English & Hebrew (YAEL) rules." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע והצטיינות דרך דקאנט הסטודנטים.", ar: "منح عمادة الطلبة حسب الأهلية.", en: "TAU Dean merit & need grants." },
+        dorms: { he: "יש מעונות סטודנטים.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
+        dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
+        url: "https://go.tau.ac.il/he/life/ba/bio"
+      },
+      {
+        id: "haifa", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "תואר ראשון בביולוגיה (B.Sc.)", ar: "لقب أول في الأحياء (B.Sc.)", en: "B.Sc. in Biology" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "סכם 640+ (המתנה 620–639), מתמטיקה 3 יח״ל 90+ / 4 יח״ל 80+ / 5 יח״ל 70+.", ar: "سخم 640+ (انتظار 620–639)، رياضيات 3 وحدات 90+ / 4 وحدات 80+ / 5 وحدات 70+.", en: "Composite 640+ (waitlist 620–639), Math 3u 90+ / 4u 80+ / 5u 70+." },
+        psychoBagrut: { he: "סכם 640+ וסף מתמטיקה", ar: "سخم 640+ وشرط رياضيات", en: "Composite 640+ & Math threshold" },
+        languageReq: { he: "אנגלית טרום-בסיסי ומעלה; יע״ל/יעלנ״ט 110+ בעברית למי שנדרש.", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 110+ بالعبرية عند اللزوم.", en: "English placement & Hebrew YAEL 110+ where required." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Need & merit scholarships." },
+        dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
+        dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
+        url: "https://admissions.haifa.ac.il/natural-sciences/program/3036/"
+      },
+      {
+        id: "telhai", region: "north", type: "college", funded: true,
+        name: { he: "תל-חי (המכללה האקדמית / האוניברסיטה בגליל)", ar: "تل حاي (الجليل الأعلى)", en: "Tel-Hai" },
+        city: { he: "הגליל העליון", ar: "الجليل الأعلى", en: "Upper Galilee" },
+        program: { he: "תואר ראשון במדעי החיים / ביוטכנולוגיה (B.Sc.)", ar: "لقب أول في علوم الحياة / البيوتكنولوجيا (B.Sc.)", en: "B.Sc. in Life Sciences / Biotechnology" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "פסיכומטרי ~580+ (דיון ועדה מ־550+), מתמטיקה 4 יח״ל 75+ או 5 יח״ל 65+ (או 3 יח״ל גבוה בהתאם לחוג).", ar: "بسيخومتري ~580+ (لجنة من 550+)، رياضيات 4 وحدات 75+ أو 5 وحدات 65+.", en: "Psychometric ~580+ (committee from 550+), Math 4u 75+ or 5u 65+." },
+        psychoBagrut: { he: "פסיכומטרי ~580+ או מסלול בגרות לפי החוג", ar: "بسيخومتري ~580+ أو مسار بجروت حسب القسم", en: "Psychometric ~580+ or Bagrut track" },
+        languageReq: { he: "אנגלית ועברית (יע״ל) לפי תקנון המוסד.", ar: "إنجليزية وعبرية (يعيل) حسب أنظمة المؤسسة.", en: "English & Hebrew (YAEL) per college rules." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        scholarships: { he: "מלגות צפון/פריפריה (כולל זכאות אפשרית לשנה א׳ לחיילים משוחררים/שירות לאומי) ודיקנאט.", ar: "منح الشمال ومساعدات العمادة حسب الأهلية.", en: "Northern periphery & Dean grants (verify eligibility)." },
+        dorms: { he: "יש מעונות סטודנטים באזור.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
+        dormUrl: "https://www.telhai.ac.il/%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94_%D7%94%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA_%D7%AA%D7%9C-%D7%97%D7%99",
+        url: "https://www.telhai.ac.il/"
+      }
+    ],
+    education: [
+      {
+        id: "oranim", region: "north", type: "college", funded: true,
+        name: { he: "מכללת אורנים לחינוך", ar: "كلية أورانيم للتربية", en: "Oranim Academic College of Education" },
+        city: { he: "קריית טבעון (צפון)", ar: "كريات طبعون (الشمال)", en: "Kiryat Tivon" },
+        program: { he: "תואר ראשון בחינוך והוראה (B.Ed. + תעודת הוראה / B.A.)", ar: "لقب أول في التربية والتعليم (B.Ed. + شهادة تدريس / B.A.)", en: "B.Ed. (+ Teaching Cert) or B.A. in Education" },
+        duration: { he: "3–4 שנים (B.Ed. עם תעודת הוראה וסטאז׳ 4 שנים)", ar: "3–4 سنوات (B.Ed. مع شهادة تدريس وستاج 4 سنوات)", en: "3–4 years (4 yrs for B.Ed. + Teaching Cert)" },
+        admission: { he: "B.Ed.: בגרות/מכינה 92–93+ (עם אנגלית 4 יח״ל ומוגבר 5 יח״ל), או משולב 525–530+; B.A.: בגרות 85+; לעיתים ראיון.", ar: "لـ B.Ed.: بجروت 92–93+، أو مدمج 525–530+؛ لـ B.A.: بجروت 85+؛ وقد تُطلب مقابلة.", en: "B.Ed.: Bagrut 92–93+ or combined 525–530+; B.A.: Bagrut 85+; possible interview." },
+        psychoBagrut: { he: "בגרות 85–93+ או משולב 525+", ar: "بجروت 85–93+ أو مدمج 525+", en: "Bagrut 85–93+ or combined 525+" },
+        languageReq: { he: "אנגלית 4–5 יח״ל בחלק מהחוגים ויע״ל לדו-לשוניים לפי תקנון המכללה.", ar: "إنجليزية 4–5 وحدات في بعض الأقسام ويعيل بالعبرية حسب الأنظمة.", en: "English 4–5u (track dependent) & Hebrew YAEL where required." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        scholarships: { he: "מלגות והלוואות מותנות של משרד החינוך למתמידים בהוראה, וכן מלגות מכללה.", ar: "منح وقروض مشروطة من وزارة التربية للمعلمين المستقبليين ومنح الكلية.", en: "Ministry of Education conditional loans & college scholarships." },
+        dorms: { he: "לא אומתו מעונות מוסדיים במאגר — יש לבדוק מגורים בקריית טבעון/חיפה.", ar: "لم يؤكد سكن تابع للمؤسسة — افحص السكن في طبعون وحيفا.", en: "Institution-run dorms not confirmed — check nearby housing." },
+        url: "https://www.oranim.ac.il/sites/heb/interested/ba/pages/default.aspx"
+      },
+      {
+        id: "beitberl", region: "center", type: "college", funded: true,
+        name: { he: "המכללה האקדמית בית ברל", ar: "كلية بيت بيرل الأكاديمية", en: "Beit Berl Academic College" },
+        city: { he: "כפר סבא / בית ברל (מרכז)", ar: "كفار سابا / بيت بيرل (المركز)", en: "Beit Berl (Center)" },
+        program: { he: "תואר ראשון בחינוך ותעודת הוראה (B.Ed.)", ar: "لقب أول في التربية وشهادة تدريس (B.Ed.)", en: "B.Ed. & Teaching Certificate" },
+        duration: { he: "4 שנים (כולל סטאז׳ והוראה)", ar: "4 سنوات (شامل شهادة التدريس والتطبيق)", en: "4 years (incl. teaching certification)" },
+        admission: { he: "בגרות 85–87+ (לפי מסלול), או ציון משולב, + ראיון אישי/קבוצתי; יש גם אפיק מעורבות חברתית.", ar: "بجروت 85–87+ أو علامة مدمجة + مقابلة شخصية/جماعية؛ توجد مسارات للمبادرة الاجتماعية.", en: "Bagrut 85–87+ or combined score + interviews; social-leadership tracks exist." },
+        psychoBagrut: { he: "בגרות 85–87+ או משולב + ראיון", ar: "بجروت 85–87+ أو مدمج + مقابلة", en: "Bagrut 85–87+ or combined + interview" },
+        languageReq: { he: "יע״ל לדו-לשוניים; חלק מהמסלולים (כמו הוראת אנגלית) דורשים אנגלית 5 יח״ל 80+.", ar: "يعيل بالعبرية؛ مسار تدريس الإنجليزية يتطلب 5 وحدات 80+.", en: "Hebrew YAEL where required; English track requires 5u 80+." },
+        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        scholarships: { he: "הלוואות מותנות/מלגות משרד החינוך, מלגות סיוע והצטיינות.", ar: "قروض مشروطة/منح وزارة التربية ومنح مساعدة.", en: "Ministry of Education conditional loans & need/merit grants." },
+        dorms: { he: "לא אומתו מעונות מוסדיים.", ar: "لم يؤكد سكن تابع للمؤسسة.", en: "Institution-run dorms not confirmed." },
+        url: "https://www.beitberl.ac.il/"
+      },
+      {
+        id: "haifa_edu", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "תואר ראשון בחינוך / מדעי הלמידה וההוראה (B.A., אפשרות לתעודת הוראה)", ar: "لقب أول في التربية / علوم التعلّم والتدريس (B.A.)", en: "B.A. in Education / Learning & Teaching Sciences" },
+        duration: { he: "3 שנים לתואר (תעודת הוראה מתווספת במקביל או בנפרד)", ar: "3 سنوات للّقب (شهادة التدريس تضاف بالتوازي أو بشكل منفصل)", en: "3 years for B.A. (teaching cert alongside or separate)" },
+        admission: { he: "בגרות מלאה וסכם 580+ (בחינוך מיוחד ~600+ + קו״ח וראיון).", ar: "بجروت كامل وسخم 580+ (التربية الخاصة ~600+ مع سيرة ذاتية ومقابلة).", en: "Full Bagrut & composite 580+ (Special Ed ~600+ + CV & interview)." },
+        psychoBagrut: { he: "סכם 580–600+", ar: "سخم 580–600+", en: "Composite 580–600+" },
+        languageReq: { he: "אנגלית טרום-בסיסי ומעלה; יע״ל 100–120+ בהתאם לחוג.", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 100–120+ حسب القسم.", en: "English placement & Hebrew YAEL 100–120+." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע, דיקנאט ופר״ח.", ar: "منح عمادة، مساعدة وبيرح.", en: "Dean & Perach grants." },
+        dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
+        dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
+        url: "https://admissions.haifa.ac.il/"
+      }
+    ]
+  };
+
+  const LABELS = {
+    he: {
+      heading: "מדריך מלא ומפורט לתחום",
+      about: "מה לומדים בפועל",
+      subjects: "מקצועות וקורסים מרכזיים",
+      duration: "משך הלימודים",
+      difficulty: "רמת קושי ואתגרים",
+      studentDay: "דוגמה ליום לימודים",
+      careers: "מקצועות ואפשרויות תעסוקה",
+      workday: "דוגמה ליום עבודה במקצוע",
+      continuation: "אפשרויות המשך ללימודים מתקדמים",
+      prosCons: "יתרונות וחסרונות",
+      prosTitle: "יתרונות מרכזיים",
+      consTitle: "חסרונות ואתגרים",
+      idealFor: "מי עשוי להתאים למסלול",
+      skillsToBuild: "נתונים או כישורים שמומלץ לפתח",
+      schoolsTitle: "אוניברסיטאות ומכללות בישראל",
+      schoolsSub: "מוסדות אמיתיים המציעים מסלול בתחום זה. סדרו בראש הרשימה מוסדות התואמים לאזור/העדפה שבחרתם. יש לוודא ספים עדכניים במקור הרשמי.",
+      matchBadge: "✓ מתאים להעדפת האזור/המוסד שלך",
+      progLbl: "תוכנית:",
+      locLbl: "מיקום:",
+      durLbl: "משך:",
+      admLbl: "תנאי קבלה:",
+      psyLbl: "פסיכומטרי ובגרות:",
+      langLbl: "דרישות שפה:",
+      tuiLbl: "שכר לימוד:",
+      schLbl: "מלגות:",
+      dormLbl: "מעונות:",
+      officialLink: "לאתר התוכנית הרשמי ↗",
+      dormLink: "מידע על מעונות ↗",
+      calcTitle: "מחשבון עלויות לימודים מפורט",
+      calcOfficialNote: "הבחנה בין נתונים: שכר לימוד בסיסי מתוקצב (12,203 ₪ לתשפ״ז, מל״ג/ות״ת) הוא נתון התייחסות רשמי למוסדות מתוקצבים. נסיעות, מגורים, מחיה, ציוד ומלגות הם אומדנים אישיים שתוכלו לעדכן.",
+      calcMode: "סוג שכר לימוד",
+      calcModeFunded: "מוסד מתוקצב — תעריף בסיסי רשמי (12,203 ₪/שנה)",
+      calcModeCustom: "הזנה אישית / מוסד פרטי (הגדירו סכום שנתי)",
+      calcAnnualTuition: "שכר לימוד שנתי (₪)",
+      calcYears: "מספר שנות לימוד",
+      calcMonths: "חודשי לימודים/מגורים בשנה",
+      calcTravel: "נסיעות חודשיות (₪)",
+      calcHousing: "מגורים / מעונות חודשיים (₪)",
+      calcLiving: "הוצאות מחיה חודשיות (₪)",
+      calcEquip: "ציוד לימודי לשנה (₪)",
+      calcExtra: "עלויות נוספות לשנה (אגרות, מבחנים וכו׳) (₪)",
+      calcScholar: "הנחת מלגות משוערת לשנה (₪)",
+      tagOfficial: "נתון התייחסות רשמי",
+      tagEstimate: "הערכה אישית שלך",
+      tagConditional: "השפעה משוערת — תלויה בזכאות",
+      bdTuition: "סה״כ שכר לימוד",
+      bdTravel: "סה״כ נסיעות",
+      bdHousing: "סה״כ מגורים ומעונות",
+      bdLiving: "סה״כ הוצאות מחיה",
+      bdEquipExtra: "סה״כ ציוד ועלויות נוספות",
+      bdGross: "סכום ברוטו לפני מלגות",
+      bdScholar: "הפחתה משוערת ממלגות",
+      bdNet: "עלות נטו משוערת לכל התואר",
+      bdMonthly: "ממוצע חודשי משוער",
+      cmpCriteria: ["קריטריון השוואה", "משך לימודים", "קושי ועומס", "תנאי קבלה", "מוסדות לימוד בישראל", "עלויות משוערות", "אפשרויות תעסוקה", "המשך לתארים מתקדמים", "יתרונות וחסרונות", "התאמה להעדפות שלך"],
+      cmpSummaryTitle: "תובנות מרכזיות לבחירה בין שני המסלולים",
+      cmpBackDoors: "← חזרה לשתי הדלתות",
+      cmpExploreA: "חקור לעומק:",
+      cmpBackRec: "← שינוי שני המסלולים"
+    },
+    ar: {
+      heading: "الدليل الكامل والمفصّل للتخصص",
+      about: "ماذا ستدرس فعليًا",
+      subjects: "المواد والمساقات الأساسية",
+      duration: "مدة الدراسة",
+      difficulty: "مستوى الصعوبة والتحديات",
+      studentDay: "مثال ليوم دراسي",
+      careers: "المهن وفرص العمل",
+      workday: "مثال ليوم عمل في المهنة",
+      continuation: "خيارات المتابعة للّقب المتقدم",
+      prosCons: "الإيجابيات والسلبيات",
+      prosTitle: "أهم الإيجابيات",
+      consTitle: "السلبيات والتحديات",
+      idealFor: "لمن يناسب هذا المسار",
+      skillsToBuild: "معطيات ومهارات يُنصح بتطويرها",
+      schoolsTitle: "الجامعات والكليات في إسرائيل",
+      schoolsSub: "مؤسسات حقيقية تدرّس هذا التخصص. رُتّبت في البداية المؤسسات المطابقة لتفضيل المنطقة/النوع لديك. تحقّق من الحدود المحدثة عبر الرابط الرسمي.",
+      matchBadge: "✓ يطابق تفضيلك للمنطقة / نوع المؤسسة",
+      progLbl: "البرنامج:",
+      locLbl: "الموقع:",
+      durLbl: "المدة:",
+      admLbl: "شروط القبول:",
+      psyLbl: "البسيخومتري والبجروت:",
+      langLbl: "شروط اللغة:",
+      tuiLbl: "القسط الدراسي:",
+      schLbl: "المنح:",
+      dormLbl: "السكن:",
+      officialLink: "صفحة البرنامج الرسمية ↗",
+      dormLink: "معلومات السكن الرسمية ↗",
+      calcTitle: "حاسبة تكاليف الدراسة التفصيلية",
+      calcOfficialNote: "تمييز البيانات: القسط الأساسي المموّل (12,203 ₪ لعام 2026/27 وفق مجلس التعليم العالي) هو مرجع رسمي للمؤسسات المموّلة. المواصلات والسكن والمعيشة والمنح هي تقديراتك الشخصية.",
+      calcMode: "نوع القسط الدراسي",
+      calcModeFunded: "مؤسسة مموّلة — القسط المرجعي الرسمي (12,203 ₪/سنة)",
+      calcModeCustom: "إدخال شخصي / كلية خاصة (حدد القسط السنوي)",
+      calcAnnualTuition: "القسط السنوي (₪)",
+      calcYears: "عدد سنوات الدراسة",
+      calcMonths: "أشهر الدراسة/السكن بالسنة",
+      calcTravel: "مواصلات شهرية (₪)",
+      calcHousing: "سكن / معونات شهريًا (₪)",
+      calcLiving: "مصاريف معيشة شهرية (₪)",
+      calcEquip: "معدات ومستلزمات سنوية (₪)",
+      calcExtra: "مصاريف إضافية سنوية (رسوم وامتحانات) (₪)",
+      calcScholar: "تقدير المنح السنوية (₪)",
+      tagOfficial: "مرجع رسمي",
+      tagEstimate: "تقدير شخصي",
+      tagConditional: "تأثير تقديري — حسب الأهلية",
+      bdTuition: "إجمالي القسط الدراسي",
+      bdTravel: "إجمالي المواصلات",
+      bdHousing: "إجمالي السكن",
+      bdLiving: "إجمالي المعيشة",
+      bdEquipExtra: "إجمالي المعدات والإضافات",
+      bdGross: "المجموع قبل المنح",
+      bdScholar: "تخفيض المنح التقديري",
+      bdNet: "التكلفة الصافية التقديرية للّقب",
+      bdMonthly: "المتوسط الشهري التقديري",
+      cmpCriteria: ["معيار المقارنة", "مدة الدراسة", "الصعوبة والعبء", "شروط القبول", "المؤسسات في إسرائيل", "التكاليف التقديرية", "فرص العمل", "المتابعة للّقب الثاني", "الإيجابيات والسلبيات", "الملاءمة لإجاباتك"],
+      cmpSummaryTitle: "فروقات جوهرية تساعدك على الحسم بين المسارين",
+      cmpBackDoors: "→ رجوع للبوّابتين",
+      cmpExploreA: "استكشف بتعمّق:",
+      cmpBackRec: "→ تغيير المسارين"
+    },
+    en: {
+      heading: "Complete Field Guide",
+      about: "What You Actually Study",
+      subjects: "Core Courses & Subjects",
+      duration: "Study Duration",
+      difficulty: "Difficulty & Workload",
+      studentDay: "Sample Student Day",
+      careers: "Careers & Job Paths",
+      workday: "Sample Workday in the Profession",
+      continuation: "Graduate & Licensing Pathways",
+      prosCons: "Pros & Cons",
+      prosTitle: "Key Strengths",
+      consTitle: "Drawbacks & Risks",
+      idealFor: "Who Fits This Track",
+      skillsToBuild: "Skills & Academic Prep to Build",
+      schoolsTitle: "Israeli Universities & Colleges",
+      schoolsSub: "Real Israeli institutions offering this degree. Options matching your preferred region/institution type are placed first. Always verify dynamic cutoffs on official pages.",
+      matchBadge: "✓ Matches your region / institution preference",
+      progLbl: "Program:",
+      locLbl: "Location:",
+      durLbl: "Duration:",
+      admLbl: "Admissions:",
+      psyLbl: "Psychometric & Bagrut:",
+      langLbl: "Language:",
+      tuiLbl: "Tuition:",
+      schLbl: "Scholarships:",
+      dormLbl: "Dorms:",
+      officialLink: "Official Program Page ↗",
+      dormLink: "Official Dorm Info ↗",
+      calcTitle: "Detailed Study Cost Calculator",
+      calcOfficialNote: "Data clarity: Base publicly funded tuition (₪12,203/yr for 2026/27 per CHE/MALAG) is an official reference for funded schools. Travel, housing, living, supplies and scholarships reflect your estimates.",
+      calcMode: "Tuition Type",
+      calcModeFunded: "Publicly funded — official base reference (₪12,203/yr)",
+      calcModeCustom: "Custom / Private institution (enter annual amount)",
+      calcAnnualTuition: "Annual tuition (₪)",
+      calcYears: "Years of study",
+      calcMonths: "Study/living months per year",
+      calcTravel: "Monthly commute / travel (₪)",
+      calcHousing: "Monthly housing / dorms (₪)",
+      calcLiving: "Monthly living expenses (₪)",
+      calcEquip: "Annual study equipment & books (₪)",
+      calcExtra: "Other annual fees (registration, exams) (₪)",
+      calcScholar: "Estimated annual scholarships (₪)",
+      tagOfficial: "Official reference",
+      tagEstimate: "Your estimate",
+      tagConditional: "Conditional estimate",
+      bdTuition: "Total tuition",
+      bdTravel: "Total travel",
+      bdHousing: "Total housing / dorms",
+      bdLiving: "Total living expenses",
+      bdEquipExtra: "Total equipment & extra fees",
+      bdGross: "Gross total before grants",
+      bdScholar: "Estimated scholarship offset",
+      bdNet: "Estimated net degree cost",
+      bdMonthly: "Estimated monthly average",
+      cmpCriteria: ["Comparison Axis", "Study Duration", "Difficulty & Load", "Admissions", "Israeli Institutions", "Estimated Costs", "Careers & Job Market", "Advanced Study", "Pros & Cons", "Fit With Your Answers"],
+      cmpSummaryTitle: "Key Trade-Offs Between Your Two Selected Paths",
+      cmpBackDoors: "← Back to Two Doors",
+      cmpExploreA: "Deep-dive into:",
+      cmpBackRec: "← Change Two Tracks"
+    }
+  };
+
+  const css = `
+    #pm-allmajors { margin: 18px 0 26px; color: #eaf4ed; text-align: start; }
+    #pm-allmajors .pmf-title { color: #f4d69a; font-weight: 800; font-size: clamp(21px, 3vw, 31px); margin: 0 0 16px; }
+    #pm-allmajors .pmf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    #pm-allmajors .pmf-card {
+      border: 1px solid #90dab766;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #154539ee, #0b2c28ee);
+      padding: clamp(16px, 2.5vw, 23px);
+      box-shadow: 0 12px 30px #030f0b40;
+    }
+    #pm-allmajors .pmf-wide { grid-column: 1 / -1; }
+    #pm-allmajors h3 { font-size: clamp(16px, 2vw, 20px); color: #efd18e; margin: 0 0 10px; }
+    #pm-allmajors h4 { font-size: 14px; color: #90f2ce; margin: 8px 0 6px; }
+    #pm-allmajors p, #pm-allmajors li { color: #e0f2e8; font-size: clamp(13.5px, 1.45vw, 15.5px); line-height: 1.75; margin: 4px 0; }
+    #pm-allmajors ul { padding-inline-start: 20px; margin: 6px 0; }
+    #pm-allmajors a { color: #ffdda0; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .pmf-pros-cons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .pmf-pros-cons > div { background: #0a2a24; border: 1px solid #6be7bd33; border-radius: 12px; padding: 12px 14px; }
+    .pmf-schools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+    .pmf-school {
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid #a0d4ad70;
+      background: #0d332b;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pmf-school.match { border: 2px solid #ebc783; box-shadow: 0 0 18px #ebc7832a; }
+    .pmf-match-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #235847;
+      color: #f6dc9b;
+      border: 1px solid #ebc78388;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pmf-school-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; padding-top: 8px; border-top: 1px solid #6be7bd24; font-size: 13px; }
+    .pmf-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    #pm-allmajors label { display: flex; flex-direction: column; gap: 5px; color: #d4eadc; font-size: 13px; }
+    #pm-allmajors input, #pm-allmajors select {
+      width: 100%;
+      border: 1px solid #8cceac;
+      border-radius: 10px;
+      background: #082923;
+      color: #fff;
+      padding: 9px 11px;
+      font-size: 15px;
+    }
+    .pmf-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-inline-start: 4px;
+      align-self: flex-start;
+    }
+    .pmf-badge.official { background: #175443; color: #90f3cf; border: 1px solid #6be7bd66; }
+    .pmf-badge.est { background: #2c2d1c; color: #f6dc9b; border: 1px solid #ebc78366; }
+    .pmf-breakdown {
+      margin-top: 14px;
+      background: #08241f;
+      border: 1px solid #76cca755;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      font-size: 14px;
+    }
+    .pmf-breakdown-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #6be7bd1c; padding-bottom: 5px; }
+    .pmf-total-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #103b31;
+      border: 1px solid #ebc78388;
+      text-align: center;
+    }
+    .pmf-total-box strong { display: block; font-size: clamp(22px, 3.6vw, 34px); color: #f6d792; }
+    .pmf-note { font-size: 13px; color: #b6d5c7; }
+    /* Comparison Table */
+    .pm-cmp-table { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .pm-cmp-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 1fr;
+      gap: 12px;
+      background: #0a2a24;
+      border: 1px solid #72cca74a;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .pm-cmp-row.head { background: #14483b; border-color: #ebc78388; font-weight: 800; color: #f5d896; font-size: 17px; }
+    .pm-cmp-axis { font-weight: 800; color: #90f2ce; font-size: 14px; }
+    .pm-cmp-cell { font-size: 14px; line-height: 1.65; color: #e2f3ea; }
+    .pm-cmp-cell ul { margin: 4px 0; padding-inline-start: 18px; }
+    .pm-cmp-summary {
+      margin-top: 18px;
+      background: #123e34;
+      border: 1px solid #ebc78388;
+      border-radius: 16px;
+      padding: 16px 18px;
+      line-height: 1.75;
+    }
+    .pm-cmp-summary h3 { margin: 0 0 8px; color: #f5d592; }
+    @media (max-width: 780px) {
+      #pm-allmajors .pmf-grid, .pmf-pros-cons, .pmf-fields, .pmf-breakdown, .pm-cmp-row { grid-template-columns: 1fr; }
+      #pm-allmajors .pmf-wide { grid-column: auto; }
+    }
+  `;
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  const E = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const section = (title, contents, wide = false) => `<section class="pmf-card ${wide ? "pmf-wide" : ""}"><h3>${E(title)}</h3>${contents}</section>`;
+  const p = s => `<p>${E(s)}</p>`;
+  const ul = items => `<ul>${items.map(v => `<li>${E(v)}</li>`).join("")}</ul>`;
+
+  function loadCalcMap() {
+    try { return JSON.parse(localStorage.getItem(CALC_STORAGE_KEY) || "{}"); } catch (_) { return {}; }
+  }
+  function saveCalcFor(id, vals) {
+    try {
+      const all = loadCalcMap();
+      all[id] = vals;
+      localStorage.setItem(CALC_STORAGE_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+  function defaultCalc(major) {
+    return {
+      mode: "funded",
+      tuition: 12203,
+      years: Number(major?.years) || 3,
+      months: 10,
+      travel: 300,
+      housing: 0,
+      living: 1500,
+      equip: 1200,
+      extra: 800,
+      scholar: 0
+    };
+  }
+  function getCalcState(major) {
+    const saved = loadCalcMap()[major.id];
+    return { ...defaultCalc(major), ...(saved || {}) };
+  }
+  function computeCosts(v) {
+    const years = Math.max(1, Math.min(8, Number(v.years) || 3));
+    const months = Math.max(0, Math.min(12, Number(v.months) || 0));
+    const annualTuition = v.mode === "funded" ? 12203 : Math.max(0, Number(v.tuition) || 0);
+    const totalTuition = annualTuition * years;
+    const totalTravel = Math.max(0, Number(v.travel) || 0) * months * years;
+    const totalHousing = Math.max(0, Number(v.housing) || 0) * months * years;
+    const totalLiving = Math.max(0, Number(v.living) || 0) * months * years;
+    const totalEquipExtra = (Math.max(0, Number(v.equip) || 0) + Math.max(0, Number(v.extra) || 0)) * years;
+    const gross = totalTuition + totalTravel + totalHousing + totalLiving + totalEquipExtra;
+    const totalScholar = Math.max(0, Number(v.scholar) || 0) * years;
+    const net = Math.max(0, gross - totalScholar);
+    const totalMonths = Math.max(1, years * (months || 12));
+    return { annualTuition, years, months, totalTuition, totalTravel, totalHousing, totalLiving, totalEquipExtra, gross, totalScholar, net, monthlyAvg: Math.round(net / totalMonths) };
+  }
+
+  function sortedInstitutions(majorId) {
+    const list = [...(INSTITUTIONS_BY_MAJOR[majorId] || [])];
+    const up = typeof window.pmGetUserProfile === "function" ? window.pmGetUserProfile() : null;
+    const prefRegion = up?.profile?.region || "all";
+    const picks = up?.picks || [];
+    const prefType = picks.includes("prefer_uni") && !picks.includes("prefer_college")
+      ? "university"
+      : picks.includes("prefer_college") && !picks.includes("prefer_uni")
+        ? "college"
+        : null;
+    const preferFunded = picks.includes("funded") && !picks.includes("private_ok");
+
+    return list.map(inst => {
+      let score = 0;
+      const matchesPref = (prefRegion !== "all" && inst.region === prefRegion) || (prefType && inst.type === prefType);
+      if (prefRegion !== "all" && inst.region === prefRegion) score += 3;
+      if (prefType && inst.type === prefType) score += 2;
+      if (preferFunded && inst.funded) score += 1;
+      return { ...inst, _score: score, _matchesPref: matchesPref };
+    }).sort((a, b) => b._score - a._score);
+  }
+
+  function renderExploreExtras() {
+    const id = typeof activeMajor !== "undefined" && activeMajor?.id;
+    if (!id || !DATA[id]) return;
+    const lang = ["ar", "he", "en"].includes(language) ? language : "he";
+    const l = LABELS[lang];
+    const d = DATA[id][lang];
+    const root = document.getElementById("pm-allmajors");
+    if (!root) return;
+
+    const schools = sortedInstitutions(id);
+    const schoolCards = schools.map(s => `
+      <div class="pmf-school ${s._matchesPref ? "match" : ""}">
+        ${s._matchesPref ? `<span class="pmf-match-badge">${E(l.matchBadge)}</span>` : ""}
+        <strong>${E(s.name[lang])}</strong>
+        <p><b>${E(l.progLbl)}</b> ${E(s.program[lang])}</p>
+        <p><b>${E(l.locLbl)}</b> ${E(s.city[lang])} · <b>${E(l.durLbl)}</b> ${E(s.duration[lang])}</p>
+        <p><b>${E(l.admLbl)}</b> ${E(s.admission[lang])}</p>
+        <p><b>${E(l.psyLbl)}</b> ${E(s.psychoBagrut[lang])}</p>
+        <p><b>${E(l.langLbl)}</b> ${E(s.languageReq[lang])}</p>
+        <p><b>${E(l.tuiLbl)}</b> ${E(s.tuition[lang])}</p>
+        <p><b>${E(l.schLbl)}</b> ${E(s.scholarships[lang])}</p>
+        <p><b>${E(l.dormLbl)}</b> ${E(s.dorms[lang])}</p>
+        <div class="pmf-school-links">
+          <a href="${E(s.url)}" target="_blank" rel="noopener noreferrer">${E(l.officialLink)}</a>
+          ${s.dormUrl ? `<a href="${E(s.dormUrl)}" target="_blank" rel="noopener noreferrer">${E(l.dormLink)}</a>` : ""}
+        </div>
+      </div>
+    `).join("");
+
+    const c = getCalcState(activeMajor);
+
+    root.innerHTML = `
+      <h2 class="pmf-title">✦ ${E(l.heading)} — ${E(activeMajor.name[lang])}</h2>
+      <div class="pmf-grid">
+        ${section("🔎 " + l.about, p(d.about))}
+        ${section("📚 " + l.subjects, ul(d.subjects))}
+        ${section("⏳ " + l.duration, p(d.duration))}
+        ${section("⚡ " + l.difficulty, p(d.difficulty))}
+        ${section("🎓 " + l.studentDay, p(d.studentDay))}
+        ${section("💼 " + l.workday, p(d.workday))}
+        ${section("🧭 " + l.careers, ul(d.careers))}
+        ${section("🚀 " + l.continuation, p(d.continuation))}
+        ${section("⚖️ " + l.prosCons, `
+          <div class="pmf-pros-cons">
+            <div><h4>✓ ${E(l.prosTitle)}</h4>${ul(d.pros)}</div>
+            <div><h4>! ${E(l.consTitle)}</h4>${ul(d.cons)}</div>
+          </div>
+        `, true)}
+        ${section("🎯 " + l.idealFor, p(d.idealFor))}
+        ${section("🛠️ " + l.skillsToBuild, p(d.skillsToBuild))}
+        ${section("🏛️ " + l.schoolsTitle, `<p class="pmf-note">${E(l.schoolsSub)}</p><div class="pmf-schools">${schoolCards}</div>`, true)}
+        ${section("💰 " + l.calcTitle, `
+          <p class="pmf-note">${E(l.calcOfficialNote)}</p>
+          <div class="pmf-fields">
+            <label>
+              <span>${E(l.calcMode)} <span class="pmf-badge official">${E(l.tagOfficial)}</span></span>
+              <select id="pmf-mode">
+                <option value="funded" ${c.mode === "funded" ? "selected" : ""}>${E(l.calcModeFunded)}</option>
+                <option value="custom" ${c.mode === "custom" ? "selected" : ""}>${E(l.calcModeCustom)}</option>
+              </select>
+            </label>
+            <label>
+              <span>${E(l.calcAnnualTuition)}</span>
+              <input id="pmf-tuition" type="number" min="0" max="200000" value="${c.mode === "funded" ? 12203 : c.tuition}" ${c.mode === "funded" ? "disabled" : ""} />
+            </label>
+            <label>
+              <span>${E(l.calcYears)}</span>
+              <input id="pmf-years" type="number" min="1" max="8" step="0.5" value="${c.years}" />
+            </label>
+            <label>
+              <span>${E(l.calcMonths)}</span>
+              <input id="pmf-months" type="number" min="1" max="12" value="${c.months}" />
+            </label>
+            <label>
+              <span>${E(l.calcTravel)} <span class="pmf-badge est">${E(l.tagEstimate)}</span></span>
+              <input id="pmf-travel" type="number" min="0" max="20000" value="${c.travel}" />
+            </label>
+            <label>
+              <span>${E(l.calcHousing)} <span class="pmf-badge est">${E(l.tagEstimate)}</span></span>
+              <input id="pmf-housing" type="number" min="0" max="20000" value="${c.housing}" />
+            </label>
+            <label>
+              <span>${E(l.calcLiving)} <span class="pmf-badge est">${E(l.tagEstimate)}</span></span>
+              <input id="pmf-living" type="number" min="0" max="30000" value="${c.living}" />
+            </label>
+            <label>
+              <span>${E(l.calcEquip)} <span class="pmf-badge est">${E(l.tagEstimate)}</span></span>
+              <input id="pmf-equip" type="number" min="0" max="50000" value="${c.equip}" />
+            </label>
+            <label>
+              <span>${E(l.calcExtra)} <span class="pmf-badge est">${E(l.tagEstimate)}</span></span>
+              <input id="pmf-extra" type="number" min="0" max="50000" value="${c.extra}" />
+            </label>
+            <label>
+              <span>${E(l.calcScholar)} <span class="pmf-badge est">${E(l.tagConditional)}</span></span>
+              <input id="pmf-scholar" type="number" min="0" max="100000" value="${c.scholar}" />
+            </label>
+          </div>
+          <div class="pmf-breakdown" id="pmf-breakdown"></div>
+          <div class="pmf-total-box" id="pmf-total-box"></div>
+        `, true)}
+      </div>
+    `;
+
+    const updateCalc = () => {
+      const modeSel = root.querySelector("#pmf-mode");
+      const tuiInp = root.querySelector("#pmf-tuition");
+      if (modeSel.value === "funded") {
+        tuiInp.value = "12203";
+        tuiInp.disabled = true;
+      } else {
+        tuiInp.disabled = false;
+      }
+      const nextVals = {
+        mode: modeSel.value,
+        tuition: Number(tuiInp.value) || 0,
+        years: Number(root.querySelector("#pmf-years").value) || 3,
+        months: Number(root.querySelector("#pmf-months").value) || 10,
+        travel: Number(root.querySelector("#pmf-travel").value) || 0,
+        housing: Number(root.querySelector("#pmf-housing").value) || 0,
+        living: Number(root.querySelector("#pmf-living").value) || 0,
+        equip: Number(root.querySelector("#pmf-equip").value) || 0,
+        extra: Number(root.querySelector("#pmf-extra").value) || 0,
+        scholar: Number(root.querySelector("#pmf-scholar").value) || 0
+      };
+      saveCalcFor(id, nextVals);
+      const res = computeCosts(nextVals);
+      const fmt = n => n.toLocaleString("en-US") + " ₪";
+      root.querySelector("#pmf-breakdown").innerHTML = `
+        <div class="pmf-breakdown-row"><span>${E(l.bdTuition)}</span><strong>${fmt(res.totalTuition)}</strong></div>
+        <div class="pmf-breakdown-row"><span>${E(l.bdTravel)}</span><strong>${fmt(res.totalTravel)}</strong></div>
+        <div class="pmf-breakdown-row"><span>${E(l.bdHousing)}</span><strong>${fmt(res.totalHousing)}</strong></div>
+        <div class="pmf-breakdown-row"><span>${E(l.bdLiving)}</span><strong>${fmt(res.totalLiving)}</strong></div>
+        <div class="pmf-breakdown-row"><span>${E(l.bdEquipExtra)}</span><strong>${fmt(res.totalEquipExtra)}</strong></div>
+        <div class="pmf-breakdown-row"><span>${E(l.bdGross)}</span><strong>${fmt(res.gross)}</strong></div>
+        <div class="pmf-breakdown-row"><span>${E(l.bdScholar)}</span><strong>- ${fmt(res.totalScholar)}</strong></div>
+        <div class="pmf-breakdown-row"><span>${E(l.bdMonthly)}</span><strong>${fmt(res.monthlyAvg)}</strong></div>
+      `;
+      root.querySelector("#pmf-total-box").innerHTML = `
+        <span>${E(l.bdNet)}</span>
+        <strong>${fmt(res.net)}</strong>
+      `;
+    };
+
+    root.querySelectorAll("input, select").forEach(inp => {
+      inp.addEventListener("input", updateCalc);
+      inp.addEventListener("change", updateCalc);
+    });
+    updateCalc();
+  }
+
+  // --- SIDE-BY-SIDE COMPARISON SCREEN ---
+  function renderCompare() {
+    const root = document.getElementById("compareContainer");
+    if (!root || typeof selected === "undefined" || selected.length !== 2) return;
+    const lang = ["ar", "he", "en"].includes(language) ? language : "he";
+    const l = LABELS[lang];
+    const mA = majors.find(x => x.id === selected[0]);
+    const mB = majors.find(x => x.id === selected[1]);
+    if (!mA || !mB) return;
+
+    const dA = DATA[mA.id][lang], dB = DATA[mB.id][lang];
+    const sA = sortedInstitutions(mA.id), sB = sortedInstitutions(mB.id);
+    const cA = computeCosts(getCalcState(mA)), cB = computeCosts(getCalcState(mB));
+    const fmt = n => n.toLocaleString("en-US") + " ₪";
+    const rA = typeof ranked === "function" ? ranked().find(x => x.id === mA.id) : null;
+    const rB = typeof ranked === "function" ? ranked().find(x => x.id === mB.id) : null;
+
+    const instSummary = (list) => `<ul>${list.map(s => `<li><strong>${E(s.name[lang])}</strong> (${E(s.city[lang])}) — ${E(s.tuition[lang])}</li>`).join("")}</ul>`;
+    const prosConsHtml = (d) => `<strong>✓</strong> ${E(d.pros.join(" · "))}<br><strong>!</strong> ${E(d.cons.join(" · "))}`;
+    const fitHtml = (m, r) => {
+      if (!r) return E(typeof reason === "function" ? reason(m) : "");
+      return `${E(typeof reason === "function" ? reason(m) : "")}<br><em>${E(r.challenges?.[0]?.[lang] || "")}</em>`;
+    };
+
+    const rows = [
+      [l.cmpCriteria[1], E(dA.duration), E(dB.duration)],
+      [l.cmpCriteria[2], E(dA.difficulty), E(dB.difficulty)],
+      [l.cmpCriteria[3], E(sA[0]?.admission[lang] || ""), E(sB[0]?.admission[lang] || "")],
+      [l.cmpCriteria[4], instSummary(sA), instSummary(sB)],
+      [l.cmpCriteria[5], `${fmt(cA.net)} (${E(l.bdTuition)}: ${fmt(cA.totalTuition)})`, `${fmt(cB.net)} (${E(l.bdTuition)}: ${fmt(cB.totalTuition)})`],
+      [l.cmpCriteria[6], `<ul>${dA.careers.map(x => `<li>${E(x)}</li>`).join("")}</ul>`, `<ul>${dB.careers.map(x => `<li>${E(x)}</li>`).join("")}</ul>`],
+      [l.cmpCriteria[7], E(dA.continuation), E(dB.continuation)],
+      [l.cmpCriteria[8], prosConsHtml(dA), prosConsHtml(dB)],
+      [l.cmpCriteria[9], fitHtml(mA, rA), fitHtml(mB, rB)]
+    ];
+
+    const durDiff = Math.abs((mA.years || 3) - (mB.years || 3));
+    const costDiff = Math.abs(cA.net - cB.net);
+    const cheaper = cA.net <= cB.net ? mA.name[lang] : mB.name[lang];
+    const summaryText = lang === "he"
+      ? `הפער המשוער בעלות הכוללת בין המסלולים (לפי הגדרות המחשבון הנוכחיות) הוא כ־${fmt(costDiff)} (${cheaper} זול יותר בהערכה זו). מבחינת משך הלימודים ההפרש הוא ${durDiff} שנים. כדאי לבחון מה חשוב לך יותר כעת: סביבת העבודה היומיומית, הקושי המתמטי/הקליני, ודרישות ההמשך או הרישוי.`
+      : lang === "ar"
+        ? `الفرق التقديري في التكلفة الإجمالية حسب حاسبتك الحالية هو نحو ${fmt(costDiff)} (${cheaper} أقل كلفة حاليًا)، وفارق المدة هو ${durDiff} سنة. فكّر أيهما يناسب يومك العملي وقدرتك على الالتزام ومتطلبات الترخيص.`
+        : `Estimated total cost difference based on your calculator settings is ${fmt(costDiff)} (${cheaper} is lower here), with a ${durDiff}-year duration difference. Weigh daily work style, quantitative/clinical demands, and licensing requirements.`;
+
+    root.innerHTML = `
+      <div class="pm-cmp-table">
+        <div class="pm-cmp-row head">
+          <div>${E(l.cmpCriteria[0])}</div>
+          <div>${mA.icon} ${E(mA.name[lang])}</div>
+          <div>${mB.icon} ${E(mB.name[lang])}</div>
+        </div>
+        ${rows.map(([axis, valA, valB]) => `
+          <div class="pm-cmp-row">
+            <div class="pm-cmp-axis">${E(axis)}</div>
+            <div class="pm-cmp-cell">${valA}</div>
+            <div class="pm-cmp-cell">${valB}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="pm-cmp-summary">
+        <h3>⚖️ ${E(l.cmpSummaryTitle)}</h3>
+        <p>${E(summaryText)}</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="button outline" id="cmpBackDoors">${E(l.cmpBackDoors)}</button>
+        <button type="button" class="button" id="cmpExpA">${E(l.cmpExploreA)} ${E(mA.name[lang])}</button>
+        <button type="button" class="button" id="cmpExpB">${E(l.cmpExploreA)} ${E(mB.name[lang])}</button>
+        <button type="button" class="button outline" id="cmpBackRec">${E(l.cmpBackRec)}</button>
+      </div>
+    `;
+
+    root.querySelector("#cmpBackDoors").addEventListener("click", () => go("doors"));
+    root.querySelector("#cmpExpA").addEventListener("click", () => { activeMajor = mA; go("explore"); });
+    root.querySelector("#cmpExpB").addEventListener("click", () => { activeMajor = mB; go("explore"); });
+    root.querySelector("#cmpBackRec").addEventListener("click", () => go("recommendations"));
+  }
+  window.renderCompare = renderCompare;
+
+  if (typeof buildExplore === "function") {
+    const baseExplore = buildExplore;
+    buildExplore = function () {
+      baseExplore();
+      renderExploreExtras();
+    };
+  }
 })();
