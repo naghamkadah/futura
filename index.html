@@ -5,8 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
   <link rel="stylesheet" href="styles.css?v=13" />
-<link rel="stylesheet" href="intro.css?v=1" />
+<link rel="stylesheet" href="intro.css?v=2" />
 <link rel="stylesheet" href="smart-future.css?v=1">
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+  var internal = ["questions", "summary", "recommendations", "doors", "explore", "compare", "simulation"];
+  var screen = (params.get("screen") || params.get("step") || "").toLowerCase();
+  var skip = params.get("skipIntro") === "1" ||
+    Boolean(params.get("major")) ||
+    internal.indexOf(screen) !== -1 ||
+    internal.indexOf(hash) !== -1 ||
+    Boolean(sessionStorage.getItem("parallelme_campus_return"));
+  window.__pmSkipIntro = skip;
+  document.documentElement.classList.add(skip ? "pm-cinematic-active" : "intro-is-visible");
+})();
+</script>
 </head>
 <body>
   <div class="app-shell">
@@ -329,15 +344,8 @@
     </div>
   </div>
 
-  <script src="app.js?v=14"></script>
-<script>
-if (!sessionStorage.getItem("parallelme_campus_return")) {
-  const introScript = document.createElement("script");
-  introScript.src = "intro.js?v=1";
-  document.head.appendChild(introScript);
-}
-</script>
-
+  <script src="app.js?v=15"></script>
+  <script src="intro.js?v=2"></script>
 <script>
 (function () {
   const KEY = "parallelme_campus_return";
@@ -362,19 +370,20 @@ if (!sessionStorage.getItem("parallelme_campus_return")) {
   const saved = sessionStorage.getItem(KEY);
 
   if (saved) {
-    sessionStorage.removeItem(KEY);
-    const previous = JSON.parse(saved);
-
-    state.qIndex = previous.question;
-    state.careerMode = previous.careerMode;
-    els.fieldA.value = previous.fieldA;
-    els.fieldB.value = previous.fieldB;
-
-    applyLanguage(previous.language);
-    goToStep(previous.step);
+    try {
+      const previous = JSON.parse(saved);
+      if (previous && previous.step) {
+        state.qIndex = previous.question || 0;
+        state.careerMode = previous.careerMode || "student";
+        els.fieldA.value = previous.fieldA || "";
+        els.fieldB.value = previous.fieldB || "";
+        applyLanguage(previous.language || "he");
+        goToStep(previous.step);
+      }
+    } catch (_) {}
     document.getElementById("parallelme-intro")?.remove();
-document.documentElement.classList.remove("intro-is-visible");
-document.body.classList.remove("intro-is-visible");
+    document.documentElement.classList.remove("intro-is-visible");
+    document.body.classList.remove("intro-is-visible");
   }
 })();
 </script>
@@ -502,6 +511,6 @@ document.body.classList.remove("intro-is-visible");
 })();
 </script>
 <script src="smart-future.js?v=1"></script>
-<script src="parallelme-launch.js?v=1"></script>
+<script src="parallelme-launch.js?v=2"></script>
 </body>
 </html>

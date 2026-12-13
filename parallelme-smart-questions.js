@@ -1,204 +1,1317 @@
-/* ParallelMe AI — smart questions enhancement (v1)
-   Load after the journey's inline script and after parallelme-all-majors.js.
-   Preserves existing intro, major facts, portals and final simulation.
-   Voice input requires browser support and explicit microphone permission.
-*/
+/* ParallelMe AI — Smart Questions, Voice Input, Persistence, Personal Summary & Recommendation Engine (v2) */
 (function () {
-  'use strict';
-  if (typeof Q === 'undefined' || typeof drawQuestion !== 'function' ||
-      typeof ranked !== 'function' || typeof reason !== 'function' ||
-      !document.getElementById('qchoices')) return;
+  "use strict";
+  if (typeof Q === "undefined" || typeof majors === "undefined" || !document.getElementById("qchoices")) return;
 
-  const translations = {
-    ar: {
-      multiple:'بتقدر تختار أكثر من إجابة', single:'اختار جواب واحد',
-      note:'بدك تضيف معلومة؟ اكتب أو احكي', placeholder:'مثال: بحب أشتغل مع الناس، بس ما بحب المناوبات...',
-      mic:'🎙️ احكي بدل الكتابة', listening:'🔴 عم نسمعك... اضغط للإيقاف',
-      stop:'إيقاف التسجيل', unsupported:'المتصفح ما بدعم تحويل الكلام لنص. بتقدر تكتب إجابتك.',
-      denied:'ما قدرنا نستخدم الميكروفون. اسمح للمتصفح بالوصول إله أو اكتب إجابتك.',
-      error:'ما قدرنا نفهم الصوت، جرب مرة ثانية أو اكتب.',
-      first:'اختار إجابة واحدة على الأقل أو اكتب ملاحظة.',
-      optional:'اختياري، وإذا مش عندك المعطيات اتركه فاضي.',
-      academic:'شو معطياتك الدراسية الحالية؟',
-      academicOptions:['3 وحدات رياضيات','4 وحدات رياضيات','5 وحدات رياضيات','مش متأكد/ة'],
-      budget:'شو ظروفك خلال الدراسة؟',
-      budgetOptions:['بفضّل مؤسسة ممولة','ممكن أدرس بمؤسسة خاصة','بحاجة لمنحة','لازم أشتغل خلال اللقب'],
-      psych:'علامة البسيخومتري (200–800)', avg:'معدل البجروت مع الإضافات، إذا معروف',
-      budgetNum:'ميزانيتك السنوية للقسط والمصاريف (₪)',
-      stats:'المعطيات الشخصية بتساعدنا نعرض خيارات واقعية، لكنها ما بتضمن قبول بتخصص.',
-      transcript:'الصوت رح يتحوّل لنص هون؛ راجعه قبل ما تكمل.',
-      voiceUnavailable:'تعذر تشغيل التعرف على الصوت. تقدر تكمل بالكتابة.',
-      noteBadge:'إضافة شخصية', suggestion:'اقتراح استكشافي بحسب اهتماماتك',
-      basedOn:'لأنك اخترت ', more:'، وأخذنا بعين الاعتبار ملاحظاتك المكتوبة',
-      previous:'السابق', next:'التالي ←', finish:'شوف التوصيات ←'
-    },
+  const STORAGE_KEY = "parallelme_journey_state_v2";
+
+  const TR = {
     he: {
-      multiple:'אפשר לבחור כמה תשובות',single:'יש לבחור תשובה אחת',
-      note:'רוצה להוסיף מידע? הקלדה או דיבור',placeholder:'לדוגמה: אני אוהב/ת לעבוד עם אנשים, אבל לא במשמרות...',
-      mic:'🎙️ לדבר במקום להקליד',listening:'🔴 מקשיבים... לחצו לעצירה',stop:'עצור הקלטה',
-      unsupported:'הדפדפן אינו תומך בזיהוי דיבור. אפשר להקליד.',
-      denied:'לא ניתן להפעיל מיקרופון. יש לאשר הרשאה או להקליד.',
-      error:'לא זוהה דיבור. נסו שוב או הקלידו.',first:'בחרו לפחות אפשרות אחת או כתבו הערה.',
-      optional:'רשות — אם אין נתון, השאירו ריק.',academic:'מה הנתונים הלימודיים שלך?',
-      academicOptions:['3 יחידות מתמטיקה','4 יחידות מתמטיקה','5 יחידות מתמטיקה','לא בטוח/ה'],
-      budget:'מהם האילוצים שלך בזמן התואר?',
-      budgetOptions:['מעדיף/ה מוסד מתוקצב','אפשר גם מוסד פרטי','צריך/ה מלגה','חייב/ת לעבוד במהלך התואר'],
-      psych:'ציון פסיכומטרי (200–800)',avg:'ממוצע בגרות כולל בונוסים, אם ידוע',
-      budgetNum:'תקציב שנתי לשכר לימוד והוצאות (₪)',stats:'הנתונים עוזרים לבדוק מסלולים; אין הבטחת קבלה.',
-      transcript:'הדיבור יופיע כאן כטקסט. בדקו אותו לפני ההמשך.',
-      voiceUnavailable:'לא ניתן להפעיל זיהוי דיבור. אפשר להקליד.',
-      noteBadge:'הערה אישית',suggestion:'הצעה ראשונית לפי תחומי העניין',
-      basedOn:'כי בחרתם ',more:' ונלקחו בחשבון גם הערותיכם',
-      previous:'הקודם',next:'הבא ←',finish:'צפייה בהמלצות ←'
+      multiple: "בחירה מרובה — אפשר לבחור כמה תשובות ולבטל בחירה בלחיצה חוזרת",
+      single: "בחירה יחידה — יש לבחור תשובה אחת בלבד (לחיצה חוזרת מבטלת)",
+      noteLabel: "רוצה להוסיף תשובה במילים שלך? (כתיבה או דיבור)",
+      notePlaceholder: "כתבו כאן פרטים, העדפות או שאלות משלכם...",
+      micStart: "🎙️ דבר/י במקום להקליד",
+      micListening: "🔴 מקשיב כעת... לחץ/י לעצירה",
+      micPrivacy: "זיהוי הדיבור פועל מקומית דרך הדפדפן ואינו שומר או מקליט קבצי קול.",
+      micUnsupported: "הדפדפן הנוכחי אינו תומך בזיהוי דיבור. אפשר להקליד בחופשיות בתיבת הטקסט.",
+      micDenied: "הגישה למיקרופון נדחתה או נחסמה. ניתן לאשר הרשאה בהגדרות הדפדפן או להמשיך בכתיבה.",
+      micError: "לא הצלחנו לזהות דיבור כרגע. נסו שוב בקול ברור או הקלידו בתיבה.",
+      micTranscriptReady: "הדיבור מומר לטקסט בתיבה למעלה — ניתן לערוך לפני המעבר הלאה.",
+      savedNow: "✓ התשובה נשמרה מקומית",
+      savedIdle: "✓ נשמר אוטומטית בדפדפן",
+      errSelectOne: "נא לבחור לפחות תשובה אחת או להוסיף הערה אישית לפני המעבר הלאה.",
+      errNumbers: "יש לתקן ערך מספרי לא תקין בשדות שלמטה (או להשאיר ריק אם אינו ידוע).",
+      prev: "← הקודם",
+      next: "הבא ←",
+      toSummary: "מעבר לסיכום האישי ←",
+      backToSummary: "חזרה לסיכום האישי ✓",
+      resetConfirm: "לאפס את כל התשובות והנתונים שנשמרו בדפדפן?",
+      // Extra fields
+      budgetTitle: "נתון תקציב אופציונלי",
+      yearlyBudget: "תקציב שנתי משוער לשכר לימוד והוצאות (₪)",
+      budgetHelp: "רשות — אם אינך בטוח/ה, אפשר להשאיר ריק.",
+      regionTitle: "אזור מגורים והעדפת מוסד",
+      regionLabel: "אזור מגורים מועדף",
+      regions: { all: "כל הארץ / גמיש", north: "צפון", center: "מרכז והשרון", jerusalem: "ירושלים", south: "דרום" },
+      constraintsLabel: "מגבלות אישיות הקשורות ללימודים (רשות)",
+      constraintsPlaceholder: "לדוגמה: מעדיף ללא משמרות לילה, נגישות בתחבורה ציבורית, לימודי ערב...",
+      acadTitle: "נתונים לימודיים (הכול אופציונלי — מי שלא יודע ציון יכול להמשיך בחופשיות)",
+      psycho: "ציון פסיכומטרי (200–800)",
+      bagrut: "ממוצע בגרויות משוקלל (0–140)",
+      mathUnits: "יחידות מתמטיקה",
+      mathGrade: "ציון במתמטיקה (0–100)",
+      engUnits: "יחידות אנגלית",
+      engGrade: "ציון באנגלית (0–100)",
+      extraGrades: "ציונים נוספים רלוונטיים (רשות)",
+      extraGradesPh: "לדוגמה: פיזיקה 5 יח\"ל 85, אמי\"ר 120, כמותי 132...",
+      unitOpts: { unknown: "לא ידוע / טרם נבחנתי", "3": "3 יח\"ל", "4": "4 יח\"ל", "5": "5 יח\"ל" },
+      acadNote: "⚠️ הזנת הציונים היא לאומדן בלבד — אין לראות בה קביעת זכאות רשמית. תנאי קבלה מדויקים נבדקים אך ורק באתר מוסד הלימודים.",
+      // Validation errors
+      errPsycho: "ציון פסיכומטרי חייב להיות בין 200 ל־800.",
+      errBagrut: "ממוצע בגרויות חייב להיות בין 0 ל־140.",
+      errGrade: "ציון מקצוע חייב להיות בין 0 ל־100.",
+      errBudget: "התקציב חייב להיות מספר חיובי עד 300,000 ₪.",
+      // Summary
+      sumInterests: "תחומי עניין, מקצועות, חוזקות ומטרות",
+      sumPrefs: "משך לימודים, תקציב, אזור ומוסד",
+      sumNotes: "תשובות חופשיות שהוזנו",
+      sumAcad: "נתונים לימודיים ואילוצים אישיים",
+      sumEmpty: "לא נבחר / לא הוזן (אופציונלי)",
+      editBtn: "✏️ עריכה",
+      confirmBtn: "אישור והצגת המלצות הלימודים ✦",
+      backQuestionsBtn: "← חזרה לשאלון",
+      // Recommendations
+      recBannerEnough: "ההמלצות משקללות את כל הבחירות, ההערות החופשיות, התקציב, המיקום והרקע הלימודי שלך — ואינן תחליף לבדיקת קבלה רשמית.",
+      recBannerLow: "אין מספיק מידע לדירוג אישי מלא — לכן לא הומצאו ציוני התאמה מדויקים. לפניך 8 התחומים לחקירה, ותמיד אפשר לחזור ולהרחיב תשובות.",
+      fitStrong: "התאמה אישית גבוהה",
+      fitGood: "התאמה אישית טובה",
+      fitExplore: "אפשרות להשוואה וחקירה",
+      fitInsufficient: "מידע חלקי — פתוח לבדיקה",
+      whyLabel: "למה עשוי להתאים לך:",
+      influencesLabel: "תשובות שהשפיעו על ההמלצה:",
+      challengesLabel: "קשיים ואילוצים שכדאי להביא בחשבון:",
+      checkLabel: "מה חשוב לבדוק לפני הבחירה:",
+      admLabel: "סטטוס בדיקת קבלה (נפרד מהתאמה אישית):",
+      chosenText: (n) => `נבחרו ${n} מתוך 2 מסלולים להשוואה ולפתיחת הדלתות`,
+      pickSelect: "בחירה להשוואה",
+      pickSelected: "✓ נבחר למסלול",
+      noInfluences: "לא סומנו מספיק העדפות ייחודיות לתחום זה; מומלץ לבחון אותו להשוואה כללית."
+    },
+    ar: {
+      multiple: "اختيار متعدد — يمكنك اختيار أكثر من إجابة وإلغاء الاختيار بنقرة أخرى",
+      single: "اختيار واحد فقط — اختر إجابة واحدة (النقرة الثانية تلغي الاختيار)",
+      noteLabel: "هل تريد إضافة إجابة بكلماتك؟ (كتابة أو صوت)",
+      notePlaceholder: "اكتب هنا تفاصيل، تفضيلات أو ملاحظات خاصة بك...",
+      micStart: "🎙️ تحدّث بدل الكتابة",
+      micListening: "🔴 نستمع إليك الآن... اضغط للإيقاف",
+      micPrivacy: "التعرف على الصوت يعمل عبر المتصفح ولا يتم تسجيل أو حفظ ملفات صوتية.",
+      micUnsupported: "متصفحك الحالي لا يدعم تحويل الصوت إلى نص. يمكنك الكتابة بحرية في مربع النص.",
+      micDenied: "تم رفض إذن الميكروفون أو حظره. اسمح بالوصول من إعدادات المتصفح أو تابع بالكتابة.",
+      micError: "لم نتمكن من التقاط الكلام الآن. جرّب التحدث بوضوح أو اكتب في المربع.",
+      micTranscriptReady: "تم تحويل كلامك إلى نص قابل للتعديل أعلاه — راجعه قبل المتابعة.",
+      savedNow: "✓ تم حفظ الإجابة محليًا",
+      savedIdle: "✓ محفوظ تلقائيًا في المتصفح",
+      errSelectOne: "يرجى اختيار إجابة واحدة على الأقل أو كتابة ملاحظة قبل المتابعة.",
+      errNumbers: "يرجى تصحيح القيم الرقمية غير الصالحة أدناه (أو ترك الحقل فارغًا إذا لم يكن معروفًا).",
+      prev: "→ السابق",
+      next: "التالي ←",
+      toSummary: "الانتقال للملخص الشخصي ←",
+      backToSummary: "العودة للملخص الشخصي ✓",
+      resetConfirm: "هل تريد مسح جميع الإجابات والبيانات المحفوظة محليًا؟",
+      budgetTitle: "معطى ميزانية اختياري",
+      yearlyBudget: "الميزانية السنوية التقريبية للقسط والمصاريف (₪)",
+      budgetHelp: "اختياري — اتركه فارغًا إذا لم تكن متأكدًا.",
+      regionTitle: "منطقة السكن وتفضيل المؤسسة",
+      regionLabel: "منطقة الدراسة المفضلة",
+      regions: { all: "كل المناطق / مرن", north: "الشمال", center: "المركز والشارون", jerusalem: "القدس", south: "الجنوب" },
+      constraintsLabel: "قيود شخصية مرتبطة بالدراسة (اختياري)",
+      constraintsPlaceholder: "مثال: أفضل بدون مناوبات ليلية، وصول بالمواصلات العامة، دراسة مسائية...",
+      acadTitle: "المعطيات الدراسية (كلها اختيارية — يمكنك المتابعة بدون معرفة العلامات)",
+      psycho: "علامة البسيخومتري (200–800)",
+      bagrut: "معدل البجروت الموزون (0–140)",
+      mathUnits: "وحدات الرياضيات",
+      mathGrade: "علامة الرياضيات (0–100)",
+      engUnits: "وحدات الإنجليزي",
+      engGrade: "علامة الإنجليزي (0–100)",
+      extraGrades: "علامات إضافية ذات صلة (اختياري)",
+      extraGradesPh: "مثال: فيزياء 5 وحدات 85، أمير 120، كمّي 132...",
+      unitOpts: { unknown: "غير معروف / لم أتقدّم بعد", "3": "3 وحدات", "4": "4 وحدات", "5": "5 وحدات" },
+      acadNote: "⚠️ إدخال العلامات للاستكشاف فقط ولا يثبت استيفاء شروط القبول. يجب فحص الشروط الرسمية في موقع المؤسسة.",
+      errPsycho: "علامة البسيخومتري يجب أن تكون بين 200 و800.",
+      errBagrut: "معدل البجروت يجب أن يكون بين 0 و140.",
+      errGrade: "علامة المادة يجب أن تكون بين 0 و100.",
+      errBudget: "الميزانية يجب أن تكون رقمًا موجبًا حتى 300,000 ₪.",
+      sumInterests: "الاهتمامات، المواد، نقاط القوة والأهداف",
+      sumPrefs: "مدة الدراسة، الميزانية، المنطقة ونوع المؤسسة",
+      sumNotes: "الملاحظات الحرة التي أضفتها",
+      sumAcad: "المعطيات الدراسية والقيود الشخصية",
+      sumEmpty: "لم يتم الاختيار / فارغ (اختياري)",
+      editBtn: "✏️ تعديل",
+      confirmBtn: "تأكيد وعرض التوصيات الدراسية ✦",
+      backQuestionsBtn: "→ الرجوع للأسئلة",
+      recBannerEnough: "تعتمد التوصيات على مجمل اختياراتك وملاحظاتك وميزانيتك وموقعك ومعطياتك — وليست بديلاً عن فحص القبول الرسمي.",
+      recBannerLow: "لا توجد معطيات كافية لتقييم شخصي دقيق، لذا لم نعرض نسب ملاءمة مصطنعة. يمكنك استكشاف المجالات الثمانية أو العودة لإكمال الإجابات.",
+      fitStrong: "ملاءمة شخصية عالية",
+      fitGood: "ملاءمة شخصية جيدة",
+      fitExplore: "خيار متاح للاستكشاف والمقارنة",
+      fitInsufficient: "معلومات جزئية — مفتوح للاستكشاف",
+      whyLabel: "لماذا قد يناسبك:",
+      influencesLabel: "الإجابات التي أثّرت في التوصية:",
+      challengesLabel: "تحديات وقيود يجب مراعاتها:",
+      checkLabel: "ما يجب فحصه قبل القرار:",
+      admLabel: "وضع القبول الرسمي (منفصل عن الملاءمة الشخصية):",
+      chosenText: (n) => `تم اختيار ${n} من 2 مسارات للمقارنة وفتح البوّابات`,
+      pickSelect: "اختر للمقارنة",
+      pickSelected: "✓ تم اختياره",
+      noInfluences: "لم تُحدّد إشارات كافية لهذا المجال؛ يُنصح بمقارنته بشكل عام."
     },
     en: {
-      multiple:'Choose more than one answer',single:'Choose one answer',
-      note:'Anything to add? Type or speak',placeholder:'For example: I enjoy helping people, but not shift work...',
-      mic:'🎙️ Speak instead of typing',listening:'🔴 Listening... tap to stop',stop:'Stop recording',
-      unsupported:'Speech recognition is not supported by this browser. You can type instead.',
-      denied:'Microphone access was denied. Allow it in your browser or type.',
-      error:'Could not recognize your speech. Try again or type.',first:'Choose at least one option or add a note.',
-      optional:'Optional; leave empty if you do not know.',academic:'What is your academic background?',
-      academicOptions:['3-unit math','4-unit math','5-unit math','Not sure'],
-      budget:'What are your study constraints?',
-      budgetOptions:['Prefer publicly funded tuition','Private institution may work','Need a scholarship','Must work during my degree'],
-      psych:'Psychometric score (200–800)',avg:'Bagrut average including bonuses, if known',
-      budgetNum:'Annual budget for tuition and expenses (₪)',stats:'These details can guide exploration but do not guarantee admission.',
-      transcript:'Your speech will appear here as editable text. Review before continuing.',
-      voiceUnavailable:'Speech recognition could not start. You can type instead.',
-      noteBadge:'Personal note',suggestion:'An exploratory suggestion based on your interests',
-      basedOn:'Because you selected ',more:' and we considered your written notes',
-      previous:'Previous',next:'Next ←',finish:'See recommendations ←'
+      multiple: "Multi-select — pick as many as apply, click again to unselect",
+      single: "Single choice — select one option only (click again to clear)",
+      noteLabel: "Want to add a note in your own words? (Type or speak)",
+      notePlaceholder: "Write personal details, preferences or constraints here...",
+      micStart: "🎙️ Speak instead of typing",
+      micListening: "🔴 Listening now... click to stop",
+      micPrivacy: "Speech recognition runs in your browser and never records or stores audio files.",
+      micUnsupported: "Speech recognition is not supported by this browser. You can type freely in the box.",
+      micDenied: "Microphone permission was denied or blocked. Allow access in browser settings or continue typing.",
+      micError: "Could not recognize speech right now. Try speaking clearly or type your answer.",
+      micTranscriptReady: "Your speech was added as editable text above — review it before continuing.",
+      savedNow: "✓ Answer saved locally",
+      savedIdle: "✓ Auto-saved in browser",
+      errSelectOne: "Please select at least one option or add a personal note before continuing.",
+      errNumbers: "Please fix the invalid numeric value below (or leave empty if unknown).",
+      prev: "← Previous",
+      next: "Next →",
+      toSummary: "Review Personal Summary →",
+      backToSummary: "Back to Summary ✓",
+      resetConfirm: "Reset all answers and locally saved data?",
+      budgetTitle: "Optional budget figure",
+      yearlyBudget: "Estimated annual budget for tuition & expenses (₪)",
+      budgetHelp: "Optional — leave blank if you are unsure.",
+      regionTitle: "Region & institution preference",
+      regionLabel: "Preferred study region",
+      regions: { all: "Anywhere in Israel / Flexible", north: "North", center: "Center & Sharon", jerusalem: "Jerusalem", south: "South" },
+      constraintsLabel: "Personal study constraints (optional)",
+      constraintsPlaceholder: "E.g., prefer no night shifts, public transit access, evening classes...",
+      acadTitle: "Academic details (all optional — skip any unknown score and continue)",
+      psycho: "Psychometric score (200–800)",
+      bagrut: "Weighted Bagrut average (0–140)",
+      mathUnits: "Math units",
+      mathGrade: "Math grade (0–100)",
+      engUnits: "English units",
+      engGrade: "English grade (0–100)",
+      extraGrades: "Additional relevant grades (optional)",
+      extraGradesPh: "E.g., Physics 5 units 85, AMIR 120, Quantitative 132...",
+      unitOpts: { unknown: "Unknown / not taken yet", "3": "3 units", "4": "4 units", "5": "5 units" },
+      acadNote: "⚠️ Entered grades are for exploration only and never imply official admission eligibility. Always check each institution's admissions site.",
+      errPsycho: "Psychometric score must be between 200 and 800.",
+      errBagrut: "Bagrut average must be between 0 and 140.",
+      errGrade: "Subject grade must be between 0 and 100.",
+      errBudget: "Annual budget must be between 0 and 300,000 ₪.",
+      sumInterests: "Interests, subjects, strengths & goals",
+      sumPrefs: "Duration, budget, region & institution type",
+      sumNotes: "Personal free-text notes",
+      sumAcad: "Academic figures & personal constraints",
+      sumEmpty: "Not specified (optional)",
+      editBtn: "✏️ Edit",
+      confirmBtn: "Confirm & View Study Recommendations ✦",
+      backQuestionsBtn: "← Back to Questions",
+      recBannerEnough: "Recommendations weigh all your choices, free-text notes, budget, region, and academic background — separate from official admissions.",
+      recBannerLow: "Not enough personal answers were provided for tailored ranking, so no artificial match scores were invented. Explore all 8 fields or go back to add details.",
+      fitStrong: "Strong Personal Fit",
+      fitGood: "Good Personal Fit",
+      fitExplore: "Worth Exploring",
+      fitInsufficient: "Limited Data — Open to Explore",
+      whyLabel: "Why it may fit you:",
+      influencesLabel: "Answers that influenced this:",
+      challengesLabel: "Challenges & constraints to consider:",
+      checkLabel: "What to verify before choosing:",
+      admLabel: "Admissions status (separate from personal fit):",
+      chosenText: (n) => `Selected ${n} of 2 tracks for comparison and future doors`,
+      pickSelect: "Select to compare",
+      pickSelected: "✓ Selected",
+      noInfluences: "Few specific signals matched this field yet; included for broad exploration."
     }
   };
-  const T = k => (translations[language] || translations.ar)[k];
-  const extraQuestions = [
-    {k:'academic',t:{ar:translations.ar.academic,he:translations.he.academic,en:translations.en.academic},
-     o:['math3','math4','math5','unknown'].map((key,i)=>[key,{ar:translations.ar.academicOptions[i],he:translations.he.academicOptions[i],en:translations.en.academicOptions[i]}])},
-    {k:'resources',t:{ar:translations.ar.budget,he:translations.he.budget,en:translations.en.budget},
-     o:['funded','private','scholar','work'].map((key,i)=>[key,{ar:translations.ar.budgetOptions[i],he:translations.he.budgetOptions[i],en:translations.en.budgetOptions[i]}])}
-  ];
-  if (!Q.some(q=>q.k==='academic')) Q.push(...extraQuestions);
-  const notes=Array(Q.length).fill('');
-  let speech=null;
-  let listening=false;
-  const profile={psychometric:'',bagrut:'',yearlyBudget:''};
-  const exclusiveKeys=new Set(['limits','academic']);
-  const style=document.createElement('style');
-  style.textContent=`
-    #pm-smart-hint{color:#a8e8cc;margin:3px 0 15px;font-size:14px}
-    #pm-smart-extras{margin-top:18px;padding:18px;border:1px solid #71d8b75c;background:#0b2d27;border-radius:18px}
-    #pm-smart-extras label{display:block;color:#f2d79a;font-weight:700;margin-bottom:8px}
-    #pm-smart-extras textarea{width:100%;min-height:86px;background:#08241f;color:#f5fff9;border:1px solid #8acaae;border-radius:12px;padding:12px;font:inherit;resize:vertical}
-    #pm-smart-extras textarea:focus-visible,#pm-smart-extras input:focus-visible{outline:2px solid #e8cb88;outline-offset:2px}
-    #pm-smart-extras .pm-voice{padding:10px 16px;margin-top:12px;background:#174f40;color:#f5e1b6;border:1px solid #deca8d;border-radius:12px;cursor:pointer}
-    #pm-smart-extras .pm-voice[aria-pressed="true"]{background:#693a32;border-color:#ffb49f}
-    #pm-smart-extras .pm-status{font-size:13px;color:#b6dfd0;margin:8px 0 0;min-height:18px}
-    #pm-smart-extras .pm-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-    #pm-smart-extras input[type=number]{width:100%;background:#08241f;color:white;border:1px solid #8acaae;border-radius:10px;padding:11px;font:inherit}
-    #pm-smart-extras .pm-numbers p{color:#b6dfd0;grid-column:1/-1;margin:0;font-size:13px}
-    @media(max-width:640px){#pm-smart-extras .pm-numbers{grid-template-columns:1fr}}
+  const T = (k) => (TR[language] || TR.he)[k];
+
+  // Inject clean styles for smart extras, validation, summary, recommendation cards
+  const style = document.createElement("style");
+  style.textContent = `
+    #pm-smart-extras {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid #71d8b75c;
+      background: #0b2d27;
+      border-radius: 18px;
+    }
+    #pm-smart-extras label.pm-lbl {
+      display: block;
+      color: #f2d79a;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    #pm-smart-extras textarea, #pm-smart-extras input, #pm-smart-extras select {
+      width: 100%;
+      background: #08241f;
+      color: #f5fff9;
+      border: 1px solid #8acaae88;
+      border-radius: 11px;
+      padding: 11px 12px;
+      font: inherit;
+    }
+    #pm-smart-extras textarea { min-height: 84px; resize: vertical; }
+    #pm-smart-extras input.pm-invalid { border-color: #ff8b80; background: #261417; }
+    .pm-input-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .pm-voice {
+      padding: 9px 15px;
+      background: #174f40;
+      color: #f5e1b6;
+      border: 1px solid #deca8d;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .pm-voice[aria-pressed="true"] {
+      background: #7c2d26;
+      border-color: #ffb49f;
+      color: #fff;
+      box-shadow: 0 0 18px #ff7b6b55;
+      animation: pmPulse 1.3s ease-in-out infinite alternate;
+    }
+    @keyframes pmPulse { to { box-shadow: 0 0 26px #ff7b6b99; } }
+    .pm-save-badge {
+      font-size: 12px;
+      color: #8cefd0;
+      font-weight: 700;
+    }
+    .pm-status { font-size: 13px; color: #b6dfd0; margin: 8px 0 0; min-height: 18px; line-height: 1.5; }
+    .pm-privacy-note { font-size: 11.5px; color: #95bfb0; margin: 6px 0 0; }
+    .pm-subpanel {
+      margin-top: 16px;
+      padding-top: 15px;
+      border-top: 1px solid #6be7bd2b;
+    }
+    .pm-subpanel h4 { margin: 0 0 10px; color: #ebd094; font-size: 15px; }
+    .pm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pm-field { display: flex; flex-direction: column; gap: 6px; color: #d6ece0; font-size: 13px; }
+    .pm-field.wide { grid-column: 1 / -1; }
+    .pm-field small { color: #9cc4b4; font-size: 12px; }
+    .pm-inline-error {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #3d181a;
+      border: 1px solid #ff978b;
+      color: #ffd7d2;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    /* Summary Screen */
+    .pm-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .pm-sum-card {
+      background: #0a2a24;
+      border: 1px solid #76cca755;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pm-sum-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pm-sum-head h3 { margin: 0; color: #f3d492; font-size: 17px; }
+    .pm-sum-edit {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid #d6b77588;
+      background: #144438;
+      color: #f6dda3;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pm-sum-row { border-top: 1px solid #6be7bd1f; padding-top: 8px; font-size: 14px; line-height: 1.6; }
+    .pm-sum-row b { color: #99ecd0; display: block; font-size: 12px; margin-bottom: 3px; }
+    .pm-sum-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .pm-tag {
+      background: #16493d;
+      border: 1px solid #6be7bd44;
+      color: #e9f9f1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+    }
+    /* Recommendations */
+    .pm-rec-notice {
+      background: #133f36;
+      border: 1px solid #e6c68166;
+      border-radius: 14px;
+      padding: 12px 16px;
+      color: #f7e4b6;
+      font-size: 14px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .pm-rec-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .pm-rec-badge.strong { background: #1d644e; color: #93f7d2; border: 1px solid #6be7bd; }
+    .pm-rec-badge.good { background: #264c3d; color: #f6da97; border: 1px solid #ebc78388; }
+    .pm-rec-badge.explore { background: #15352e; color: #c4ddd2; border: 1px solid #7fb39e66; }
+    .pm-rec-block { font-size: 13.5px; line-height: 1.65; color: #d9eee3; }
+    .pm-rec-block strong { color: #f1d38f; display: block; font-size: 12.5px; margin-top: 4px; }
+    .pm-rec-pick {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f5d896;
+      font-weight: 800;
+      font-size: 13px;
+      border-top: 1px solid #6be7bd26;
+    }
+    @media (max-width: 720px) {
+      .pm-grid-2, .pm-summary-grid { grid-template-columns: 1fr; }
+      .pm-field.wide { grid-column: auto; }
+    }
   `;
   document.head.appendChild(style);
-  const choices=()=>Array.isArray(answers[qi])?answers[qi]:answers[qi]?[answers[qi]]:[];
-  const syncNotes=()=>{const textarea=document.getElementById('pm-question-note');if(textarea)notes[qi]=textarea.value.trim();free=notes.filter(Boolean).join(' | ');};
-  function saveNumbers(){for(const [k,id] of [['psychometric','pm-psych'],['bagrut','pm-bagrut'],['yearlyBudget','pm-year-budget']]){const input=document.getElementById(id);if(input)profile[k]=input.value.trim();}}
-  let recognizeStatus = null;
-  function stopListening(){if(speech){try{speech.stop()}catch{}}listening=false;const btn=document.getElementById('pm-voice-btn');if(btn){btn.setAttribute('aria-pressed','false');btn.textContent=T('mic');}}
-  function voiceClick(){
-    const status=document.getElementById('pm-voice-status');
-    if(listening){stopListening();return;}
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){if(status)status.textContent=T('unsupported');return;}
-    let rec;try{rec=new SR()}catch{if(status)status.textContent=T('voiceUnavailable');return;}
-    speech=rec;rec.lang=language==='he'?'he-IL':language==='en'?'en-US':'ar-IL';
-    rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=1;
-    rec.onresult=(event)=>{
-      if(!event.results||!event.results[0])return;
-      const text=String(event.results[0][0]?.transcript||'').trim();
-      const area=document.getElementById('pm-question-note');
-      if(area&&text){area.value=[area.value.trim(),text].filter(Boolean).join(' ');syncNotes();}
+
+  const DEFAULT_PROFILE = () => ({
+    psychometric: "",
+    bagrut: "",
+    mathUnits: "unknown",
+    mathGrade: "",
+    engUnits: "unknown",
+    engGrade: "",
+    extraGrades: "",
+    yearlyBudget: "",
+    region: "all",
+    constraints: ""
+  });
+
+  let notesByKey = {};
+  let profile = DEFAULT_PROFILE();
+  let returnToSummary = false;
+  let speech = null;
+  let listening = false;
+
+  function saveState() {
+    try {
+      const payload = {
+        v: 2,
+        language,
+        current,
+        qi,
+        answers,
+        notesByKey,
+        profile,
+        selected,
+        activeMajorId: activeMajor ? activeMajor.id : null
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (_) {}
+  }
+  window.__pmSaveState = saveState;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const st = JSON.parse(raw);
+      if (!st || typeof st !== "object") return;
+      if (["he", "ar", "en"].includes(st.language)) language = st.language;
+      if (Array.isArray(st.answers)) answers = st.answers;
+      if (st.notesByKey && typeof st.notesByKey === "object") notesByKey = st.notesByKey;
+      if (st.profile && typeof st.profile === "object") profile = { ...DEFAULT_PROFILE(), ...st.profile };
+      if (Array.isArray(st.selected)) selected = st.selected.filter(id => majors.some(m => m.id === id)).slice(0, 2);
+      if (typeof st.qi === "number" && st.qi >= 0 && st.qi < Q.length) qi = st.qi;
+      if (st.activeMajorId) activeMajor = majors.find(m => m.id === st.activeMajorId) || null;
+      if (ORDER.includes(st.current)) current = st.current;
+    } catch (_) {}
+  }
+
+  window.pmGetUserProfile = () => ({
+    answers: [...answers],
+    notesByKey: { ...notesByKey },
+    profile: { ...profile },
+    picks: allPicks()
+  });
+
+  function choicesAt(idx) {
+    const val = answers[idx];
+    return Array.isArray(val) ? val : val ? [val] : [];
+  }
+  const allPicks = () => answers.flatMap(v => (Array.isArray(v) ? v : v ? [v] : []));
+  const allNotesText = () => Object.values(notesByKey).filter(Boolean).join(" ").toLowerCase() + " " + String(profile.constraints || "").toLowerCase();
+
+  function showSaveBadge(justSaved) {
+    const badge = document.getElementById("pm-save-indicator");
+    if (badge) badge.textContent = justSaved ? T("savedNow") : T("savedIdle");
+  }
+
+  function showError(msg) {
+    const box = document.getElementById("pm-q-error");
+    if (!box) return;
+    if (!msg) {
+      box.hidden = true;
+      box.textContent = "";
+    } else {
+      box.hidden = false;
+      box.textContent = msg;
+    }
+  }
+
+  function syncCurrentInputs() {
+    const q = Q[qi];
+    if (q) {
+      const area = document.getElementById("pm-question-note");
+      if (area) notesByKey[q.k] = area.value;
+    }
+    const map = [
+      ["yearlyBudget", "pm-year-budget"],
+      ["region", "pm-region"],
+      ["constraints", "pm-constraints"],
+      ["psychometric", "pm-psych"],
+      ["bagrut", "pm-bagrut"],
+      ["mathUnits", "pm-math-units"],
+      ["mathGrade", "pm-math-grade"],
+      ["engUnits", "pm-eng-units"],
+      ["engGrade", "pm-eng-grade"],
+      ["extraGrades", "pm-extra-grades"]
+    ];
+    for (const [k, id] of map) {
+      const node = document.getElementById(id);
+      if (node) profile[k] = String(node.value || "").trim();
+    }
+    saveState();
+  }
+  window.__pmSyncBeforeNav = syncCurrentInputs;
+
+  function validateStructuredFields() {
+    const q = Q[qi];
+    if (!q) return true;
+    const checkNum = (id, min, max, errKey) => {
+      const node = document.getElementById(id);
+      if (!node) return null;
+      node.classList.remove("pm-invalid");
+      const raw = node.value.trim();
+      if (raw === "") return null;
+      const num = Number(raw);
+      if (!Number.isFinite(num) || num < min || num > max) {
+        node.classList.add("pm-invalid");
+        return T(errKey);
+      }
+      return null;
     };
-    rec.onerror=(event)=>{if(status)status.textContent=event.error==='not-allowed'?T('denied'):T('error');stopListening();};
-    rec.onend=()=>stopListening();
-    try{rec.start();listening=true;const btn=document.getElementById('pm-voice-btn');btn.setAttribute('aria-pressed','true');btn.textContent=T('listening');if(status)status.textContent=T('transcript')}
-    catch{if(status)status.textContent=T('voiceUnavailable');stopListening();}
-  }
-  function numberFields(root){
-    if(qi!==5&&qi!==6)return;
-    const grid=document.createElement('div');grid.className='pm-numbers';
-    const configs=qi===5?[['psychometric','pm-psych','psych',200,800],['bagrut','pm-bagrut','avg',0,140]]:[['yearlyBudget','pm-year-budget','budgetNum',0,1000000]];
-    for(const [key,id,label,min,max] of configs){
-      const wrapper=document.createElement('label');wrapper.textContent=T(label);
-      const input=document.createElement('input');input.id=id;input.type='number';input.min=String(min);input.max=String(max);input.step='1';input.placeholder=T('optional');input.value=profile[key];
-      input.addEventListener('input',()=>{saveNumbers();if(input.value&&(!input.validity.valid)){input.setCustomValidity('');}});
-      wrapper.appendChild(input);grid.appendChild(wrapper);
+    const errors = [
+      checkNum("pm-year-budget", 0, 300000, "errBudget"),
+      checkNum("pm-psych", 200, 800, "errPsycho"),
+      checkNum("pm-bagrut", 0, 140, "errBagrut"),
+      checkNum("pm-math-grade", 0, 100, "errGrade"),
+      checkNum("pm-eng-grade", 0, 100, "errGrade")
+    ].filter(Boolean);
+    if (errors.length) {
+      showError(errors[0]);
+      return false;
     }
-    const note=document.createElement('p');note.textContent=T('stats');grid.appendChild(note);root.appendChild(grid);
+    return true;
   }
-  function draw(){
-    stopListening();const q=Q[qi];if(!q)return;
-    const single=exclusiveKeys.has(q.k);
-    el('qcount').textContent=(language==='he'?'שאלה ':language==='en'?'Question ':'السؤال ')+(qi+1)+' / '+Q.length;
-    el('qbar').style.width=((qi+1)*100/Q.length)+'%';el('qtext').textContent=t(q.t);
-    el('qchoices').replaceChildren();
-    for(const [key,label] of q.o){
-      const b=document.createElement('button');b.type='button';b.className='pick'+(choices().includes(key)?' selected':'');
-      b.textContent=(choices().includes(key)?'✓  ':'＋  ')+t(label);b.setAttribute('aria-pressed',String(choices().includes(key)));
-      b.addEventListener('click',()=>{
-        syncNotes();saveNumbers();const current=choices();
-        answers[qi]=single?(current.includes(key)?[]:[key]):current.includes(key)?current.filter(k=>k!==key):[...current,key];
+
+  function stopListening() {
+    if (speech) {
+      try { speech.stop(); } catch (_) {}
+      speech = null;
+    }
+    listening = false;
+    const btn = document.getElementById("pm-voice-btn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = T("micStart");
+    }
+  }
+
+  function voiceClick() {
+    const status = document.getElementById("pm-voice-status");
+    if (listening) {
+      stopListening();
+      return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      if (status) status.textContent = T("micUnsupported");
+      return;
+    }
+    let rec;
+    try { rec = new SR(); } catch (_) {
+      if (status) status.textContent = T("micUnsupported");
+      return;
+    }
+    speech = rec;
+    rec.lang = language === "he" ? "he-IL" : language === "en" ? "en-US" : "ar-SA";
+    rec.continuous = false;
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (event) => {
+      const text = String(event.results?.[0]?.[0]?.transcript || "").trim();
+      const area = document.getElementById("pm-question-note");
+      if (area && text) {
+        area.value = [area.value.trim(), text].filter(Boolean).join(" ");
+        syncCurrentInputs();
+        showSaveBadge(true);
+        if (status) status.textContent = T("micTranscriptReady");
+      }
+    };
+    rec.onerror = (event) => {
+      if (status) {
+        const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
+        status.textContent = denied ? T("micDenied") : T("micError");
+      }
+      stopListening();
+    };
+    rec.onend = () => stopListening();
+    try {
+      rec.start();
+      listening = true;
+      const btn = document.getElementById("pm-voice-btn");
+      if (btn) {
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = T("micListening");
+      }
+      if (status) status.textContent = T("micTranscriptReady");
+    } catch (_) {
+      if (status) status.textContent = T("micError");
+      stopListening();
+    }
+  }
+
+  function buildExtraInputsForQuestion(extraRoot, qKey) {
+    if (qKey === "budgetWork") {
+      const sub = document.createElement("div");
+      sub.className = "pm-subpanel";
+      sub.innerHTML = `
+        <h4>${T("budgetTitle")}</h4>
+        <div class="pm-grid-2">
+          <label class="pm-field wide">
+            <span>${T("yearlyBudget")}</span>
+            <input id="pm-year-budget" type="number" min="0" max="300000" step="100" placeholder="${T("budgetHelp")}" />
+          </label>
+        </div>
+      `;
+      extraRoot.appendChild(sub);
+      const inp = sub.querySelector("#pm-year-budget");
+      inp.value = profile.yearlyBudget || "";
+      inp.addEventListener("input", () => {
+        syncCurrentInputs();
+        validateStructuredFields();
+        showSaveBadge(true);
+      });
+    } else if (qKey === "locationInst") {
+      const sub = document.createElement("div");
+      sub.className = "pm-subpanel";
+      const regs = T("regions");
+      sub.innerHTML = `
+        <h4>${T("regionTitle")}</h4>
+        <div class="pm-grid-2">
+          <label class="pm-field">
+            <span>${T("regionLabel")}</span>
+            <select id="pm-region">
+              ${Object.entries(regs).map(([val, lbl]) => `<option value="${val}">${lbl}</option>`).join("")}
+            </select>
+          </label>
+          <label class="pm-field">
+            <span>${T("constraintsLabel")}</span>
+            <input id="pm-constraints" type="text" placeholder="${T("constraintsPlaceholder")}" />
+          </label>
+        </div>
+      `;
+      extraRoot.appendChild(sub);
+      const regSel = sub.querySelector("#pm-region");
+      const conInp = sub.querySelector("#pm-constraints");
+      regSel.value = profile.region || "all";
+      conInp.value = profile.constraints || "";
+      regSel.addEventListener("change", () => { syncCurrentInputs(); showSaveBadge(true); });
+      conInp.addEventListener("input", () => { syncCurrentInputs(); showSaveBadge(true); });
+    } else if (qKey === "academics") {
+      const sub = document.createElement("div");
+      sub.className = "pm-subpanel";
+      const u = T("unitOpts");
+      const unitOptions = Object.entries(u).map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join("");
+      sub.innerHTML = `
+        <h4>${T("acadTitle")}</h4>
+        <div class="pm-grid-2">
+          <label class="pm-field">
+            <span>${T("psycho")}</span>
+            <input id="pm-psych" type="number" min="200" max="800" step="1" placeholder="${T("sumEmpty")}" />
+          </label>
+          <label class="pm-field">
+            <span>${T("bagrut")}</span>
+            <input id="pm-bagrut" type="number" min="0" max="140" step="0.1" placeholder="${T("sumEmpty")}" />
+          </label>
+          <label class="pm-field">
+            <span>${T("mathUnits")}</span>
+            <select id="pm-math-units">${unitOptions}</select>
+          </label>
+          <label class="pm-field">
+            <span>${T("mathGrade")}</span>
+            <input id="pm-math-grade" type="number" min="0" max="100" step="1" placeholder="${T("sumEmpty")}" />
+          </label>
+          <label class="pm-field">
+            <span>${T("engUnits")}</span>
+            <select id="pm-eng-units">${unitOptions}</select>
+          </label>
+          <label class="pm-field">
+            <span>${T("engGrade")}</span>
+            <input id="pm-eng-grade" type="number" min="0" max="100" step="1" placeholder="${T("sumEmpty")}" />
+          </label>
+          <label class="pm-field wide">
+            <span>${T("extraGrades")}</span>
+            <input id="pm-extra-grades" type="text" placeholder="${T("extraGradesPh")}" />
+          </label>
+        </div>
+        <p class="pm-status" style="color:#f5d592">${T("acadNote")}</p>
+      `;
+      extraRoot.appendChild(sub);
+      sub.querySelector("#pm-psych").value = profile.psychometric || "";
+      sub.querySelector("#pm-bagrut").value = profile.bagrut || "";
+      sub.querySelector("#pm-math-units").value = profile.mathUnits || "unknown";
+      sub.querySelector("#pm-math-grade").value = profile.mathGrade || "";
+      sub.querySelector("#pm-eng-units").value = profile.engUnits || "unknown";
+      sub.querySelector("#pm-eng-grade").value = profile.engGrade || "";
+      sub.querySelector("#pm-extra-grades").value = profile.extraGrades || "";
+      sub.querySelectorAll("input,select").forEach(inp => {
+        inp.addEventListener("input", () => {
+          syncCurrentInputs();
+          validateStructuredFields();
+          showSaveBadge(true);
+        });
+        inp.addEventListener("change", () => {
+          syncCurrentInputs();
+          validateStructuredFields();
+          showSaveBadge(true);
+        });
+      });
+    }
+  }
+
+  function draw() {
+    stopListening();
+    showError("");
+    const q = Q[qi];
+    if (!q) return;
+    const isSingle = Boolean(q.single);
+    el("qcount").textContent = (language === "he" ? "שאלה " : language === "en" ? "Question " : "السؤال ") + (qi + 1) + " / " + Q.length;
+    el("qbar").style.width = (((qi + 1) * 100) / Q.length) + "%";
+    const badge = el("qmodeBadge");
+    badge.textContent = isSingle ? T("single") : T("multiple");
+    badge.className = "q-mode-badge" + (isSingle ? " single" : "");
+    el("qtext").textContent = t(q.t);
+
+    const picked = choicesAt(qi);
+    const choicesRoot = el("qchoices");
+    choicesRoot.replaceChildren();
+    for (const [key, label] of q.o) {
+      const b = document.createElement("button");
+      b.type = "button";
+      const on = picked.includes(key);
+      b.className = "pick" + (on ? " selected" : "");
+      b.setAttribute("aria-pressed", String(on));
+      b.innerHTML = `<span>${t(label)}</span><span class="pick-mark">${on ? "✓" : isSingle ? "○" : "+"}</span>`;
+      b.addEventListener("click", () => {
+        syncCurrentInputs();
+        const cur = choicesAt(qi);
+        if (isSingle) {
+          answers[qi] = cur.includes(key) ? [] : [key];
+        } else {
+          answers[qi] = cur.includes(key) ? cur.filter(k => k !== key) : [...cur, key];
+        }
+        saveState();
         draw();
-      });el('qchoices').appendChild(b);
+        showSaveBadge(true);
+      });
+      choicesRoot.appendChild(b);
     }
-    let hint=document.getElementById('pm-smart-hint');
-    if(!hint){hint=document.createElement('p');hint.id='pm-smart-hint';el('qchoices').insertAdjacentElement('beforebegin',hint);}
-    hint.textContent=single?T('single'):T('multiple');
-    el('freeLabel').hidden=true;
-    let extra=document.getElementById('pm-smart-extras');
-    if(!extra){extra=document.createElement('div');extra.id='pm-smart-extras';el('qchoices').insertAdjacentElement('afterend',extra);}
+
+    const extra = el("pm-smart-extras");
     extra.replaceChildren();
-    const label=document.createElement('label');label.htmlFor='pm-question-note';label.textContent=T('note');
-    const area=document.createElement('textarea');area.id='pm-question-note';area.placeholder=T('placeholder');area.value=notes[qi];
-    area.addEventListener('input',syncNotes);
-    const mic=document.createElement('button');mic.type='button';mic.id='pm-voice-btn';mic.className='pm-voice';mic.textContent=T('mic');mic.setAttribute('aria-pressed','false');mic.addEventListener('click',voiceClick);
-    const status=document.createElement('p');status.id='pm-voice-status';status.className='pm-status';status.setAttribute('role','status');
-    extra.append(label,area,mic,status);numberFields(extra);
-    el('qprev').textContent=T('previous');el('qnext').textContent=qi===Q.length-1?T('finish'):T('next');
+
+    const lbl = document.createElement("label");
+    lbl.className = "pm-lbl";
+    lbl.htmlFor = "pm-question-note";
+    lbl.textContent = T("noteLabel");
+
+    const area = document.createElement("textarea");
+    area.id = "pm-question-note";
+    area.placeholder = T("notePlaceholder");
+    area.value = notesByKey[q.k] || "";
+    area.addEventListener("input", () => {
+      syncCurrentInputs();
+      showError("");
+      showSaveBadge(true);
+    });
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "pm-input-toolbar";
+
+    const mic = document.createElement("button");
+    mic.type = "button";
+    mic.id = "pm-voice-btn";
+    mic.className = "pm-voice";
+    mic.textContent = T("micStart");
+    mic.setAttribute("aria-pressed", "false");
+    mic.addEventListener("click", voiceClick);
+
+    const saveInd = document.createElement("span");
+    saveInd.id = "pm-save-indicator";
+    saveInd.className = "pm-save-badge";
+    saveInd.setAttribute("aria-live", "polite");
+    saveInd.textContent = T("savedIdle");
+
+    toolbar.append(mic, saveInd);
+
+    const status = document.createElement("p");
+    status.id = "pm-voice-status";
+    status.className = "pm-status";
+    status.setAttribute("role", "status");
+
+    const priv = document.createElement("p");
+    priv.className = "pm-privacy-note";
+    priv.textContent = T("micPrivacy");
+
+    extra.append(lbl, area, toolbar, status, priv);
+    buildExtraInputsForQuestion(extra, q.k);
+
+    const prevBtn = el("qprev");
+    prevBtn.textContent = T("prev");
+    prevBtn.style.visibility = qi === 0 ? "hidden" : "visible";
+    prevBtn.disabled = qi === 0;
+
+    const backSumBtn = el("qBackSummary");
+    backSumBtn.textContent = T("backToSummary");
+    backSumBtn.hidden = !returnToSummary;
+    backSumBtn.onclick = () => {
+      syncCurrentInputs();
+      if (!validateStructuredFields()) return;
+      returnToSummary = false;
+      go("summary");
+    };
+
+    el("qnext").textContent = qi === Q.length - 1 ? T("toSummary") : T("next");
   }
-  function previous(){syncNotes();saveNumbers();stopListening();if(qi===0)go('intro');else{qi--;draw()}}
-  function next(){syncNotes();saveNumbers();stopListening();const hasChoices=choices().length>0;
-    if(!hasChoices&&!notes[qi]){alert(T('first'));return;}
-    if(qi===5){const p=profile.psychometric,avg=profile.bagrut;if((p&&(+p<200||+p>800))||(avg&&(+avg<0||+avg>140))){alert(T('stats'));return;}}
-    if(qi<Q.length-1){qi++;draw()}else go('recommendations');
+
+  function previous() {
+    syncCurrentInputs();
+    stopListening();
+    if (qi > 0) {
+      qi -= 1;
+      saveState();
+      draw();
+    }
   }
-  const labels={people:{ar:'مساعدة الناس',he:'עזרה לאנשים',en:'helping people'},tech:{ar:'التكنولوجيا',he:'טכנולוגיה',en:'technology'},numbers:{ar:'تحليل الأرقام',he:'ניתוח מספרים',en:'analyzing numbers'},creative:{ar:'التصميم والإبداع',he:'עיצוב ויצירתיות',en:'design and creativity'},hands:{ar:'التطبيق العملي',he:'התנסות מעשית',en:'hands-on work'},science:{ar:'البحث العلمي',he:'מחקר מדעי',en:'scientific research'},talk:{ar:'التواصل',he:'תקשורת',en:'communication'},logic:{ar:'حلّ المشاكل',he:'פתרון בעיות',en:'problem-solving'},meaning:{ar:'مساعدة الآخرين',he:'עזרה לאחרים',en:'making a difference'},stability:{ar:'الاستقرار',he:'יציבות',en:'stability'},freedom:{ar:'المرونة',he:'גמישות',en:'flexibility'},lead:{ar:'الإدارة',he:'ניהול',en:'leadership'},bio:{ar:'الصحة والأحياء',he:'בריאות וביולוגיה',en:'biology and health'},math:{ar:'الرياضيات',he:'מתמטיקה',en:'mathematics'},society:{ar:'المجتمع',he:'חברה',en:'society'},art:{ar:'الفن',he:'אמנות',en:'art'}};
-  const allPicks=()=>answers.flatMap(v=>Array.isArray(v)?v:v?[v]:[]);
-  const noteKeywords={
-    cs:['برمج','حاسوب','كود','software','coding','תכנות','מחשבים'],
-    data:['بيانات','تحليل','إحصاء','data','analytics','נתונים','סטטיסטיקה'],
-    psych:['نفس','سلوك','psych','פסיכולוג'],
-    nursing:['تمريض','مرضى','مستشفى','nurs','סיעוד'],
-    design:['تصميم','رسم','art','design','עיצוב'],
-    business:['تسويق','اقتصاد','إدارة','business','management','ניהול'],
-    biology:['أحياء','جينات','مختبر','biolog','ביולוגיה'],
-    education:['تعليم','أطفال','معلم','teach','חינוך','הוראה']
+
+  function next() {
+    syncCurrentInputs();
+    stopListening();
+    if (!validateStructuredFields()) return;
+    const q = Q[qi];
+    const hasChoices = choicesAt(qi).length > 0;
+    const hasNote = Boolean((notesByKey[q.k] || "").trim());
+    // Academic question (last question) is always optional even if empty!
+    if (q.k !== "academics" && !hasChoices && !hasNote) {
+      showError(T("errSelectOne"));
+      return;
+    }
+    if (qi < Q.length - 1) {
+      qi += 1;
+      saveState();
+      draw();
+    } else {
+      returnToSummary = false;
+      saveState();
+      go("summary");
+    }
+  }
+
+  // --- PERSONAL SUMMARY SCREEN ---
+  function optionLabel(qKey, optKey) {
+    const q = Q.find(x => x.k === qKey);
+    const opt = q?.o.find(([k]) => k === optKey);
+    return opt ? t(opt[1]) : optKey;
+  }
+
+  function renderSummary() {
+    const root = el("summaryContainer");
+    if (!root) return;
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const jumpToQ = (idx) => {
+      qi = idx;
+      returnToSummary = true;
+      go("questions");
+      draw();
+    };
+    const tagList = (qIdx) => {
+      const q = Q[qIdx];
+      const arr = choicesAt(qIdx);
+      if (!arr.length) return `<span style="color:#9cc2b3">${esc(T("sumEmpty"))}</span>`;
+      return `<div class="pm-sum-tags">${arr.map(k => `<span class="pm-tag">${esc(optionLabel(q.k, k))}</span>`).join("")}</div>`;
+    };
+
+    const noteEntries = Q.map((q, idx) => ({ idx, title: t(q.t), note: (notesByKey[q.k] || "").trim() })).filter(x => x.note);
+    const regs = T("regions");
+    const unitLabel = (val) => (T("unitOpts")[val] || val);
+
+    root.innerHTML = `
+      <div class="pm-summary-grid">
+        <div class="pm-sum-card">
+          <div class="pm-sum-head">
+            <h3>1. ${esc(T("sumInterests"))}</h3>
+            <button type="button" class="pm-sum-edit" data-jump="0">${esc(T("editBtn"))}</button>
+          </div>
+          <div class="pm-sum-row"><b>${esc(t(Q[0].t))}</b>${tagList(0)}</div>
+          <div class="pm-sum-row"><b>${esc(t(Q[1].t))}</b>${tagList(1)}</div>
+          <div class="pm-sum-row"><b>${esc(t(Q[2].t))}</b>${tagList(2)}</div>
+          <div class="pm-sum-row"><b>${esc(t(Q[3].t))}</b>${tagList(3)}</div>
+          <div class="pm-sum-row"><b>${esc(t(Q[4].t))}</b>${tagList(4)}</div>
+          <div class="pm-sum-row"><b>${esc(t(Q[5].t))}</b>${tagList(5)}</div>
+        </div>
+
+        <div class="pm-sum-card">
+          <div class="pm-sum-head">
+            <h3>2. ${esc(T("sumPrefs"))}</h3>
+            <button type="button" class="pm-sum-edit" data-jump="6">${esc(T("editBtn"))}</button>
+          </div>
+          <div class="pm-sum-row"><b>${esc(t(Q[6].t))}</b>${tagList(6)}</div>
+          <div class="pm-sum-row"><b>${esc(t(Q[7].t))}</b>${tagList(7)}
+            ${profile.yearlyBudget ? `<div style="margin-top:6px">${esc(T("yearlyBudget"))}: <strong>${Number(profile.yearlyBudget).toLocaleString("en-US")} ₪</strong></div>` : ""}
+          </div>
+          <div class="pm-sum-row"><b>${esc(t(Q[8].t))}</b>${tagList(8)}
+            <div style="margin-top:6px">${esc(T("regionLabel"))}: <strong>${esc(regs[profile.region] || regs.all)}</strong></div>
+            ${profile.constraints ? `<div>${esc(T("constraintsLabel"))}: <strong>${esc(profile.constraints)}</strong></div>` : ""}
+          </div>
+        </div>
+
+        <div class="pm-sum-card">
+          <div class="pm-sum-head">
+            <h3>3. ${esc(T("sumNotes"))}</h3>
+            <button type="button" class="pm-sum-edit" data-jump="${noteEntries[0]?.idx ?? 0}">${esc(T("editBtn"))}</button>
+          </div>
+          ${noteEntries.length ? noteEntries.map(n => `
+            <div class="pm-sum-row">
+              <b>${esc(n.title)} <button type="button" class="pm-sum-edit" style="padding:2px 8px;margin-inline-start:6px" data-jump="${n.idx}">${esc(T("editBtn"))}</button></b>
+              <div>${esc(n.note)}</div>
+            </div>
+          `).join("") : `<p style="color:#9cc2b3">${esc(T("sumEmpty"))}</p>`}
+        </div>
+
+        <div class="pm-sum-card">
+          <div class="pm-sum-head">
+            <h3>4. ${esc(T("sumAcad"))}</h3>
+            <button type="button" class="pm-sum-edit" data-jump="9">${esc(T("editBtn"))}</button>
+          </div>
+          <div class="pm-sum-row"><b>${esc(t(Q[9].t))}</b>${tagList(9)}</div>
+          <div class="pm-sum-row">
+            <b>${esc(T("psycho"))}</b>
+            <div>${profile.psychometric ? esc(profile.psychometric) : esc(T("sumEmpty"))}</div>
+          </div>
+          <div class="pm-sum-row">
+            <b>${esc(T("bagrut"))}</b>
+            <div>${profile.bagrut ? esc(profile.bagrut) : esc(T("sumEmpty"))}</div>
+          </div>
+          <div class="pm-sum-row">
+            <b>${esc(T("mathUnits"))} / ${esc(T("engUnits"))}</b>
+            <div>${esc(unitLabel(profile.mathUnits))}${profile.mathGrade ? ` (${esc(profile.mathGrade)})` : ""} · ${esc(unitLabel(profile.engUnits))}${profile.engGrade ? ` (${esc(profile.engGrade)})` : ""}</div>
+          </div>
+          ${profile.extraGrades ? `<div class="pm-sum-row"><b>${esc(T("extraGrades"))}</b><div>${esc(profile.extraGrades)}</div></div>` : ""}
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="button outline" id="sumBackBtn">${esc(T("backQuestionsBtn"))}</button>
+        <button type="button" class="button primary" id="sumConfirmBtn">${esc(T("confirmBtn"))}</button>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => jumpToQ(Number(btn.dataset.jump)));
+    });
+    root.querySelector("#sumBackBtn").addEventListener("click", () => {
+      returnToSummary = false;
+      go("questions");
+      draw();
+    });
+    root.querySelector("#sumConfirmBtn").addEventListener("click", () => {
+      returnToSummary = false;
+      go("recommendations");
+    });
+  }
+  window.renderSummary = renderSummary;
+
+  // --- SMART RECOMMENDATION ENGINE ---
+  const MAJOR_PROFILES = {
+    cs: {
+      weights: { tech: 4, cs_subj: 4, math: 3, logic: 3, formulas: 2, projects: 2, hitech: 3, salary: 2, numbers: 2, detail: 1 },
+      keywords: ["תכנות", "קוד", "מחשב", "הייטק", "אלגוריתם", "תוכנה", "برمج", "حاسوب", "كود", "هايتك", "coding", "software", "programming", "computer", "ai"],
+      mathImportant: true,
+      workHeavy: true,
+      centerJobBias: true
+    },
+    data: {
+      weights: { numbers: 4, math: 4, tech: 3, cs_subj: 2, logic: 3, formulas: 3, projects: 2, hitech: 2, corp_env: 2, salary: 2, detail: 2, depth: 2 },
+      keywords: ["נתונים", "דאטה", "סטטיסטיקה", "אנליזה", "בינה", "بيانات", "إحصاء", "تحليل", "data", "analytics", "statistics", "machine learning"],
+      mathImportant: true,
+      workHeavy: true,
+      centerJobBias: true
+    },
+    psych: {
+      weights: { people: 4, society: 4, empathy: 4, research: 3, meaning: 3, school_env: 1, clinic: 2, lang: 1, depth: 3 },
+      keywords: ["פסיכולוג", "נפש", "טיפול", "התנהגות", "רגש", "מחקר", "نفس", "سلوك", "علاج", "psych", "behavior", "therapy"],
+      longPathForClinical: true
+    },
+    nursing: {
+      weights: { people: 4, science: 4, bio: 3, empathy: 3, hands: 3, clinical: 4, clinic: 4, meaning: 4, salary: 1 },
+      keywords: ["סיעוד", "רפואה", "בית חולים", "מטופלים", "בריאות", "تمريض", "مستشفى", "مرضى", "صحة", "nursing", "nurse", "hospital", "health", "clinical"],
+      fourYearClinical: true,
+      shiftWork: true
+    },
+    design: {
+      weights: { creative: 4, art: 4, visual: 4, studio: 4, studio_env: 4, projects: 2, flexibility: 3, hitech: 1 },
+      keywords: ["עיצוב", "גרפי", "איור", "ux", "ui", "סטודיו", "אמנות", "מיתוג", "تصميم", "رسم", "فنون", "ستوديو", "design", "visual", "branding", "art"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    business: {
+      weights: { business: 4, econ: 4, numbers: 2, lead: 3, growth: 4, corp_env: 4, salary: 3, people: 2, projects: 2 },
+      keywords: ["ניהול", "עסקים", "שיווק", "כלכלה", "מימון", "יזמות", "إدارة", "أعمال", "تسويق", "اقتصاد", "مالية", "business", "marketing", "finance", "management"],
+      workFriendly: true
+    },
+    biology: {
+      weights: { science: 4, bio: 4, hands: 3, clinical: 2, lab_env: 4, research: 3, depth: 3, detail: 2 },
+      keywords: ["ביולוגיה", "מעבדה", "גנטיקה", "ביוטק", "טבע", "כימיה", "أحياء", "مختبر", "جينات", "بيولوجيا", "biology", "genetics", "lab", "biotech"],
+      gradForResearch: true
+    },
+    education: {
+      weights: { education: 4, people: 3, lang: 3, empathy: 3, society: 2, school_env: 4, clinical: 2, meaning: 4, flexibility: 2 },
+      keywords: ["חינוך", "הוראה", "ילדים", "בית ספר", "הדרכה", "מורה", "تربية", "تعليم", "مدارس", "معلم", "education", "teaching", "teacher", "school"],
+      teachingCertNeeded: true,
+      workFriendly: true
+    }
   };
-  function smartRank(){const picks=allPicks(),text=free.toLowerCase();return majors.map(m=>{
-    const matched=[...new Set(picks.filter(key=>m.traits.includes(key)))];
-    let score=matched.length*2;
-    if((noteKeywords[m.id]||[]).some(word=>text.includes(word)))score+=2;
-    const duration=Array.isArray(answers[4])?answers[4]:[answers[4]];
-    if(duration.includes('short')&&m.years>3)score-=2;
-    if(duration.includes('four')&&m.years>4)score-=1;
-    if(allPicks().includes('work')&&m.years>=4)score-=1;
-    return {...m,score};
-  }).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))}
-  function smartReason(m){const matches=[...new Set(allPicks().filter(k=>m.traits.includes(k)))].slice(0,3);
-    if(!matches.length)return T('suggestion');
-    return T('basedOn')+matches.map(key=>labels[key]?.[language]||key).join(' · ')+(notes.some(Boolean)?T('more'):'')+'.';
+
+  function getOptionTextByToken(token) {
+    for (const q of Q) {
+      const found = q.o.find(([k]) => k === token);
+      if (found) return t(found[1]);
+    }
+    return token;
   }
-  // Reassign original journey functions; keep all later steps and cards unchanged.
-  drawQuestion=draw;prevQuestion=previous;nextQuestion=next;ranked=smartRank;reason=smartReason;
-  drawQuestion();
+
+  function analyzeMajor(m) {
+    const prof = MAJOR_PROFILES[m.id];
+    const picks = allPicks();
+    const text = allNotesText();
+    let score = 0;
+    const matchedTokens = [];
+    let keywordMatched = false;
+
+    for (const tk of picks) {
+      const w = prof.weights[tk];
+      if (w) {
+        score += w;
+        matchedTokens.push(tk);
+      }
+    }
+    if (prof.keywords.some(kw => text.includes(kw))) {
+      score += 4;
+      keywordMatched = true;
+    }
+
+    const dur = choicesAt(6)[0] || "";
+    const budgetPicks = choicesAt(7);
+    const locPicks = choicesAt(8);
+    const challenges = [];
+    const checks = [];
+
+    // Duration impact
+    if (dur === "short3") {
+      if (m.years > 3.5) {
+        score -= 3;
+        challenges.push({
+          he: `בחרת מסלול של כ־3 שנים, אך התואר ב${m.name.he} אורך כ־${m.years} שנים.`,
+          ar: `اخترت مسار 3 سنوات تقريبًا، لكن مدة ${m.name.ar} نحو ${m.years} سنوات.`,
+          en: `You preferred ~3 years, while ${m.name.en} typically takes ~${m.years} years.`
+        });
+      }
+      if (prof.longPathForClinical || prof.gradForResearch) {
+        challenges.push({
+          he: `התואר הראשון הוא 3 שנים, אך עבודה קלינית/מחקר עצמאי דורשת גם תואר שני.`,
+          ar: `اللقب الأول 3 سنوات، لكن العلاج/البحث المستقل يتطلب لقبًا ثانيًا إضافيًا.`,
+          en: `The BA/BSc is 3 years, yet clinical practice or independent research requires a Master's.`
+        });
+      }
+    } else if (dur === "long_grad" && (prof.longPathForClinical || prof.gradForResearch)) {
+      score += 2;
+    } else if (dur === "four4" && m.years >= 4) {
+      score += 2;
+    }
+
+    // Budget & work constraints
+    if (budgetPicks.includes("must_work")) {
+      if (prof.workHeavy) {
+        score -= 2;
+        challenges.push({
+          he: "התוכנית עמוסה במיוחד בשנה א׳–ב׳ — שילוב עבודה בהיקף גבוה עלול להכביד.",
+          ar: "الدراسة مكثفة جدًا في السنة الأولى والثانية — قد يصعب العمل لساعات طويلة بالتوازي.",
+          en: "Heavy Year 1–2 workload can make significant part-time work difficult."
+        });
+      } else if (prof.workFriendly) {
+        score += 1;
+      }
+    }
+    if (budgetPicks.includes("funded") && m.id === "design") {
+      checks.push({
+        he: "חומרים, הדפסות וציוד סטודיו בתקשורת חזותית מוסיפים עלויות מעבר לשכר הלימוד.",
+        ar: "مواد الستوديو والطباعة والتجهيزات تضيف مصاريف فوق القسط السنوي.",
+        en: "Studio supplies, printing and hardware add expenses beyond base tuition."
+      });
+    }
+    if (profile.yearlyBudget && Number(profile.yearlyBudget) > 0 && Number(profile.yearlyBudget) < 16000) {
+      checks.push({
+        he: `הגדרת תקציב של ${Number(profile.yearlyBudget).toLocaleString("en-US")} ₪/שנה — חשוב לבחור מוסד מתוקצב ולבדוק מלגות.`,
+        ar: `ميزانيتك المعلنة ${Number(profile.yearlyBudget).toLocaleString("en-US")} ₪/سنة — ركّز على المؤسسات المموّلة والمنح.`,
+        en: `Your stated budget is ₪${Number(profile.yearlyBudget).toLocaleString("en-US")}/yr — prioritize publicly funded institutions & scholarships.`
+      });
+    }
+
+    // Shift work / personal constraints
+    if (prof.shiftWork && /משמרות|לילה|שבת|مناوب|ليل|shift|night/.test(text)) {
+      score -= 3;
+      challenges.push({
+        he: "ציינת מגבלה לגבי משמרות/שעות — בסיעוד העבודה הקלינית והתורנויות כוללות לעיתים משמרות.",
+        ar: "ذكرت قيدًا حول المناوبات — التمريض يتطلب غالبًا مناوبات وساعات غير تقليدية.",
+        en: "You noted shift constraints — nursing placements and hospital roles often involve shifts."
+      });
+    }
+
+    // Region & job geography
+    if (locPicks.includes("near_home") && prof.centerJobBias && (profile.region === "north" || profile.region === "south")) {
+      challenges.push({
+        he: "רבים מתפקידי ההייטק/דאטה מרוכזים במרכז (או בעבודה היברידית) — חשוב לבדוק זמינות משרות באזורך.",
+        ar: "كثير من وظائف الهايتك والبيانات تتركز في المركز (أو بنظام هجين) — افحص فرص منطقتك.",
+        en: "Many tech/data roles cluster in central Israel (or hybrid) — verify local or remote job availability."
+      });
+    }
+
+    // Academic checks (STRICTLY separated from fit!)
+    const mu = profile.mathUnits;
+    if (prof.mathImportant) {
+      if (mu === "3") {
+        challenges.push({
+          he: "במסלולים טכנולוגיים/כמותיים נדרשות לרוב 4–5 יח\"ל מתמטיקה (או מכינה ייעודית).",
+          ar: "تتطلب المسارات التقنية والكمّية غالبًا 4–5 وحدات رياضيات (أو سنة تحضيرية).",
+          en: "Tech/data programs usually require 4–5 math units (or a math prep track)."
+        });
+      } else if (mu === "5") {
+        score += 1;
+      }
+      checks.push({
+        he: "בדוק/י סף מתמטיקה (4/5 יח\"ל) וציון סכם/פסיכומטרי מדויק במחשבון הקבלה של כל מוסד.",
+        ar: "تحقّق من شرط وحدات الرياضيات (4/5) وعلامة القبول في حاسبة كل مؤسسة.",
+        en: "Verify exact 4/5-unit math thresholds and composite cutoffs on each institution's calculator."
+      });
+    }
+    if (prof.portfolioRequired) {
+      checks.push({
+        he: "נדרשים לרוב תרגילי מיון, תיק עבודות וראיון — הקבלה אינה רק לפי ציונים.",
+        ar: "غالبًا يُطلب ملف أعمال وتمارين قبول ومقابلة — القبول لا يعتمد على العلامات وحدها.",
+        en: "Selection tasks, portfolio review and interviews are usually required beyond grades."
+      });
+    }
+    if (prof.teachingCertNeeded) {
+      checks.push({
+        he: "וודא/י האם המסלול כולל תעודת הוראה והתמחות (סטאז׳) לצורך רישיון הוראה.",
+        ar: "تأكّد هل يتضمن المسار شهادة تدريس وسنة تطبيق (ستاج) للحصول على رخصة التدريس.",
+        en: "Check whether the track includes a teaching certificate & practicum required for licensing."
+      });
+    }
+    if (m.id === "nursing") {
+      checks.push({
+        he: "בדוק/י דרישות שפה (עברית/יע״ל ואנגלית), הכשרות קליניות ובחינת הרישוי הממשלתית.",
+        ar: "افحص شروط اللغة (العبرية/يعيل والإنجليزية)، التدريب السريري وامتحان الترخيص الحكومي.",
+        en: "Confirm language thresholds, clinical placements and the national nursing licensing exam."
+      });
+    }
+    if (m.id === "psych") {
+      checks.push({
+        he: "תואר ראשון בפסיכולוגיה אינו מסמיך לטיפול — בדוק/י מה נדרש להמשך לתואר שני.",
+        ar: "اللقب الأول لا يؤهّل للعلاج النفسي — تحقّق من شروط القبول للّقب الثاني.",
+        en: "A BA alone does not license clinical therapy — check Master's admission competition."
+      });
+    }
+    if (!checks.length) {
+      checks.push({
+        he: "השווה סילבוס, תנאי קבלה רשמיים ושפת לימוד בין אוניברסיטאות ומכללות.",
+        ar: "قارن الخطة الدراسية، شروط القبول الرسمية ولغة التدريس بين المؤسسات.",
+        en: "Compare syllabus, official entry cutoffs and language rules across institutions."
+      });
+    }
+    if (!challenges.length) {
+      challenges.push({
+        he: "בדוק/י את העומס השבועי בפועל והתאמתו לתכניות העבודה או הנסיעות שלך.",
+        ar: "افحص العبء الأسبوعي الفعلي ومدى ملاءمته لخطط العمل أو المواصلات.",
+        en: "Review weekly course load against your work and commuting plans."
+      });
+    }
+
+    // Separate admissions status (NEVER assume eligibility!)
+    let admStatus;
+    const hasSomeGrades = Boolean(profile.psychometric || profile.bagrut || (mu && mu !== "unknown"));
+    if (!hasSomeGrades) {
+      admStatus = {
+        he: "לא הוזנו ציונים — יש לבדוק תנאי קבלה רשמיים מול מחשבון המוסד.",
+        ar: "لم تُدخل علامات — يجب فحص شروط القبول الرسمية عبر حاسبة المؤسسة.",
+        en: "No scores entered — check official admissions criteria with each institution."
+      };
+    } else if (prof.mathImportant && mu === "3") {
+      admStatus = {
+        he: "הוזנו 3 יח\"ל מתמטיקה — בחלק מהמוסדות נדרשת השלמה ל־4–5 יח\"ל או מכינה; חובה לבדוק סף רשמי.",
+        ar: "أُدخلت 3 وحدات رياضيات — بعض البرامج تتطلب 4–5 وحدات أو سنة تحضيرية؛ افحص الموقع الرسمي.",
+        en: "3-unit math entered — many programs require 4–5 units or a prep track; verify official rules."
+      };
+    } else {
+      admStatus = {
+        he: "הנתונים שהזנת משמשים להתרשמות בלבד — אין אישור זכאות אוטומטי ללא בדיקת סכם רשמי במוסד.",
+        ar: "المعطيات المدخلة للتقدير فقط — لا يُفترض استيفاء القبول دون فحص السخم الرسمي للمؤسسة.",
+        en: "Entered grades are indicative only — final eligibility must be checked on official calculators."
+      };
+    }
+
+    const totalSignals = picks.length + (Object.values(notesByKey).some(v => v.trim()) ? 1 : 0);
+    return {
+      ...m,
+      score,
+      totalSignals,
+      matchedTokens: [...new Set(matchedTokens)],
+      keywordMatched,
+      challenges,
+      checks,
+      admStatus
+    };
+  }
+
+  function smartRank() {
+    return majors.map(analyzeMajor).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  }
+
+  function smartReason(m) {
+    const info = m.matchedTokens ? m : analyzeMajor(m);
+    if (info.totalSignals < 2) {
+      return T("noInfluences");
+    }
+    const labels = info.matchedTokens.slice(0, 3).map(getOptionTextByToken);
+    if (info.keywordMatched) {
+      labels.push(language === "he" ? "הערות הטקסט החופשי שלך" : language === "ar" ? "ملاحظاتك المكتوبة" : "your written notes");
+    }
+    if (!labels.length) return T("noInfluences");
+    return labels.join(" · ");
+  }
+
+  function buildRecs() {
+    const list = smartRank();
+    const enoughData = list[0].totalSignals >= 2;
+    el("reasons").textContent = enoughData ? T("recBannerEnough") : T("recBannerLow");
+    const notice = el("recNotice");
+    if (notice) {
+      notice.hidden = enoughData;
+      if (!enoughData) notice.textContent = T("recBannerLow");
+    }
+
+    const root = el("majorCards");
+    root.replaceChildren();
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    list.forEach((m, i) => {
+      const isSel = selected.includes(m.id);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "major" + (isSel ? " selected" : "");
+      let badgeCls = "explore", badgeText = T("fitExplore");
+      if (!enoughData) {
+        badgeCls = "explore";
+        badgeText = T("fitInsufficient");
+      } else if (i < 2 && m.score >= 5) {
+        badgeCls = "strong";
+        badgeText = T("fitStrong");
+      } else if (m.score >= 3) {
+        badgeCls = "good";
+        badgeText = T("fitGood");
+      }
+      const influences = smartReason(m);
+      b.innerHTML = `
+        <span class="pm-rec-badge ${badgeCls}">${esc(badgeText)}</span>
+        <h3>${m.icon} ${esc(t(m.name))}</h3>
+        <div class="pm-rec-block">
+          <strong>${esc(T("whyLabel"))}</strong> ${esc(t(m.study))}
+          <strong>${esc(T("influencesLabel"))}</strong> ${esc(influences)}
+          <strong>${esc(T("challengesLabel"))}</strong> ${esc(t(m.challenges[0]))}
+          <strong>${esc(T("checkLabel"))}</strong> ${esc(t(m.checks[0]))}
+          <strong>${esc(T("admLabel"))}</strong> ${esc(t(m.admStatus))}
+        </div>
+        <div class="pm-rec-pick">
+          <span>${isSel ? esc(T("pickSelected")) : esc(T("pickSelect"))}</span>
+          <span>${isSel ? "✓" : "＋"}</span>
+        </div>
+      `;
+      b.addEventListener("click", () => {
+        if (selected.includes(m.id)) selected = selected.filter(v => v !== m.id);
+        else if (selected.length < 2) selected.push(m.id);
+        else selected = [selected[1], m.id];
+        saveState();
+        buildRecs();
+        progress();
+      });
+      root.appendChild(b);
+    });
+    el("chosenCount").textContent = T("chosenText")(selected.length);
+    el("toDoors").disabled = selected.length !== 2;
+  }
+
+  // Wire Reset button cleanly
+  const resetBtn = el("resetJourneyBtn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      if (!confirm(T("resetConfirm"))) return;
+      answers = [];
+      notesByKey = {};
+      profile = DEFAULT_PROFILE();
+      selected = [];
+      activeMajor = null;
+      qi = 0;
+      returnToSummary = false;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      go("questions");
+      draw();
+    });
+  }
+
+  // Hook into journey globals
+  drawQuestion = draw;
+  prevQuestion = previous;
+  nextQuestion = next;
+  ranked = smartRank;
+  reason = smartReason;
+  buildRecommendations = buildRecs;
+
+  // Boot & restore persisted state + URL override
+  loadState();
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
+  const urlScreen = (params.get("screen") || "").toLowerCase();
+  const urlMajor = params.get("major");
+  if (["he", "ar", "en"].includes(urlLang)) language = urlLang;
+  if (urlMajor) {
+    const found = majors.find(m => m.id === urlMajor);
+    if (found) activeMajor = found;
+  }
+  let targetScreen = ORDER.includes(urlScreen) ? urlScreen : current;
+  if ((targetScreen === "doors" || targetScreen === "compare") && selected.length !== 2) targetScreen = "recommendations";
+  if ((targetScreen === "explore" || targetScreen === "simulation") && !activeMajor) {
+    targetScreen = selected.length === 2 ? "doors" : "questions";
+  }
+
+  setLang(language);
+  go(targetScreen);
 })();
