@@ -391,39 +391,298 @@
   let speech = null;
   let listening = false;
 
+  // Account integration: guest data remains local; authenticated data belongs to /users/{uid}.
+  const accountText = {
+    ar: { account:"حسابي الشخصي", guest:"ضيف — الحفظ على هذا الجهاز فقط", loading:"جارٍ تحميل حسابك…", login:"تسجيل الدخول", signup:"إنشاء حساب جديد", name:"الاسم الكامل", email:"البريد الإلكتروني", pass:"كلمة المرور", forgot:"نسيت كلمة المرور؟", submitLogin:"دخول", submitSignup:"إنشاء الحساب", logout:"تسجيل الخروج", save:"حفظ الآن", saved:"✓ محفوظ بحسابك", saving:"جارٍ الحفظ…", unsaved:"لم يتم الحفظ بعد — حاول مرة أخرى", loadError:"تعذّر تحميل بيانات الحساب. حاول مجددًا قبل المتابعة.", retry:"إعادة المحاولة", offline:"الحسابات غير متاحة الآن. يمكنك المتابعة كضيف.", resetSent:"إذا كان البريد مسجّلًا، سيصلك رابط تعيين كلمة مرور جديدة.", invalid:"تحقّق من البريد وكلمة المرور.", exists:"لا يمكن إنشاء الحساب بهذا البريد. جرّب تسجيل الدخول.", weak:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.", generic:"تعذّر إتمام العملية. تأكّد من الاتصال وحاول مجددًا.", copy:"احفظ إجاباتي الحالية من وضع الضيف في حسابي الجديد", privacy:"سيُحفظ اسمك وإجاباتك في حسابك. كلمة المرور تُدار بواسطة Firebase Authentication.", close:"إغلاق", confirmExit:"لم يكتمل حفظ التغييرات. هل تريد الخروج دون حفظها؟", connected:"مرحبًا", enterEmail:"اكتب بريدك الإلكتروني أولًا.", localError:"تعذّر الحفظ على هذا الجهاز." },
+    he: { account:"החשבון שלי", guest:"אורח — השמירה במכשיר זה בלבד", loading:"טוענים את החשבון…", login:"התחברות", signup:"יצירת חשבון", name:"שם מלא", email:"כתובת דוא״ל", pass:"סיסמה", forgot:"שכחת סיסמה?", submitLogin:"כניסה", submitSignup:"יצירת חשבון", logout:"התנתקות", save:"שמירה עכשיו", saved:"✓ נשמר בחשבון שלך", saving:"שומרים…", unsaved:"טרם נשמר — נסו שוב", loadError:"לא הצלחנו לטעון את נתוני החשבון. נסו שוב לפני המשך.", retry:"ניסיון חוזר", offline:"החשבונות אינם זמינים כעת. אפשר להמשיך כאורח.", resetSent:"אם הדוא״ל רשום, יישלח קישור לאיפוס הסיסמה.", invalid:"בדקו את כתובת הדוא״ל והסיסמה.", exists:"לא ניתן ליצור חשבון עם דוא״ל זה. נסו להתחבר.", weak:"הסיסמה חייבת לכלול לפחות 6 תווים.", generic:"הפעולה נכשלה. בדקו את החיבור ונסו שוב.", copy:"שמירת התשובות הנוכחיות מהאורח בחשבון החדש", privacy:"שמך והתשובות יישמרו בחשבונך. הסיסמה מנוהלת באמצעות Firebase Authentication.", close:"סגירה", confirmExit:"השינויים טרם נשמרו. להתנתק ללא שמירה?", connected:"שלום", enterEmail:"הזינו תחילה כתובת דוא״ל.", localError:"לא הצלחנו לשמור במכשיר זה." },
+    en: { account:"My account", guest:"Guest — saved on this device only", loading:"Loading your account…", login:"Log in", signup:"Create account", name:"Full name", email:"Email address", pass:"Password", forgot:"Forgot password?", submitLogin:"Log in", submitSignup:"Create account", logout:"Log out", save:"Save now", saved:"✓ Saved to your account", saving:"Saving…", unsaved:"Not saved yet — please retry", loadError:"Could not load your account data. Retry before continuing.", retry:"Retry", offline:"Accounts are unavailable right now. Continue as guest.", resetSent:"If this email is registered, a password reset link will be sent.", invalid:"Check your email and password.", exists:"Unable to create an account with that email. Try logging in.", weak:"Password must contain at least 6 characters.", generic:"Something went wrong. Check your connection and try again.", copy:"Save my current guest answers to my new account", privacy:"Your name and answers are saved to your account. Firebase Authentication manages your password.", close:"Close", confirmExit:"Changes have not been saved. Log out without saving?", connected:"Welcome", enterEmail:"Enter your email address first.", localError:"Could not save on this device." }
+  };
+  const AT = k => (accountText[language] || accountText.he)[k];
+  let accountState = "loading", accountMode = "login", accountOpen = false;
+  let auth = null, db = null, FA = null, FS = null, accountUser = null, accountName = "";
+  let transition = 0, actionBusy = false, syncState = "saving", accountMessage = "";
+  let saveTimer = null, writing = null, lastSaved = "", pendingSignup = null;
+  let localFailed = false, accountNodes = null;
+  function stateJSON() {
+    return JSON.stringify({ v:2, language, current, qi, answers, notesByKey, profile, selected,
+      activeMajorId:activeMajor ? activeMajor.id : null, scene });
+  }
+  function readGuest() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (_) { return null; }
+  }
+  function restoreState(st) {
+    stopListening();
+    answers = []; notesByKey = {}; profile = DEFAULT_PROFILE(); selected = [];
+    activeMajor = null; qi = 0; current = "questions"; scene = 0; returnToSummary = false;
+    if (!st || typeof st !== "object") return;
+    if (["he","ar","en"].includes(st.language)) language = st.language;
+    if (Array.isArray(st.answers)) answers = Q.map((q,i) => {
+      const a = Array.isArray(st.answers[i]) ? st.answers[i] : [st.answers[i]];
+      const filtered = [...new Set(a.filter(k => q.o.some(([key]) => key === k)))];
+      return q.single ? filtered.slice(0,1) : filtered;
+    });
+    for (const q of Q) {
+      if (typeof st.notesByKey?.[q.k] === "string") notesByKey[q.k] = st.notesByKey[q.k];
+    }
+    for (const k of Object.keys(profile)) {
+      if (typeof st.profile?.[k] === "string") profile[k] = st.profile[k];
+    }
+    if (Array.isArray(st.selected)) selected = [...new Set(st.selected.filter(id => majors.some(m => m.id === id)))].slice(0,2);
+    if (Number.isInteger(st.qi) && st.qi >= 0 && st.qi < Q.length) qi = st.qi;
+    activeMajor = majors.find(m => m.id === st.activeMajorId) || null;
+    if (ORDER.includes(st.current)) current = st.current;
+    if ([0,1,2].includes(st.scene)) scene = st.scene;
+  }
+  function renderRestored(useURL) {
+    const params = new URLSearchParams(window.location.search);
+    if (useURL) {
+      const l = params.get("lang"), s = params.get("screen"), m = params.get("major");
+      if (["ar","he","en"].includes(l)) language = l;
+      if (ORDER.includes(s)) current = s;
+      if (m) activeMajor = majors.find(x => x.id === m) || activeMajor;
+    }
+    if (["doors","compare"].includes(current) && selected.length !== 2) current = "recommendations";
+    if (["explore","simulation"].includes(current) && !activeMajor) current = selected.length === 2 ? "doors" : "questions";
+    setLang(language); go(current);
+  }
+  function lockJourney(lock) {
+    document.querySelectorAll(".screen, #progress, #resetJourneyBtn, #replayIntroBtn").forEach(n => {
+      n.inert = lock; n.classList.toggle("pm-account-locked", lock);
+    });
+  }
   function saveState() {
-    try {
-      const payload = {
-        v: 2,
-        language,
-        current,
-        qi,
-        answers,
-        notesByKey,
-        profile,
-        selected,
-        activeMajorId: activeMajor ? activeMajor.id : null
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch (_) {}
+    if (accountState === "guest" || accountState === "offline") {
+      try { localStorage.setItem(STORAGE_KEY,stateJSON()); localFailed = false; }
+      catch (_) { localFailed = true; }
+    } else if (accountState === "signed" && accountUser) {
+      if (stateJSON() !== lastSaved) {
+        syncState = "saving";
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { void flushAccount(); }, 700);
+      }
+    }
+    paintAccount();
   }
   window.__pmSaveState = saveState;
-
-  function loadState() {
+  async function flushAccount() {
+    clearTimeout(saveTimer);
+    if (accountState !== "signed" || !accountUser || auth.currentUser?.uid !== accountUser.uid) return false;
+    const user = accountUser, epoch = transition;
+    while (writing) { await writing; if (transition !== epoch) return false; }
+    const json = stateJSON();
+    if (json === lastSaved) { syncState = "saved"; paintAccount(); return true; }
+    syncState = "saving"; paintAccount();
+    const task = (async () => {
+      try {
+        await FS.setDoc(FS.doc(db,"users",user.uid), {
+          journeyJson: json, fullName: accountName, updatedAt: FS.serverTimestamp()
+        }, {merge:true});
+        if (transition === epoch && accountUser?.uid === user.uid) {
+          lastSaved = json;
+          syncState = stateJSON() === json ? "saved" : "saving";
+          if (syncState === "saving") saveTimer = setTimeout(() => { void flushAccount(); },700);
+          paintAccount();
+        }
+        return true;
+      } catch (_) {
+        if (transition === epoch) { syncState = "unsaved"; paintAccount(); }
+        return false;
+      }
+    })();
+    writing = task;
+    const ok = await task;
+    if (writing === task) writing = null;
+    return ok;
+  }
+  async function loadAccount(user, initial = false) {
+    const epoch = ++transition;
+    clearTimeout(saveTimer);
+    writing = null; lastSaved = ""; accountUser = user;
+    accountState = "loading"; accountMessage = ""; lockJourney(true); paintAccount();
+    if (!user) {
+      accountName = "";
+      restoreState(readGuest());
+      renderRestored(initial);
+      accountState = "guest"; lockJourney(false); saveState();
+      return;
+    }
+    // Never display an earlier user's journey while fetching the next account.
+    restoreState(null); renderRestored(false);
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const st = JSON.parse(raw);
-      if (!st || typeof st !== "object") return;
-      if (["he", "ar", "en"].includes(st.language)) language = st.language;
-      if (Array.isArray(st.answers)) answers = st.answers;
-      if (st.notesByKey && typeof st.notesByKey === "object") notesByKey = st.notesByKey;
-      if (st.profile && typeof st.profile === "object") profile = { ...DEFAULT_PROFILE(), ...st.profile };
-      if (Array.isArray(st.selected)) selected = st.selected.filter(id => majors.some(m => m.id === id)).slice(0, 2);
-      if (typeof st.qi === "number" && st.qi >= 0 && st.qi < Q.length) qi = st.qi;
-      if (st.activeMajorId) activeMajor = majors.find(m => m.id === st.activeMajorId) || null;
-      if (ORDER.includes(st.current)) current = st.current;
-    } catch (_) {}
+      const snap = await FS.getDocFromServer(FS.doc(db,"users",user.uid));
+      if (transition !== epoch) return;
+      const data = snap.exists() ? snap.data() : {};
+      const seed = pendingSignup?.email === user.email?.toLowerCase() ? pendingSignup : null;
+      accountName = typeof data.fullName === "string" && data.fullName ? data.fullName : (seed?.name || user.displayName || "");
+      let loaded = null;
+      if (typeof data.journeyJson === "string") loaded = JSON.parse(data.journeyJson);
+      else if (!snap.exists() && seed?.guest) loaded = seed.guest;
+      restoreState(loaded);
+      renderRestored(false);
+      lastSaved = typeof data.journeyJson === "string" ? stateJSON() : "";
+      pendingSignup = null;
+      accountState = "signed"; accountOpen = false; syncState = lastSaved ? "saved" : "saving";
+      lockJourney(false); paintAccount();
+      if (!lastSaved) saveState();
+    } catch (_) {
+      if (transition === epoch) {
+        accountState = "loadError"; accountName = user.displayName || ""; paintAccount();
+      }
+    }
+  }
+  function paintAccount() {
+    if (!accountNodes) return;
+    const n = accountNodes;
+    const signed = accountState === "signed";
+    const authed = signed || accountState === "loadError";
+    const guest = accountState === "guest";
+    n.heading.textContent = AT("account");
+    n.status.textContent = accountState === "loading" ? AT("loading") :
+      accountState === "loadError" ? AT("loadError") : accountState === "offline" ? AT("offline") :
+      signed ? (AT("connected") + " " + (accountName || accountUser.email || "") + " · " + AT(syncState)) :
+      (localFailed ? AT("localError") : AT("guest"));
+    n.status.setAttribute("role","status");
+    n.toggle.textContent = accountOpen ? AT("close") : AT("login") + " / " + AT("signup");
+    n.toggle.hidden = !guest;
+    n.logout.hidden = !authed; n.logout.textContent = AT("logout");
+    n.save.hidden = !signed; n.save.textContent = AT("save");
+    n.retry.hidden = !["loadError","offline"].includes(accountState); n.retry.textContent = AT("retry");
+    n.form.hidden = !guest || !accountOpen;
+    n.login.textContent = AT("login"); n.signup.textContent = AT("signup");
+    n.login.setAttribute("aria-pressed",String(accountMode==="login"));
+    n.signup.setAttribute("aria-pressed",String(accountMode==="signup"));
+    n.nameWrap.hidden = accountMode !== "signup"; n.name.required = accountMode === "signup";
+    n.nameLabel.textContent = AT("name"); n.emailLabel.textContent = AT("email"); n.passLabel.textContent = AT("pass");
+    n.password.autocomplete = accountMode === "signup" ? "new-password" : "current-password";
+    n.copyWrap.hidden = accountMode !== "signup"; n.copyLabel.textContent = AT("copy");
+    n.submit.textContent = accountMode === "signup" ? AT("submitSignup") : AT("submitLogin");
+    n.forgot.textContent = AT("forgot"); n.forgot.hidden = accountMode !== "login";
+    n.privacy.textContent = AT("privacy");
+    n.msg.textContent = accountMessage ? AT(accountMessage) : "";
+    for (const control of [n.submit,n.forgot,n.login,n.signup,n.logout,n.save,n.retry]) control.disabled = actionBusy;
+    const badge = document.getElementById("pm-save-indicator");
+    if (badge) badge.textContent = signed ? AT(syncState) : localFailed ? AT("localError") :
+      accountState === "loading" || accountState === "loadError" ? AT(accountState) : T("savedIdle");
+  }
+  function authError(e) {
+    const code = String(e?.code || "");
+    if (code.includes("weak-password")) return "weak";
+    if (code.includes("email-already-in-use")) return "exists";
+    if (/invalid-credential|invalid-email|wrong-password|user-not-found/.test(code)) return "invalid";
+    return "generic";
+  }
+  function mountAccount() {
+    const css = document.createElement("style");
+    css.textContent = `
+      #pm-account {margin:12px 0 18px;padding:13px 16px;border:1px solid #78c9aa55;border-radius:16px;background:#10372e;color:#e7fff3;}
+      #pm-account [hidden] {display:none!important}
+      #pm-account .pm-account-row {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+      #pm-account .pm-account-title {font-weight:800;color:#f2d79a}
+      #pm-account .pm-account-status {flex:1;font-size:13px;overflow-wrap:anywhere}
+      #pm-account button {border:1px solid #ddc78a99;border-radius:11px;background:#174f40;color:#f5e1b6;padding:9px 13px;font:inherit;cursor:pointer}
+      #pm-account button[aria-pressed="true"] {background:#daca94;color:#123e32}
+      #pm-account button:disabled {opacity:.6;cursor:wait}
+      #pm-account form {display:grid;gap:10px;max-width:460px;margin-top:14px}
+      #pm-account label {display:grid;gap:5px;font-size:13px}
+      #pm-account input:not([type="checkbox"]) {width:100%;box-sizing:border-box;background:#08241f;color:#f5fff9;border:1px solid #8acaae88;border-radius:10px;padding:11px;font:inherit}
+      #pm-account .pm-account-check {display:flex;align-items:start;gap:8px}
+      #pm-account .pm-account-note {font-size:12px;color:#bee1d2;line-height:1.6}
+      .pm-account-locked {visibility:hidden!important}
+    `;
+    document.head.appendChild(css);
+    const panel = document.createElement("section");
+    panel.id = "pm-account";
+    panel.innerHTML = `<div class="pm-account-row"><strong class="pm-account-title" id="pm-account-heading"></strong><span class="pm-account-status" id="pm-account-status" aria-live="polite"></span><button type="button" id="pm-account-toggle"></button><button type="button" id="pm-account-save" hidden></button><button type="button" id="pm-account-retry" hidden></button><button type="button" id="pm-account-logout" hidden></button></div>
+      <form id="pm-account-form" hidden>
+        <div class="pm-account-row"><button type="button" id="pm-account-login"></button><button type="button" id="pm-account-signup"></button></div>
+        <label id="pm-account-name-wrap"><span id="pm-account-name-label"></span><input id="pm-account-name" autocomplete="name" maxlength="100"></label>
+        <label><span id="pm-account-email-label"></span><input id="pm-account-email" type="email" autocomplete="email" required dir="ltr"></label>
+        <label><span id="pm-account-pass-label"></span><input id="pm-account-password" type="password" minlength="6" required dir="ltr"></label>
+        <label class="pm-account-check" id="pm-account-copy-wrap"><input type="checkbox" id="pm-account-copy"><span id="pm-account-copy-label"></span></label>
+        <p class="pm-account-note" id="pm-account-privacy"></p>
+        <div class="pm-account-row"><button type="submit" id="pm-account-submit"></button><button type="button" id="pm-account-forgot"></button></div>
+      </form><p id="pm-account-msg" role="status" class="pm-account-note"></p>`;
+    el("progress").before(panel);
+    const find = suffix => panel.querySelector("#pm-account-" + suffix);
+    accountNodes = Object.fromEntries(Object.entries({
+      heading:"heading",status:"status",toggle:"toggle",logout:"logout",save:"save",retry:"retry",form:"form",login:"login",signup:"signup",nameWrap:"name-wrap",name:"name",nameLabel:"name-label",emailLabel:"email-label",email:"email",passLabel:"pass-label",password:"password",copyWrap:"copy-wrap",copy:"copy",copyLabel:"copy-label",submit:"submit",forgot:"forgot",privacy:"privacy",msg:"msg"
+    }).map(([key,id])=>[key,find(id)]));
+    const n = accountNodes;
+    n.toggle.onclick = () => { accountOpen = !accountOpen; accountMessage = ""; paintAccount(); if (accountOpen) n.email.focus(); else n.password.value = ""; };
+    n.login.onclick = () => { accountMode = "login"; accountMessage = ""; paintAccount(); };
+    n.signup.onclick = () => { accountMode = "signup"; accountMessage = ""; paintAccount(); };
+    n.form.onsubmit = async e => {
+      e.preventDefault();
+      if (actionBusy || accountState !== "guest") return;
+      const email = n.email.value.trim().toLowerCase(), password = n.password.value, name = n.name.value.trim();
+      if (accountMode === "signup" && !name) { n.name.focus(); return; }
+      syncCurrentInputs();
+      actionBusy = true; accountMessage = ""; lockJourney(true); paintAccount();
+      try {
+        if (accountMode === "signup") {
+          pendingSignup = { email, name, guest:n.copy.checked ? JSON.parse(stateJSON()) : null };
+          const cred = await FA.createUserWithEmailAndPassword(auth,email,password);
+          try { await FA.updateProfile(cred.user,{displayName:name}); } catch (_) {}
+        } else {
+          pendingSignup = null;
+          await FA.signInWithEmailAndPassword(auth,email,password);
+        }
+        n.form.reset();
+      } catch (e) { pendingSignup = null; accountMessage = authError(e); }
+      finally { n.password.value = ""; actionBusy = false; if (accountState==="guest") lockJourney(false); paintAccount(); }
+    };
+    n.forgot.onclick = async () => {
+      if (actionBusy || accountState !== "guest") return;
+      if (!n.email.value.trim() || !n.email.validity.valid) { accountMessage="enterEmail"; paintAccount(); return; }
+      actionBusy = true; accountMessage = ""; paintAccount();
+      try { auth.languageCode = language; await FA.sendPasswordResetEmail(auth,n.email.value.trim()); accountMessage="resetSent"; }
+      catch(e) { accountMessage=authError(e); }
+      finally { actionBusy=false; paintAccount(); }
+    };
+    n.save.onclick = async () => { syncCurrentInputs(); await flushAccount(); };
+    n.retry.onclick = () => { if (accountState === "loadError" && auth?.currentUser) void loadAccount(auth.currentUser); else if (accountState==="offline") window.location.reload(); };
+    n.logout.onclick = async () => {
+      if (actionBusy || !accountUser) return;
+      actionBusy = true; lockJourney(true); paintAccount();
+      try {
+        if (accountState === "signed") {
+          syncCurrentInputs();
+          const saved = await Promise.race([flushAccount(), new Promise(resolve => setTimeout(() => resolve(false), 8000))]);
+          if (!saved && !confirm(AT("confirmExit"))) return;
+        }
+        await FA.signOut(auth);
+        n.form.reset(); accountOpen=false;
+      } catch (_) { accountMessage="generic"; }
+      finally { actionBusy=false; if (accountState === "signed" || accountState === "guest") lockJourney(false); paintAccount(); }
+    };
+    paintAccount();
+  }
+  async function initAccounts() {
+    mountAccount(); lockJourney(true);
+    try {
+      const sdk = "https://www.gstatic.com/firebasejs/13.5.0/";
+      const [APP,authModule,storeModule] = await Promise.all([
+        import(sdk+"firebase-app.js"), import(sdk+"firebase-auth.js"), import(sdk+"firebase-firestore.js")
+      ]);
+      FA = authModule; FS = storeModule;
+      const app = APP.initializeApp({
+        apiKey:"AIzaSyA4Psu5QN0wzroDC4jqfFVgbSS02DOPFWA",
+        authDomain:"parallelme-ai.firebaseapp.com",
+        projectId:"parallelme-ai", storageBucket:"parallelme-ai.firebasestorage.app",
+        messagingSenderId:"855895070411", appId:"1:855895070411:web:3dd2affc52ba9576e4ed4e"
+      });
+      auth = FA.getAuth(app); db = FS.getFirestore(app);
+      let first = true;
+      FA.onAuthStateChanged(auth,user => { const initial = first; first = false; void loadAccount(user,initial); }, () => {
+        accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(false); paintAccount();
+      });
+      window.addEventListener("online",() => { if (accountState==="signed" && stateJSON()!==lastSaved) void flushAccount(); });
+      document.addEventListener("visibilitychange",() => {
+        if (document.visibilityState==="hidden" && accountState==="signed") void flushAccount();
+      });
+    } catch (_) {
+      accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(false); paintAccount();
+    }
   }
 
   window.pmGetUserProfile = () => ({
@@ -442,7 +701,7 @@
 
   function showSaveBadge(justSaved) {
     const badge = document.getElementById("pm-save-indicator");
-    if (badge) badge.textContent = justSaved ? T("savedNow") : T("savedIdle");
+    if (badge) badge.textContent = accountState === "signed" ? AT(syncState) : localFailed ? AT("localError") : justSaved ? T("savedNow") : T("savedIdle");
   }
 
   function showError(msg) {
@@ -548,6 +807,7 @@
     rec.interimResults = false;
     rec.maxAlternatives = 1;
     rec.onresult = (event) => {
+      if (speech !== rec || accountState === "loading" || accountState === "loadError") return;
       const text = String(event.results?.[0]?.[0]?.transcript || "").trim();
       const area = document.getElementById("pm-question-note");
       if (area && text) {
@@ -564,7 +824,7 @@
       }
       stopListening();
     };
-    rec.onend = () => stopListening();
+    rec.onend = () => { if (speech === rec) stopListening(); };
     try {
       rec.start();
       listening = true;
@@ -760,7 +1020,7 @@
     saveInd.id = "pm-save-indicator";
     saveInd.className = "pm-save-badge";
     saveInd.setAttribute("aria-live", "polite");
-    saveInd.textContent = T("savedIdle");
+    saveInd.textContent = accountState === "signed" ? AT(syncState) : T("savedIdle");
 
     toolbar.append(mic, saveInd);
 
@@ -1281,7 +1541,7 @@
       activeMajor = null;
       qi = 0;
       returnToSummary = false;
-      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      if (accountState !== "signed") { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
       go("questions");
       draw();
     });
@@ -1295,23 +1555,6 @@
   reason = smartReason;
   buildRecommendations = buildRecs;
 
-  // Boot & restore persisted state + URL override
-  loadState();
-  const params = new URLSearchParams(window.location.search);
-  const urlLang = params.get("lang");
-  const urlScreen = (params.get("screen") || "").toLowerCase();
-  const urlMajor = params.get("major");
-  if (["he", "ar", "en"].includes(urlLang)) language = urlLang;
-  if (urlMajor) {
-    const found = majors.find(m => m.id === urlMajor);
-    if (found) activeMajor = found;
-  }
-  let targetScreen = ORDER.includes(urlScreen) ? urlScreen : current;
-  if ((targetScreen === "doors" || targetScreen === "compare") && selected.length !== 2) targetScreen = "recommendations";
-  if ((targetScreen === "explore" || targetScreen === "simulation") && !activeMajor) {
-    targetScreen = selected.length === 2 ? "doors" : "questions";
-  }
-
-  setLang(language);
-  go(targetScreen);
+  // Boot after Firebase auth state is known.
+  void initAccounts();
 })();
