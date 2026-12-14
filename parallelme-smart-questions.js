@@ -393,9 +393,9 @@
 
   // Account integration: guest data remains local; authenticated data belongs to /users/{uid}.
   const accountText = {
-    ar: { account:"حسابي الشخصي", guest:"ضيف — الحفظ على هذا الجهاز فقط", loading:"جارٍ تحميل حسابك…", login:"تسجيل الدخول", signup:"إنشاء حساب جديد", name:"الاسم الكامل", email:"البريد الإلكتروني", pass:"كلمة المرور", forgot:"نسيت كلمة المرور؟", submitLogin:"دخول", submitSignup:"إنشاء الحساب", logout:"تسجيل الخروج", save:"حفظ الآن", saved:"✓ محفوظ بحسابك", saving:"جارٍ الحفظ…", unsaved:"لم يتم الحفظ بعد — حاول مرة أخرى", loadError:"تعذّر تحميل بيانات الحساب. حاول مجددًا قبل المتابعة.", retry:"إعادة المحاولة", offline:"الحسابات غير متاحة الآن. يمكنك المتابعة كضيف.", resetSent:"إذا كان البريد مسجّلًا، سيصلك رابط تعيين كلمة مرور جديدة.", invalid:"تحقّق من البريد وكلمة المرور.", exists:"لا يمكن إنشاء الحساب بهذا البريد. جرّب تسجيل الدخول.", weak:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.", generic:"تعذّر إتمام العملية. تأكّد من الاتصال وحاول مجددًا.", copy:"احفظ إجاباتي الحالية من وضع الضيف في حسابي الجديد", privacy:"سيُحفظ اسمك وإجاباتك في حسابك. كلمة المرور تُدار بواسطة Firebase Authentication.", close:"إغلاق", confirmExit:"لم يكتمل حفظ التغييرات. هل تريد الخروج دون حفظها؟", connected:"مرحبًا", enterEmail:"اكتب بريدك الإلكتروني أولًا.", localError:"تعذّر الحفظ على هذا الجهاز." },
-    he: { account:"החשבון שלי", guest:"אורח — השמירה במכשיר זה בלבד", loading:"טוענים את החשבון…", login:"התחברות", signup:"יצירת חשבון", name:"שם מלא", email:"כתובת דוא״ל", pass:"סיסמה", forgot:"שכחת סיסמה?", submitLogin:"כניסה", submitSignup:"יצירת חשבון", logout:"התנתקות", save:"שמירה עכשיו", saved:"✓ נשמר בחשבון שלך", saving:"שומרים…", unsaved:"טרם נשמר — נסו שוב", loadError:"לא הצלחנו לטעון את נתוני החשבון. נסו שוב לפני המשך.", retry:"ניסיון חוזר", offline:"החשבונות אינם זמינים כעת. אפשר להמשיך כאורח.", resetSent:"אם הדוא״ל רשום, יישלח קישור לאיפוס הסיסמה.", invalid:"בדקו את כתובת הדוא״ל והסיסמה.", exists:"לא ניתן ליצור חשבון עם דוא״ל זה. נסו להתחבר.", weak:"הסיסמה חייבת לכלול לפחות 6 תווים.", generic:"הפעולה נכשלה. בדקו את החיבור ונסו שוב.", copy:"שמירת התשובות הנוכחיות מהאורח בחשבון החדש", privacy:"שמך והתשובות יישמרו בחשבונך. הסיסמה מנוהלת באמצעות Firebase Authentication.", close:"סגירה", confirmExit:"השינויים טרם נשמרו. להתנתק ללא שמירה?", connected:"שלום", enterEmail:"הזינו תחילה כתובת דוא״ל.", localError:"לא הצלחנו לשמור במכשיר זה." },
-    en: { account:"My account", guest:"Guest — saved on this device only", loading:"Loading your account…", login:"Log in", signup:"Create account", name:"Full name", email:"Email address", pass:"Password", forgot:"Forgot password?", submitLogin:"Log in", submitSignup:"Create account", logout:"Log out", save:"Save now", saved:"✓ Saved to your account", saving:"Saving…", unsaved:"Not saved yet — please retry", loadError:"Could not load your account data. Retry before continuing.", retry:"Retry", offline:"Accounts are unavailable right now. Continue as guest.", resetSent:"If this email is registered, a password reset link will be sent.", invalid:"Check your email and password.", exists:"Unable to create an account with that email. Try logging in.", weak:"Password must contain at least 6 characters.", generic:"Something went wrong. Check your connection and try again.", copy:"Save my current guest answers to my new account", privacy:"Your name and answers are saved to your account. Firebase Authentication manages your password.", close:"Close", confirmExit:"Changes have not been saved. Log out without saving?", connected:"Welcome", enterEmail:"Enter your email address first.", localError:"Could not save on this device." }
+    ar: { account:"حسابي الشخصي", guest:"سجّل الدخول للمتابعة وحفظ رحلتك الشخصية", loading:"جارٍ تحميل حسابك…", login:"تسجيل الدخول", signup:"إنشاء حساب جديد", name:"الاسم الكامل", email:"البريد الإلكتروني", pass:"كلمة المرور", forgot:"نسيت كلمة المرور؟", submitLogin:"دخول", submitSignup:"إنشاء الحساب", logout:"تسجيل الخروج", save:"حفظ الآن", saved:"✓ محفوظ بحسابك", saving:"جارٍ الحفظ…", unsaved:"لم يتم الحفظ بعد — حاول مرة أخرى", loadError:"تعذّر تحميل بيانات الحساب. حاول مجددًا قبل المتابعة.", retry:"إعادة المحاولة", offline:"تعذّر الاتصال بنظام الحسابات. تحقّق من اتصالك وأعد المحاولة.", resetSent:"إذا كان البريد مسجّلًا، سيصلك رابط تعيين كلمة مرور جديدة.", invalid:"تحقّق من البريد وكلمة المرور.", exists:"لا يمكن إنشاء الحساب بهذا البريد. جرّب تسجيل الدخول.", weak:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.", generic:"تعذّر إتمام العملية. تأكّد من الاتصال وحاول مجددًا.", copy:"احفظ إجاباتي الحالية من وضع الضيف في حسابي الجديد", privacy:"إجاباتك وتقدّمك يُحفظان في حسابك الشخصي.", close:"إغلاق", confirmExit:"لم يكتمل حفظ التغييرات. هل تريد الخروج دون حفظها؟", connected:"مرحبًا", enterEmail:"اكتب بريدك الإلكتروني أولًا.", localError:"تعذّر الحفظ على هذا الجهاز." },
+    he: { account:"החשבון שלי", guest:"התחברו כדי להמשיך ולשמור את המסע האישי שלכם", loading:"טוענים את החשבון…", login:"התחברות", signup:"יצירת חשבון", name:"שם מלא", email:"כתובת דוא״ל", pass:"סיסמה", forgot:"שכחת סיסמה?", submitLogin:"כניסה", submitSignup:"יצירת חשבון", logout:"התנתקות", save:"שמירה עכשיו", saved:"✓ נשמר בחשבון שלך", saving:"שומרים…", unsaved:"טרם נשמר — נסו שוב", loadError:"לא הצלחנו לטעון את נתוני החשבון. נסו שוב לפני המשך.", retry:"ניסיון חוזר", offline:"לא ניתן להתחבר למערכת החשבונות. בדקו את החיבור ונסו שוב.", resetSent:"אם הדוא״ל רשום, יישלח קישור לאיפוס הסיסמה.", invalid:"בדקו את כתובת הדוא״ל והסיסמה.", exists:"לא ניתן ליצור חשבון עם דוא״ל זה. נסו להתחבר.", weak:"הסיסמה חייבת לכלול לפחות 6 תווים.", generic:"הפעולה נכשלה. בדקו את החיבור ונסו שוב.", copy:"שמירת התשובות הנוכחיות מהאורח בחשבון החדש", privacy:"התשובות וההתקדמות שלך יישמרו בחשבון האישי.", close:"סגירה", confirmExit:"השינויים טרם נשמרו. להתנתק ללא שמירה?", connected:"שלום", enterEmail:"הזינו תחילה כתובת דוא״ל.", localError:"לא הצלחנו לשמור במכשיר זה." },
+    en: { account:"My account", guest:"Sign in to continue and save your personal journey", loading:"Loading your account…", login:"Log in", signup:"Create account", name:"Full name", email:"Email address", pass:"Password", forgot:"Forgot password?", submitLogin:"Log in", submitSignup:"Create account", logout:"Log out", save:"Save now", saved:"✓ Saved to your account", saving:"Saving…", unsaved:"Not saved yet — please retry", loadError:"Could not load your account data. Retry before continuing.", retry:"Retry", offline:"Could not connect to accounts. Check your connection and try again.", resetSent:"If this email is registered, a password reset link will be sent.", invalid:"Check your email and password.", exists:"Unable to create an account with that email. Try logging in.", weak:"Password must contain at least 6 characters.", generic:"Something went wrong. Check your connection and try again.", copy:"Save my current guest answers to my new account", privacy:"Your answers and progress are saved to your personal account.", close:"Close", confirmExit:"Changes have not been saved. Log out without saving?", connected:"Welcome", enterEmail:"Enter your email address first.", localError:"Could not save on this device." }
   };
   const AT = k => (accountText[language] || accountText.he)[k];
   let accountState = "loading", accountMode = "login", accountOpen = false;
@@ -446,6 +446,7 @@
     setLang(language); go(current);
   }
   function lockJourney(lock) {
+    document.getElementById("pm-account")?.classList.toggle("pm-account-gate", lock && accountState !== "signed");
     document.querySelectorAll(".screen, #progress, #resetJourneyBtn, #replayIntroBtn").forEach(n => {
       n.inert = lock; n.classList.toggle("pm-account-locked", lock);
     });
@@ -503,7 +504,7 @@
       accountName = "";
       restoreState(readGuest());
       renderRestored(initial);
-      accountState = "guest"; lockJourney(false); saveState();
+      accountState = "guest"; accountOpen = true; lockJourney(true); saveState();
       return;
     }
     // Never display an earlier user's journey while fetching the next account.
@@ -536,25 +537,26 @@
     const signed = accountState === "signed";
     const authed = signed || accountState === "loadError";
     const guest = accountState === "guest";
-    n.heading.textContent = AT("account");
+    n.heading.textContent = guest ? AT(accountMode === "signup" ? "signup" : "login") : AT("account");
+    document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !signed);
     n.status.textContent = accountState === "loading" ? AT("loading") :
       accountState === "loadError" ? AT("loadError") : accountState === "offline" ? AT("offline") :
       signed ? (AT("connected") + " " + (accountName || accountUser.email || "") + " · " + AT(syncState)) :
       (localFailed ? AT("localError") : AT("guest"));
     n.status.setAttribute("role","status");
     n.toggle.textContent = accountOpen ? AT("close") : AT("login") + " / " + AT("signup");
-    n.toggle.hidden = !guest;
+    n.toggle.hidden = true;
     n.logout.hidden = !authed; n.logout.textContent = AT("logout");
     n.save.hidden = !signed; n.save.textContent = AT("save");
     n.retry.hidden = !["loadError","offline"].includes(accountState); n.retry.textContent = AT("retry");
-    n.form.hidden = !guest || !accountOpen;
+    n.form.hidden = !guest;
     n.login.textContent = AT("login"); n.signup.textContent = AT("signup");
     n.login.setAttribute("aria-pressed",String(accountMode==="login"));
     n.signup.setAttribute("aria-pressed",String(accountMode==="signup"));
     n.nameWrap.hidden = accountMode !== "signup"; n.name.required = accountMode === "signup";
     n.nameLabel.textContent = AT("name"); n.emailLabel.textContent = AT("email"); n.passLabel.textContent = AT("pass");
     n.password.autocomplete = accountMode === "signup" ? "new-password" : "current-password";
-    n.copyWrap.hidden = accountMode !== "signup"; n.copyLabel.textContent = AT("copy");
+    n.copyWrap.hidden = accountMode !== "signup" || !readGuest(); n.copyLabel.textContent = AT("copy");
     n.submit.textContent = accountMode === "signup" ? AT("submitSignup") : AT("submitLogin");
     n.forgot.textContent = AT("forgot"); n.forgot.hidden = accountMode !== "login";
     n.privacy.textContent = AT("privacy");
@@ -587,7 +589,25 @@
       #pm-account input:not([type="checkbox"]) {width:100%;box-sizing:border-box;background:#08241f;color:#f5fff9;border:1px solid #8acaae88;border-radius:10px;padding:11px;font:inherit}
       #pm-account .pm-account-check {display:flex;align-items:start;gap:8px}
       #pm-account .pm-account-note {font-size:12px;color:#bee1d2;line-height:1.6}
-      .pm-account-locked {visibility:hidden!important}
+      .pm-account-locked {display:none!important}
+      #pm-account.pm-account-gate {
+        max-width:490px; margin:clamp(28px,8vh,95px) auto; padding:clamp(20px,4vw,36px);
+        border-radius:25px; border-color:#ddc78a77;
+        background:linear-gradient(155deg,#164a3b,#092b25);
+        box-shadow:0 20px 75px #0005,0 0 45px #a3dc9c0e;
+      }
+      #pm-account.pm-account-gate > .pm-account-row {justify-content:center;flex-direction:column;gap:12px;text-align:center}
+      #pm-account.pm-account-gate .pm-account-title {font-size:clamp(23px,4vw,32px);line-height:1.3}
+      #pm-account.pm-account-gate .pm-account-status {font-size:14px}
+      #pm-account.pm-account-gate form {margin:22px auto 0;max-width:none;gap:15px}
+      #pm-account.pm-account-gate form > .pm-account-row:first-child {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      #pm-account.pm-account-gate form > .pm-account-row:last-child {display:grid;gap:9px}
+      #pm-account.pm-account-gate form label:not(.pm-account-check) {font-size:14px}
+      #pm-account.pm-account-gate input:not([type="checkbox"]) {min-height:46px}
+      #pm-account.pm-account-gate #pm-account-submit {background:linear-gradient(135deg,#e6c979,#f2dda0);border:0;color:#143d2d;font-weight:800;min-height:45px}
+      #pm-account.pm-account-gate #pm-account-forgot {background:transparent;border-color:transparent}
+      #pm-account.pm-account-gate #pm-account-msg {text-align:center}
+      #pm-account.pm-account-gate #pm-account-msg:empty {display:none}
     `;
     document.head.appendChild(css);
     const panel = document.createElement("section");
@@ -629,7 +649,7 @@
         }
         n.form.reset();
       } catch (e) { pendingSignup = null; accountMessage = authError(e); }
-      finally { n.password.value = ""; actionBusy = false; if (accountState==="guest") lockJourney(false); paintAccount(); }
+      finally { n.password.value = ""; actionBusy = false; if (accountState==="guest") lockJourney(true); paintAccount(); }
     };
     n.forgot.onclick = async () => {
       if (actionBusy || accountState !== "guest") return;
@@ -653,12 +673,14 @@
         await FA.signOut(auth);
         n.form.reset(); accountOpen=false;
       } catch (_) { accountMessage="generic"; }
-      finally { actionBusy=false; if (accountState === "signed" || accountState === "guest") lockJourney(false); paintAccount(); }
+      finally { actionBusy=false; if (accountState === "signed") lockJourney(false); else lockJourney(true); paintAccount(); }
     };
     paintAccount();
   }
   async function initAccounts() {
     mountAccount(); lockJourney(true);
+    const startLang = new URLSearchParams(window.location.search).get("lang");
+    if (["he","ar","en"].includes(startLang)) setLang(startLang);
     try {
       const sdk = "https://www.gstatic.com/firebasejs/13.5.0/";
       const [APP,authModule,storeModule] = await Promise.all([
@@ -674,14 +696,14 @@
       auth = FA.getAuth(app); db = FS.getFirestore(app);
       let first = true;
       FA.onAuthStateChanged(auth,user => { const initial = first; first = false; void loadAccount(user,initial); }, () => {
-        accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(false); paintAccount();
+        accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(true); paintAccount();
       });
       window.addEventListener("online",() => { if (accountState==="signed" && stateJSON()!==lastSaved) void flushAccount(); });
       document.addEventListener("visibilitychange",() => {
         if (document.visibilityState==="hidden" && accountState==="signed") void flushAccount();
       });
     } catch (_) {
-      accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(false); paintAccount();
+      accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(true); paintAccount();
     }
   }
 
@@ -1558,3 +1580,4 @@
   // Boot after Firebase auth state is known.
   void initAccounts();
 })();
+
