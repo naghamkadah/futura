@@ -73,10 +73,11 @@
     const userState = typeof window.pmGetUserProfile === "function" ? window.pmGetUserProfile() : { profile: {} };
     const p = userState.profile || {};
 
-    const selectedIds = Array.isArray(window.selected) && window.selected.length
-      ? window.selected
-      : (window.activeMajor ? [window.activeMajor.id] : []);
-    const allMajors = Array.isArray(window.majors) ? window.majors : [];
+    const sel = typeof window.pmGetSelection === "function" ? window.pmGetSelection() : {};
+    const selectedIds = Array.isArray(sel.selected) && sel.selected.length
+      ? sel.selected
+      : (sel.activeMajor ? [sel.activeMajor.id] : []);
+    const allMajors = Array.isArray(sel.majors) ? sel.majors : [];
     const chosen = selectedIds.map(id => allMajors.find(m => m.id === id)).filter(Boolean);
     const list = chosen.length ? chosen : allMajors.slice(0, 2);
 
