@@ -508,6 +508,15 @@
       if (typeof renderAll === "function") renderAll();
     };
     bar.appendChild(vidBtn);
+    const pdfBtn = document.createElement("button");
+    pdfBtn.type = "button";
+    pdfBtn.className = "mini";
+    pdfBtn.textContent = "📄 דוח PDF";
+    pdfBtn.onclick = () => {
+      ensureSampleSelection();
+      if (typeof window.pmExportPdfReport === "function") window.pmExportPdfReport();
+    };
+    bar.appendChild(pdfBtn);
     const exitBtn = document.createElement("button");
     exitBtn.type = "button";
     exitBtn.className = "mini";
@@ -1381,6 +1390,40 @@
       weights: { education: 4, people: 3, lang: 3, empathy: 3, society: 2, school_env: 4, clinical: 2, meaning: 4, flexibility: 2 },
       keywords: ["חינוך", "הוראה", "ילדים", "בית ספר", "הדרכה", "מורה", "تربية", "تعليم", "مدارس", "معلم", "education", "teaching", "teacher", "school"],
       teachingCertNeeded: true,
+      workFriendly: true
+    },
+    law: {
+      weights: { reading: 4, society: 3, lang: 4, research: 3, detail: 3, lead: 2, corp_env: 3, salary: 3, meaning: 2 },
+      keywords: ["משפטים", "חוק", "עורך דין", "בית משפט", "חוזה", "حقوق", "قانون", "محام", "قضاء", "law", "legal", "attorney", "lawyer"],
+      workFriendly: true
+    },
+    acct: {
+      weights: { numbers: 4, econ: 4, math: 2, detail: 4, formulas: 2, corp_env: 4, salary: 3, business: 3 },
+      keywords: ["חשבונאות", "רואה חשבון", "מיסים", "דוחות", "מאזן", "محاسب", "تدقيق", "ضرائب", "accounting", "cpa", "audit", "tax"],
+      workHeavy: true
+    },
+    industrial: {
+      weights: { tech: 3, numbers: 4, business: 3, econ: 3, math: 3, logic: 3, projects: 4, hitech: 3, corp_env: 3, lead: 3, salary: 3 },
+      keywords: ["תעשייה וניהול", "תפעול", "מערכות מידע", "פרויקטים", "הנדסה", "صناعية", "إدارة مشاريع", "تشغيل", "industrial", "operations", "systems"],
+      mathImportant: true,
+      fourYearClinical: true
+    },
+    electrical: {
+      weights: { tech: 4, math: 4, logic: 4, formulas: 4, hands: 3, projects: 3, hitech: 4, lab_env: 3, salary: 4, detail: 2 },
+      keywords: ["חשמל", "אלקטרוניקה", "שבבים", "פיזיקה", "חומרה", "كهرباء", "إلكترونيات", "رقائق", "فيزياء", "electrical", "electronics", "hardware", "chip"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    medicine: {
+      weights: { science: 4, bio: 4, people: 3, empathy: 3, hands: 4, clinical: 4, clinic: 4, meaning: 4, depth: 4, detail: 3, salary: 3 },
+      keywords: ["רפואה", "רופא", "קליני", "בית חולים", "אנטומיה", "طب", "طبيب", "مستشفى", "تشريح", "medicine", "doctor", "medical", "physician"],
+      longPathForClinical: true,
+      workHeavy: true
+    },
+    social: {
+      weights: { people: 4, society: 4, empathy: 4, hands: 3, clinical: 3, school_env: 2, clinic: 3, meaning: 4 },
+      keywords: ["עבודה סוציאלית", "רווחה", "קהילה", "סיוע", "عمل اجتماعي", "رعاية", "مجتمع", "social work", "welfare", "community"],
       workFriendly: true
     }
   };
