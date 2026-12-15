@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta content="width=device-width,initial-scale=1" name="viewport" />
   <title>ParallelMe AI — מסע אל העתיד</title>
+  <link rel="stylesheet" href="video-simulator.css?v=1" />
   <style>
     :root {
       --bg: #061b18;
@@ -880,38 +881,28 @@
     };
     updateNativeVideoButton();
     nativeVideoButton.addEventListener("click", () => {
-      try {
-        const parentWin = window.parent;
-        if (parentWin && parentWin !== window && typeof parentWin.openAiVideoForField === "function" && typeof parentWin.getFieldData === "function") {
-          const name = activeMajor?.name?.he || "";
-          parentWin.openAiVideoForField(name, parentWin.getFieldData(name));
-          return;
-        }
-      } catch (_) {}
-      const msg = language === "he"
-        ? "כדי להפעיל את סרטון ההדמיה המלא, פתחו את האתר דרך עמוד הבית (index.html). ההדמיה המונפשת למעלה זמינה גם כאן."
-        : language === "ar"
-          ? "لتشغيل فيديو المحاكاة الكامل، افتح الموقع عبر الصفحة الرئيسية (index.html). المحاكاة المتحرّكة أعلاه تعمل هنا أيضًا."
-          : "Open via the main page (index.html) for the full video simulator modal; the animated preview above works here too.";
-      alert(msg);
+      const name = activeMajor?.name?.[language] || activeMajor?.name?.he || "מדעי המחשב";
+      if (typeof window.openAiVideoForField === "function") {
+        window.openAiVideoForField(name, window.getFieldData ? window.getFieldData(name) : {});
+        return;
+      }
     });
     const simScreen = el("simulation");
     const simActions = simScreen.querySelector(".actions");
     simActions.parentNode.insertBefore(nativeVideoButton, simActions);
     ["ar", "he", "en"].forEach(code => el(code).addEventListener("click", updateNativeVideoButton));
 
-    // Optional Replay Intro button when inside index.html
-    try {
-      if (window.parent && window.parent !== window) {
-        const rb = el("replayIntroBtn");
-        rb.hidden = false;
-        rb.addEventListener("click", () => {
-          window.parent.postMessage({ type: "parallelme:replay-intro" }, "*");
-        });
-      }
-    } catch (_) {}
+    // Replay Intro button navigates cleanly to intro
+    const rb = el("replayIntroBtn");
+    if (rb) {
+      rb.hidden = false;
+      rb.addEventListener("click", () => {
+        window.location.href = "index.html?replayIntro=1";
+      });
+    }
   </script>
+  <script src="video-simulator.js?v=1"></script>
   <script src="parallelme-all-majors.js?v=2"></script>
-  <script src="parallelme-smart-questions.js?v=3"></script>
+  <script src="parallelme-smart-questions.js?v=4"></script>
 </body>
 </html>
