@@ -445,11 +445,92 @@
     if (["explore","simulation"].includes(current) && !activeMajor) current = selected.length === 2 ? "doors" : "questions";
     setLang(language); go(current);
   }
-  function lockJourney(lock) {
-    document.getElementById("pm-account")?.classList.toggle("pm-account-gate", lock && accountState !== "signed");
-    document.querySelectorAll(".screen, #progress, #resetJourneyBtn, #replayIntroBtn").forEach(n => {
-      n.inert = lock; n.classList.toggle("pm-account-locked", lock);
+  const ADMIN_EMAILS = new Set(["nnaghamqqdah@gmail.com"]);
+  const ADMIN_CODE = "parallelme2026";
+  function isAdminMode() {
+    try {
+      if (sessionStorage.getItem("parallelme_admin") === "1") return true;
+    } catch (_) {}
+    return Boolean(accountUser && ADMIN_EMAILS.has(String(accountUser.email || "").toLowerCase()));
+  }
+  function mountAdminBar() {
+    let bar = document.getElementById("pm-admin-bar");
+    if (!isAdminMode()) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.id = "pm-admin-bar";
+    bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;padding:10px 12px;border:1px solid #ebc78388;border-radius:14px;background:rgba(16,62,53,0.92);color:#f5e1b6;font-size:12px;";
+    const label = document.createElement("strong");
+    label.textContent = "🛠️ Admin / מנהלת:";
+    label.style.marginInlineEnd = "4px";
+    bar.appendChild(label);
+    const screens = [
+      ["questions", "שאלות"],
+      ["summary", "סיכום"],
+      ["recommendations", "המלצות"],
+      ["doors", "שערים"],
+      ["explore", "חקירה"],
+      ["compare", "השוואה"],
+      ["simulation", "הדמיה"]
+    ];
+    const ensureSampleSelection = () => {
+      if (selected.length !== 2 && Array.isArray(majors) && majors.length >= 2) {
+        selected = [majors[0].id, majors[1].id];
+      }
+      if (!activeMajor && Array.isArray(majors) && majors.length >= 1) {
+        activeMajor = majors.find(x => x.id === selected[0]) || majors[0];
+      }
+    };
+    screens.forEach(([id, title]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mini";
+      b.textContent = title;
+      b.onclick = () => {
+        if (["doors", "explore", "compare", "simulation"].includes(id)) ensureSampleSelection();
+        if (typeof go === "function") go(id);
+        if (typeof renderAll === "function") renderAll();
+      };
+      bar.appendChild(b);
     });
+    const vidBtn = document.createElement("button");
+    vidBtn.type = "button";
+    vidBtn.className = "mini active";
+    vidBtn.textContent = "🎬 וידאו 3D";
+    vidBtn.onclick = () => {
+      ensureSampleSelection();
+      try {
+        const p = window.parent;
+        if (p && p !== window && typeof p.openAiVideoForField === "function" && typeof p.getFieldData === "function") {
+          const name = activeMajor?.name?.he || "מדעי המחשב";
+          p.openAiVideoForField(name, p.getFieldData(name));
+          return;
+        }
+      } catch (_) {}
+      if (typeof go === "function") go("simulation");
+      if (typeof renderAll === "function") renderAll();
+    };
+    bar.appendChild(vidBtn);
+    const exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "mini";
+    exitBtn.textContent = "🚪 יציאת מנהלת";
+    exitBtn.onclick = async () => {
+      try { sessionStorage.removeItem("parallelme_admin"); } catch (_) {}
+      if (auth && accountUser) { try { await FA.signOut(auth); } catch (_) {} }
+      accountUser = null; accountState = "guest"; accountOpen = true;
+      lockJourney(true); paintAccount(); mountAdminBar();
+    };
+    bar.appendChild(exitBtn);
+    document.getElementById("pm-account")?.after(bar);
+  }
+  function lockJourney(lock) {
+    const unlocked = !lock || isAdminMode();
+    document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked && accountState !== "signed");
+    document.querySelectorAll(".screen, #progress, #resetJourneyBtn, #replayIntroBtn").forEach(n => {
+      n.inert = !unlocked; n.classList.toggle("pm-account-locked", !unlocked);
+    });
+    if (unlocked) mountAdminBar();
   }
   function saveState() {
     if (accountState === "guest" || accountState === "offline") {
@@ -621,6 +702,7 @@
         <label class="pm-account-check" id="pm-account-copy-wrap"><input type="checkbox" id="pm-account-copy"><span id="pm-account-copy-label"></span></label>
         <p class="pm-account-note" id="pm-account-privacy"></p>
         <div class="pm-account-row"><button type="submit" id="pm-account-submit"></button><button type="button" id="pm-account-forgot"></button></div>
+        <div class="pm-account-row"><button type="button" id="pm-admin-login-btn" style="width:100%;margin-top:4px;background:rgba(20,75,60,0.85);border-style:dashed;">🛠️ כניסה כמנהלת / دخول كمديرة (Admin)</button></div>
       </form><p id="pm-account-msg" role="status" class="pm-account-note"></p>`;
     el("progress").before(panel);
     const find = suffix => panel.querySelector("#pm-account-" + suffix);
@@ -659,6 +741,28 @@
       catch(e) { accountMessage=authError(e); }
       finally { actionBusy=false; paintAccount(); }
     };
+    panel.querySelector("#pm-admin-login-btn")?.addEventListener("click", () => {
+      const msg = language === "ar"
+        ? "أدخلي رمز المديرة (Admin Code):"
+        : language === "en"
+          ? "Enter Admin Code:"
+          : "הזינו קוד מנהלת (Admin Code):";
+      const code = window.prompt(msg, "");
+      if (code === null) return;
+      if (code.trim() === ADMIN_CODE) {
+        try { sessionStorage.setItem("parallelme_admin", "1"); } catch (_) {}
+        accountState = "signed";
+        accountName = "Admin";
+        accountOpen = false;
+        accountMessage = "";
+        restoreState(readGuest());
+        renderRestored(true);
+        lockJourney(false);
+        paintAccount();
+      } else {
+        window.alert(language === "ar" ? "رمز غير صحيح" : language === "en" ? "Invalid admin code" : "קוד שגוי");
+      }
+    });
     n.save.onclick = async () => { syncCurrentInputs(); await flushAccount(); };
     n.retry.onclick = () => { if (accountState === "loadError" && auth?.currentUser) void loadAccount(auth.currentUser); else if (accountState==="offline") window.location.reload(); };
     n.logout.onclick = async () => {
@@ -678,8 +782,19 @@
     paintAccount();
   }
   async function initAccounts() {
-    mountAccount(); lockJourney(true);
-    const startLang = new URLSearchParams(window.location.search).get("lang");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("admin") === "1") {
+      try { sessionStorage.setItem("parallelme_admin", "1"); } catch (_) {}
+    }
+    mountAccount();
+    if (isAdminMode()) {
+      accountState = "signed"; accountName = "Admin";
+      restoreState(readGuest()); renderRestored(true);
+      lockJourney(false); paintAccount();
+      return;
+    }
+    lockJourney(true);
+    const startLang = params.get("lang");
     if (["he","ar","en"].includes(startLang)) setLang(startLang);
     try {
       const sdk = "https://www.gstatic.com/firebasejs/13.5.0/";
