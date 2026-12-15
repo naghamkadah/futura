@@ -359,6 +359,270 @@
         idealFor: "Patient communicators who enjoy mentoring youth, explaining ideas, and shaping learning environments.",
         skillsToBuild: "Youth mentoring/tutoring experience, communication clarity, language fluency, and emotional resilience."
       }
+    },
+    law: {
+      he: {
+        about: "תואר משפטי המעמיק בחוקים, פסיקה, ניתוח חוזים, טיעון משפטי ואתיקה מקצועית לקראת התמחות ובחינות לשכת עורכי הדין.",
+        subjects: ["משפט חוקתי ומנהלי", "דיני חוזים ונזיקין", "משפט פלילי וראיות", "דיני תאגידים ומשפט מסחרי", "סדרי דין ואתיקה משפטית"],
+        duration: "3.5 שנים לתואר ראשון (LL.B.), ולאחריהן התמחות ובחינת לשכה.",
+        difficulty: "בינונית-גבוהה — קריאה מרובה של פסקי דין, כתיבה משפטית מדויקת וזיכרון אנליטי.",
+        studentDay: "09:00 הרצאה בדיני חוזים; 12:00 סדנת ניתוח פסיקה וכתיבת כתב טענות; 15:30 קליניקה משפטית לסיוע אזרחי; 18:00 קריאת פסקי דין.",
+        careers: ["עורך/ת דין במשרדים מסחריים או אזרחיים", "יועץ/ת משפטי/ת בחברות (In-house)", "פרקליטות, רגולציה וציות (Compliance)"],
+        workday: "09:00 פגישת לקוח ובדיקת חוזה; 11:30 דיון או ניסוח הסכם מסחרי; 14:30 מחקר פסיקה; 17:00 סיכום משא ומתן.",
+        continuation: "התמחות של שנה וחצי ובחינות לשכה, וכן תואר שני (LL.M.) במשפט מסחרי, ציבורי או בינלאומי.",
+        pros: ["כישורי ניתוח, שכנוע וניסוח חזקים", "מגוון אפשרויות במגזר הפרטי, הציבורי והעסקי"],
+        cons: ["שוק עריכת דין תחרותי", "התמחות אינטנסיבית ובחינות לשכה תובעניות"],
+        idealFor: "מי שאוהב לקרוא, לנתח טקסטים לעומק, לטעון טיעונים מנומקים ולעבוד עם פרטים ודיוק לשוני.",
+        skillsToBuild: "שליטה גבוהה בעברית ובאנגלית משפטית, קריאה ביקורתית, כתיבה בהירה ויכולת שכנוע."
+      },
+      ar: {
+        about: "لقب في القانون يتعمق في التشريعات، الأحكام القضائية، صياغة العقود، المرافعة والأخلاقيات المهنية تمهيدًا للتدريب وامتحان النقابة.",
+        subjects: ["القانون الدستوري والإداري", "قانون العقود والأضرار", "القانون الجنائي والبيّنات", "قانون الشركات والتجارة", "أصول المحاكمات والأخلاقيات"],
+        duration: "3.5 سنوات للّقب الأول (LL.B.) يليها تدريب وامتحان نقابة المحامين.",
+        difficulty: "متوسطة إلى مرتفعة — قراءة مكثفة للأحكام القضائية وصياغة قانونية دقيقة.",
+        studentDay: "09:00 محاضرة عقود؛ 12:00 ورشة تحليل أحكام وصياغة لوائح؛ 15:30 عيادة قانونية؛ 18:00 قراءة ملفات قضائية.",
+        careers: ["محامٍ/ية في مكاتب تجارية أو مدنية", "مستشار/ة قانوني/ة في شركات", "النيابة، التنظيم والامتثال (Compliance)"],
+        workday: "09:00 اجتماع موكّل ومراجعة عقد؛ 11:30 جلسة محكمة أو صياغة اتفاق؛ 14:30 بحث قانوني؛ 17:00 متابعة تفاوض.",
+        continuation: "تدريب سنة ونصف وامتحان النقابة، أو لقب ثانٍ (LL.M.) في القانون التجاري أو الدولي.",
+        pros: ["مهارات تحليل وإقناع وصياغة عالية", "مسارات متعددة في القطاع الخاص والعام والأعمال"],
+        cons: ["سوق محاماة تنافسي", "فترة تدريب مكثفة وامتحان نقابة متطلب"],
+        idealFor: "من يحب القراءة المعمّقة، تحليل النصوص، بناء الحجج المنطقية والدقة اللغوية.",
+        skillsToBuild: "إتقان العبرية والإنجليزية، القراءة النقدية، الكتابة الواضحة ومهارات الإقناع."
+      },
+      en: {
+        about: "An LL.B. legal degree covering legislation, case law, contract drafting, advocacy, and ethics ahead of bar licensing.",
+        subjects: ["Constitutional & Administrative Law", "Contracts & Torts", "Criminal Law & Evidence", "Corporate & Commercial Law", "Civil Procedure & Ethics"],
+        duration: "3.5 years for LL.B., followed by legal internship and Bar exams.",
+        difficulty: "Moderate-high — heavy case-law reading, precise legal writing, and analytical rigor.",
+        studentDay: "09:00 Contracts lecture; 12:00 case-briefing workshop; 15:30 legal aid clinic; 18:00 reading rulings.",
+        careers: ["Attorney in commercial or civil law firms", "In-house legal counsel", "Public prosecution, regulation & compliance"],
+        workday: "09:00 Client call & contract review; 11:30 court hearing or drafting; 14:30 legal research; 17:00 deal wrap-up.",
+        continuation: "18-month internship & Bar exam, plus LL.M. in commercial, public, or international law.",
+        pros: ["Strong analytical, writing, and negotiation skills", "Versatile paths across law firms, business, and public sector"],
+        cons: ["Competitive legal market", "Demanding internship and Bar licensing process"],
+        idealFor: "Detail-oriented thinkers who enjoy reading deeply, structuring arguments, and persuasive writing.",
+        skillsToBuild: "Strong Hebrew & English fluency, critical reading, clear writing, and structured argumentation."
+      }
+    },
+    acct: {
+      he: {
+        about: "מסלול פיננסי-עסקי המתמקד בדיווח כספי, ביקורת חשבונות, דיני מיסים, הערכת שווי וחשבות בחברות.",
+        subjects: ["חשבונאות פיננסית ותקני דיווח (IFRS)", "ביקורת חשבונות", "דיני מיסים", "מימון תאגידי והערכת שווי", "חשבונאות ניהולית ותמחיר"],
+        duration: "3.5 שנים לתואר + שנת השלמה (מומלצת כהכנה לבחינות מועצת רואי החשבון).",
+        difficulty: "גבוהה — דורשת דיוק מספרי, עקביות ועמידה בבחינות מועצה תובעניות.",
+        studentDay: "09:00 הרצאה בחשבונאות פיננסית; 12:00 תרגול ניתוח מאזנים; 15:00 שיעור בדיני מיסים; 18:00 פתרון בחינות.",
+        careers: ["רואה/ת חשבון במשרדי Big 4 ומשרדים מובילים", "חשב/ת שכר או עוזר/ת חשב בחברות", "אנליסט/ית פיננסי/ת וייעוץ מס"],
+        workday: "09:00 בדיקת דוחות כספיים ונתוני ERP; 11:30 ישיבת ביקורת עם לקוח; 14:30 תיאום מס ותקציב; 17:30 בקרה.",
+        continuation: "שנת השלמה, התמחות של שנתיים במשרד רו״ח ובחינות מועצת רואי החשבון (אפשרי גם MBA).",
+        pros: ["מקצוע יציב ומבוקש בכל ארגון", "בסיס מצוין לתפקידי סמנכ״ל כספים (CFO) וניהול פיננסי"],
+        cons: ["עומס בחינות מועצה ושנת השלמה", "שעות עבודה ארוכות בעונות הדוחות"],
+        idealFor: "אנשים מסודרים, מדויקים ואנליטיים שמתחברים לעולם המספרים, הכספים והעסקים.",
+        skillsToBuild: "אקסל מתקדם, דיוק מספרי, קריאת דוחות עסקיים ועבודה שיטתית."
+      },
+      ar: {
+        about: "مسار مالي وتجاري يركّز على التقارير المالية، تدقيق الحسابات، قوانين الضرائب، تقييم الشركات والرقابة المالية.",
+        subjects: ["المحاسبة المالية ومعايير IFRS", "تدقيق الحسابات", "قوانين الضرائب", "التمويل المؤسسي وتقييم الشركات", "المحاسبة الإدارية والتكاليف"],
+        duration: "3.5 سنوات للّقب + سنة إكمال تحضيرية لامتحانات مجلس مدققي الحسابات.",
+        difficulty: "مرتفعة — تتطلب دقة رقمية ومثابرة واجتياز امتحانات مهنية متطلبة.",
+        studentDay: "09:00 محاضرة محاسبة مالية؛ 12:00 تطبيق تحليل ميزانيات؛ 15:00 قوانين ضرائب؛ 18:00 حل امتحانات.",
+        careers: ["مدقق/ة حسابات في مكاتب كبرى (Big 4)", "مراقب/ة مالي/ة في شركات", "محلل/ة مالي/ة ومستشار/ة ضرائب"],
+        workday: "09:00 فحص تقارير مالية وأنظمة ERP؛ 11:30 جلسة تدقيق مع عميل؛ 14:30 تخطيط ضريبي وميزانية؛ 17:30 رقابة.",
+        continuation: "سنة الإكمال، تدريب لمدة سنتين وامتحانات مجلس المدققين (أو MBA).",
+        pros: ["مهنة مستقرة ومطلوبة في كل قطاع", "أساس ممتاز للوصول إلى مناصب CFO والإدارة المالية"],
+        cons: ["عبء امتحانات المجلس وسنة الإكمال", "ساعات عمل طويلة في مواسم التقارير"],
+        idealFor: "الأشخاص المنظمون والدقيقون المحبون للأرقام والمالية والأعمال.",
+        skillsToBuild: "إتقان Excel، الدقة الرقمية، قراءة التقارير المالية والعمل المنهجي."
+      },
+      en: {
+        about: "A financial-business track focused on financial reporting, auditing, tax law, valuation, and corporate controllership.",
+        subjects: ["Financial Accounting & IFRS", "Auditing", "Tax Law", "Corporate Finance & Valuation", "Managerial Accounting"],
+        duration: "3.5 years for B.A. + optional completion year for CPA board exams.",
+        difficulty: "High — demands numerical precision, consistency, and rigorous board exam prep.",
+        studentDay: "09:00 Financial accounting lecture; 12:00 balance-sheet lab; 15:00 tax law; 18:00 practice exams.",
+        careers: ["CPA / Auditor at Big 4 & leading firms", "Corporate Controller / Assistant Controller", "Financial Analyst & Tax Consultant"],
+        workday: "09:00 Reviewing ERP & financial statements; 11:30 client audit sync; 14:30 tax/budget review; 17:30 reconciliation.",
+        continuation: "Completion year, 2-year accounting internship, CPA board exams, or MBA.",
+        pros: ["Stable, universally needed profession", "Clear path toward CFO and executive finance roles"],
+        cons: ["Heavy board exam workload", "Longer hours during quarterly/annual reporting seasons"],
+        idealFor: "Organized, detail-focused analytical thinkers drawn to finance and business.",
+        skillsToBuild: "Advanced Excel, numerical accuracy, financial statement literacy, and structured habits."
+      }
+    },
+    industrial: {
+      he: {
+        about: "תואר הנדסי המחבר בין טכנולוגיה, ניהול, נתונים ואופטימיזציה של תהליכים ומערכות בארגונים ובהייטק.",
+        subjects: ["חקר ביצועים ואופטימיזציה", "סטטיסטיקה והסתברות הנדסית", "מערכות מידע ובסיסי נתונים", "ניהול פרויקטים ותפעול", "כלכלה הנדסית ואנליטיקה"],
+        duration: "4 שנים לתואר מהנדס (B.Sc.).",
+        difficulty: "גבוהה — שילוב של מתמטיקה והנדסה עם ניהול, נתונים ומחשוב.",
+        studentDay: "09:00 הרצאה בחקר ביצועים; 12:00 מעבדת SQL ו-Python; 15:00 סדנת ניהול פרויקטים; 18:00 תרגיל בסטטיסטיקה.",
+        careers: ["מנהל/ת פרויקטים ומוצר (PM) בהייטק", "מהנדס/ת נתונים / BI ואנליטיקה עסקית", "מהנדס/ת תפעול, שרשרת אספקה ומערכות מידע"],
+        workday: "09:30 בניית דשבורד מדדי ביצוע (KPIs); 11:30 ישיבת סנכרון בין הנדסה להנהלה; 14:30 ייעול תהליך עסקי; 17:00 תכנון לוח זמנים.",
+        continuation: "תואר שני בהנדסת תעשייה, מדעי הנתונים או מנהל עסקים (MBA).",
+        pros: ["שילוב מבוקש של הנדסה, דאטה וניהול", "מעבר חלק לתפקידי מוצר, אנליזה והובלה בהייטק"],
+        cons: ["4 שנות לימוד עמוסות במתמטיקה ותחומים מגוונים", "דורש יכולת לנוע בין פרטים טכניים לתמונה עסקית"],
+        idealFor: "מי שרוצה בסיס הנדסי ונתונים חזק יחד עם עבודה מול אנשים, פרויקטים וניהול.",
+        skillsToBuild: "מתמטיקה 4–5 יח״ל, אקסל, SQL/Python בסיסי ויכולת הובלת משימות."
+      },
+      ar: {
+        about: "لقب هندسي يجمع بين التكنولوجيا، الإدارة، البيانات وتحسين العمليات والأنظمة في المؤسسات والهايتك.",
+        subjects: ["بحوث العمليات والتحسين", "الإحصاء والاحتمالات الهندسية", "أنظمة المعلومات وقواعد البيانات", "إدارة المشاريع والتشغيل", "الاقتصاد الهندسي والتحليلات"],
+        duration: "4 سنوات للّقب مهندس (B.Sc.).",
+        difficulty: "مرتفعة — دمج بين الرياضيات والهندسة والإدارة والبيانات.",
+        studentDay: "09:00 محاضرة بحوث عمليات؛ 12:00 مختبر SQL وPython؛ 15:00 ورشة إدارة مشاريع؛ 18:00 تمارين إحصاء.",
+        careers: ["مدير/ة مشاريع ومنتج (PM) في الهايتك", "مهندس/ة بيانات وذكاء أعمال (BI)", "مهندس/ة تشغيل وسلاسل إمداد وأنظمة معلومات"],
+        workday: "09:30 بناء لوحة مؤشرات أداء (KPIs)؛ 11:30 اجتماع تنسيق بين الهندسة والإدارة؛ 14:30 تحسين عملية؛ 17:00 جدولة.",
+        continuation: "لقب ثانٍ في الهندسة الصناعية، علم البيانات أو إدارة الأعمال (MBA).",
+        pros: ["مزيج مطلوب جدًا من الهندسة والبيانات والإدارة", "اندماج ممتاز في وظائف المنتج والتحليل والقيادة"],
+        cons: ["4 سنوات دراسة مكثفة بالرياضيات والمواد المتنوعة", "يتطلب مرونة بين التفاصيل التقنية والرؤية الإدارية"],
+        idealFor: "من يريد أساسًا هندسيًا وكميًا قويًا مع العمل على المشاريع والتواصل الإداري.",
+        skillsToBuild: "رياضيات 4–5 وحدات، Excel، أساسيات SQL/Python ومهارات تنظيم."
+      },
+      en: {
+        about: "An engineering degree bridging technology, data analytics, operations optimization, and management across tech and industry.",
+        subjects: ["Operations Research & Optimization", "Engineering Statistics", "Information Systems & Databases", "Project & Operations Management", "Engineering Economics"],
+        duration: "4 years for B.Sc. in Engineering.",
+        difficulty: "High — combines quantitative engineering math with systems, data, and management.",
+        studentDay: "09:00 Operations research lecture; 12:00 SQL & Python lab; 15:00 project management studio; 18:00 stats problem sets.",
+        careers: ["Project / Product Manager in tech", "BI / Data & Business Analyst", "Operations, Supply Chain & Systems Engineer"],
+        workday: "09:30 Building KPI dashboards; 11:30 cross-team sync; 14:30 process optimization; 17:00 roadmap planning.",
+        continuation: "M.Sc. in Industrial Engineering, Data Science, or MBA.",
+        pros: ["Highly versatile blend of engineering, data, and leadership", "Strong gateway into tech PM, BI, and operations roles"],
+        cons: ["Demanding 4-year curriculum across many disciplines", "Requires switching smoothly between technical and business views"],
+        idealFor: "Structured problem-solvers who enjoy both quantitative systems and leading projects with people.",
+        skillsToBuild: "4–5 unit math, Excel, basic SQL/Python, and project coordination."
+      }
+    },
+    electrical: {
+      he: {
+        about: "תואר הנדסי מעמיק באלקטרוניקה, פיזיקה, עיבוד אותות, שבבים (VLSI), תקשורת ומערכות אנרגיה וחומרה.",
+        subjects: ["פיזיקה ואלקטרומגנטיות", "מעגלים חשמליים ואלקטרוניקה", "אותות ומערכות ועיבוד דיגיטלי", "תכנון שבבים ומערכות משובצות", "תקשורת ובקרה"],
+        duration: "4 שנים לתואר מהנדס (B.Sc.).",
+        difficulty: "גבוהה מאוד — מהתארים התובעניים בפיזיקה ומתמטיקה; מעבדות ופרויקטי חומרה.",
+        studentDay: "08:30 הרצאה באותות ומערכות; 11:30 מעבדת אלקטרוניקה ומדידות; 15:00 תרגול שדות אלקטרומגנטיים; 19:00 פרויקט.",
+        careers: ["מהנדס/ת פיתוח שבבים וחומרה (Chip Design / VLSI)", "מהנדס/ת מערכות משובצות (Embedded) ו-RF", "מהנדס/ת אנרגיה, בקרה ותקשורת"],
+        workday: "09:30 סימולציית מעגל או שבב; 12:00 בדיקות מעבדה עם אוסצילוסקופ; 15:00 סנכרון עם צוות תוכנה/חומרה; 17:30 דוח.",
+        continuation: "תואר שני (M.Sc.) בהנדסת חשמל, ננו-אלקטרוניקה, רובוטיקה או עיבוד אותות.",
+        pros: ["ביקוש חזק בתעשיית השבבים והחומרה בישראל", "בסיס מדעי-הנדסי עמוק ושכר גבוה"],
+        cons: ["עומס כבד במתמטיקה ופיזיקה", "לימודים אינטנסיביים מאוד לאורך 4 שנים"],
+        idealFor: "אוהבי פיזיקה, מתמטיקה, טכנולוגיה עמוקה ובניית מערכות חומרה ומעגלים.",
+        skillsToBuild: "מתמטיקה ופיזיקה 5 יח״ל, התמדה גבוהה ויכולת ניתוח מדעית."
+      },
+      ar: {
+        about: "لقب هندسي معمّق في الإلكترونيات، الفيزياء، معالجة الإشارات، تصميم الرقائق (VLSI)، الاتصالات والطاقة.",
+        subjects: ["الفيزياء والكهرومغناطيسية", "الدوائر الكهربائية والإلكترونيات", "الإشارات والأنظمة", "تصميم الرقائق والأنظمة المدمجة", "الاتصالات والتحكم"],
+        duration: "4 سنوات للّقب مهندس (B.Sc.).",
+        difficulty: "مرتفعة جدًا — من أصعب التخصصات في الرياضيات والفيزياء والمختبرات.",
+        studentDay: "08:30 محاضرة إشارات وأنظمة؛ 11:30 مختبر إلكترونيات؛ 15:00 تمارين كهرومغناطيسية؛ 19:00 مشروع عتاد.",
+        careers: ["مهندس/ة تصميم رقائق وعتاد (Chip Design / VLSI)", "مهندس/ة أنظمة مدمجة (Embedded) وRF", "مهندس/ة طاقة وتحكم واتصالات"],
+        workday: "09:30 محاكاة دائرة أو شريحة؛ 12:00 فحص مخبري؛ 15:00 تنسيق مع فريق البرمجيات والعتاد؛ 17:30 توثيق.",
+        continuation: "لقب ثانٍ (M.Sc.) في هندسة الكهرباء، النانو-إلكترونيات أو الروبوتيكا.",
+        pros: ["طلب قوي في صناعة الرقائق والهايتك في إسرائيل", "أساس علمي هندسي متين ورواتب مرتفعة"],
+        cons: ["عبء ثقيل في الرياضيات والفيزياء", "دراسة مكثفة جدًا لمدة 4 سنوات"],
+        idealFor: "محبو الفيزياء والرياضيات والتقنية العميقة وبناء الأنظمة الإلكترونية.",
+        skillsToBuild: "رياضيات وفيزياء 5 وحدات، مثابرة عالية وقدرة تحليلية."
+      },
+      en: {
+        about: "An engineering degree deep in electronics, physics, signal processing, chip design (VLSI), telecom, and power systems.",
+        subjects: ["Physics & Electromagnetics", "Circuits & Electronics", "Signals, Systems & DSP", "Chip Design (VLSI) & Embedded", "Communications & Control"],
+        duration: "4 years for B.Sc. in Engineering.",
+        difficulty: "Very high — among the most math- and physics-intensive engineering tracks.",
+        studentDay: "08:30 Signals lecture; 11:30 electronics lab; 15:00 electromagnetics tutorial; 19:00 hardware project.",
+        careers: ["Chip Design / VLSI & Hardware Engineer", "Embedded Systems & RF Engineer", "Power, Control & Telecom Engineer"],
+        workday: "09:30 Circuit/RTL simulation; 12:00 lab testing; 15:00 hardware-software team sync; 17:30 verification report.",
+        continuation: "M.Sc. in Electrical Engineering, Nanoelectronics, Robotics, or Signal Processing.",
+        pros: ["High demand in Israel's semiconductor & hardware industry", "Deep scientific foundation and strong compensation"],
+        cons: ["Heavy math and physics workload", "Intensive 4-year study schedule"],
+        idealFor: "Strong physics/math students excited by hardware, electronics, and deep engineering.",
+        skillsToBuild: "5-unit math & physics, persistence, and strong analytical problem-solving."
+      }
+    },
+    medicine: {
+      he: {
+        about: "מסלול מקיף להכשרת רופאים: מדעי יסוד רפואיים, אנטומיה, פתולוגיה וסבבים קליניים במחלקות בתי החולים.",
+        subjects: ["אנטומיה ופיזיולוגיה", "ביוכימיה, מיקרוביולוגיה ואימונולוגיה", "פרמקולוגיה ופתולוגיה", "רפואה פנימית, כירורגיה וילדים", "סבבים קליניים ואתיקה רפואית"],
+        duration: "6 שנים (או 4 שנים במסלול ה־4־שנתי לבעלי תואר), + שנת סטאז׳ + התמחות.",
+        difficulty: "גבוהה מאוד — תנאי קבלה תחרותיים, היקף חומר עצום ומחויבות קלינית ארוכה.",
+        studentDay: "07:30 ביקור בוקר במחלקה בבית החולים; 11:00 הרצאה בפתולוגיה; 14:30 הדרכה קלינית ליד מיטת המטופל; 19:00 לימוד.",
+        careers: ["רופא/ה בבית חולים", "רופא/ה בקהילה / רפואת משפחה", "מחקר רפואי והוראה אקדמית (MD/PhD)"],
+        workday: "07:30 קבלת משמרת ובדיקת מטופלים; 10:30 ישיבת רופאים והחלטות טיפול; 14:00 פענוח בדיקות ומעקב; 17:30 תורנות/סיכום.",
+        continuation: "שנת סטאז׳, בחינות רישוי, התמחות של 4–6 שנים ותת-התמחות.",
+        pros: ["שליחות אנושית עמוקה והצלת חיים", "יציבות תעסוקתית גבוהה והערכה מקצועית"],
+        cons: ["מסלול ארוך מאוד (10+ שנים עד מומחיות)", "תורנויות לילה, עומס רגשי ותנאי קבלה קשים"],
+        idealFor: "בעלי חוסן נפשי, מסירות גבוהה, סקרנות מדעית ורצון אמיתי לטפל באנשים.",
+        skillsToBuild: "ציונים גבוהים, אנגלית מדעית, הכנה למבחני מו״ר/מרק״ם וחוסן רגשי."
+      },
+      ar: {
+        about: "مسار شامل لتأهيل الأطباء: العلوم الطبية الأساسية، التشريح، علم الأمراض، والتدريب السريري في أقسام المستشفيات.",
+        subjects: ["التشريح والفيزيولوجيا", "الكيمياء الحيوية والمناعة", "الأدوية وعلم الأمراض", "الطب الباطني، الجراحة والأطفال", "الجولات السريرية وأخلاقيات الطب"],
+        duration: "6 سنوات (أو 4 سنوات لمسار حملة اللقب)، + سنة ستاج + التخصص.",
+        difficulty: "مرتفعة جدًا — قبول تنافسي للغاية، مادة علمية ضخمة والتزام سريري طويل.",
+        studentDay: "07:30 جولة صباحية في القسم؛ 11:00 محاضرة باثولوجيا؛ 14:30 تدريب سريري؛ 19:00 دراسة ومراجعة.",
+        careers: ["طبيب/ة في المستشفى", "طبيب/ة عائلة أو عيادات مجتمعية", "البحث الطبي والتدريس الأكاديمي"],
+        workday: "07:30 استلام مناوبة وفحص مرضى؛ 10:30 اجتماع أطباء وخطط علاج؛ 14:00 قراءة فحوصات ومتابعة؛ 17:30 مناوبة.",
+        continuation: "سنة ستاج، امتحانات الترخيص، وتخصص طبي لمدة 4–6 سنوات.",
+        pros: ["رسالة إنسانية عميقة وإنقاذ حياة", "استقرار مهني ومكانة علمية رفيعة"],
+        cons: ["مسار طويل جدًا (10+ سنوات حتى الاختصاص)", "مناوبات ليلية، ضغط نفسي وقبول صعب"],
+        idealFor: "أصحاب الصبر والمرونة النفسية والشغف العلمي والرغبة الحقيقية في خدمة الإنسان.",
+        skillsToBuild: "معدلات عالية جدًا، إنجليزية علمية، تحضير لاختبارات القبول (מור/מרקם) وثبات نفسي."
+      },
+      en: {
+        about: "Comprehensive physician training covering foundational medical sciences, anatomy, pathology, and hospital clinical rotations.",
+        subjects: ["Anatomy & Physiology", "Biochemistry & Immunology", "Pharmacology & Pathology", "Internal Medicine, Surgery & Pediatrics", "Clinical Rotations & Ethics"],
+        duration: "6 years (or 4-year graduate track) + 1-year internship + residency.",
+        difficulty: "Very high — highly competitive admission, massive curriculum, and demanding clinical hours.",
+        studentDay: "07:30 Morning hospital rounds; 11:00 pathology lecture; 14:30 bedside clinical training; 19:00 study.",
+        careers: ["Hospital Physician / Specialist", "Community / Family Physician", "Medical Research & Academic Medicine"],
+        workday: "07:30 Patient rounds; 10:30 clinical team case review; 14:00 diagnostics & treatment updates; 17:30 shifts.",
+        continuation: "Internship year, licensing exams, and 4–6 year medical residency.",
+        pros: ["Deep human impact and life-saving work", "High career stability and professional respect"],
+        cons: ["Very long training path (10+ years to specialist)", "Night shifts, emotional intensity, and steep cutoffs"],
+        idealFor: "Resilient, deeply dedicated learners with scientific curiosity and compassion.",
+        skillsToBuild: "Top academic grades, scientific English, MOR/MIRKAM prep, and emotional stamina."
+      }
+    },
+    social: {
+      he: {
+        about: "תואר טיפולי-חברתי המשלב תיאוריה בפסיכולוגיה וסוציולוגיה עם הכשרה מעשית מודרכת בליווי פרטים, משפחות וקהילות.",
+        subjects: ["שיטות התערבות פרטניות וקבוצתיות", "מדיניות רווחה וזכויות חברתיות", "פסיכופתולוגיה והתפתחות האדם", "אתיקה מקצועית וטיפול משפחתי", "הכשרה מעשית מודרכת בשטח"],
+        duration: "3 שנים לתואר ראשון (B.S.W.) המקנה רישום בפנקס העובדים הסוציאליים.",
+        difficulty: "בינונית — עומס רגשי ומעשי של ימי הכשרה בשטח לצד לימודים אקדמיים.",
+        studentDay: "09:00 יום הכשרה מעשית במחלקת רווחה/מרפאה; 14:00 הדרכה קבוצתית; 16:30 הרצאה במדיניות חברתית.",
+        careers: ["עו״ס במחלקות רווחה עירוניות", "עו״ס בבתי חולים, קופות חולים ובריאות הנפש", "ליווי נוער, קשישים ועמותות חברתיות"],
+        workday: "09:00 שיחת ליווי עם משפחה; 11:30 ועדה רב-מקצועית; 14:00 כתיבת דוח והפניה למיצוי זכויות; 16:00 הדרכה.",
+        continuation: "תואר שני בעבודה סוציאלית (קלינית/טיפולית), פסיכותרפיה או ניהול ארגונים חברתיים.",
+        pros: ["הסמכה מקצועית ישירה כבר בתואר ראשון", "עבודה משמעותית עם שליחות חברתית אמיתית"],
+        cons: ["שחיקה רגשית ועומס תיקים", "שכר התחלתי מתון במגזר הציבורי (משתפר עם תואר שני והתמחות)"],
+        idealFor: "אנשים בעלי אמפתיה, סבלנות, חוסן רגשי ורצון לשנות מציאות חברתית.",
+        skillsToBuild: "הקשבה פעילה, התנדבות קהילתית, גבולות רגשיים ויכולת כתיבה וניסוח."
+      },
+      ar: {
+        about: "لقب علاجي-اجتماعي يجمع بين علم النفس والاجتماع والتدريب الميداني الموجّه لمرافقة الأفراد والعائلات والمجتمعات.",
+        subjects: ["أساليب التدخل الفردي والجماعي", "سياسات الرفاه والحقوق الاجتماعية", "علم النفس المرضي والنمو البشري", "الأخلاقيات المهنية والعلاج الأسري", "التدريب الميداني الموجّه"],
+        duration: "3 سنوات للّقب الأول (B.S.W.) مع إمكانية التسجيل في سجل العاملين الاجتماعيين.",
+        difficulty: "متوسطة — تتضمن أيام تدريب ميداني عملية وضغطًا عاطفيًا إلى جانب الدراسة.",
+        studentDay: "09:00 يوم تدريب ميداني في مكتب رفاه/عيادة؛ 14:00 إشراف جماعي؛ 16:30 محاضرة سياسات اجتماعية.",
+        careers: ["عامل/ة اجتماعي/ة في أقسام الرفاه بالبلديات", "عامل/ة اجتماعي/ة في المستشفيات وصناديق المرضى", "مرافقة الشبيبة، المسنين والجمعيات"],
+        workday: "09:00 جلسة دعم مع عائلة؛ 11:30 لجنة مهنية متعددة التخصصات؛ 14:00 تقرير وتوجيه حقوق؛ 16:00 إشراف.",
+        continuation: "لقب ثانٍ في العمل الاجتماعي العلاجي، العلاج النفسي أو إدارة المؤسسات الاجتماعية.",
+        pros: ["تأهيل مهني مباشر من اللقب الأول", "عمل إنساني هادف وأثر اجتماعي ملموس"],
+        cons: ["إرهاق عاطفي وكثرة ملفات", "راتب ابتدائي معتدل في القطاع العام"],
+        idealFor: "أصحاب التعاطف والصبر والصلابة النفسية والرغبة في دعم المجتمع.",
+        skillsToBuild: "الإصغاء الفعّال، التطوع المجتمعي، وضع حدود نفسية ومهارات التوثيق."
+      },
+      en: {
+        about: "A human-centered degree combining psychology, social policy, and supervised fieldwork supporting individuals and families.",
+        subjects: ["Individual & Group Intervention", "Social Policy & Welfare Rights", "Psychopathology & Human Development", "Professional Ethics & Family Care", "Supervised Field Practicum"],
+        duration: "3 years for B.S.W. leading to licensed social worker registration.",
+        difficulty: "Moderate — combines academic study with hands-on fieldwork and emotional responsibility.",
+        studentDay: "09:00 Fieldwork placement at welfare/health center; 14:00 group supervision; 16:30 social policy seminar.",
+        careers: ["Municipal Social Worker", "Hospital / HMO / Mental Health Social Worker", "Youth, Elderly & NGO Support Coordinator"],
+        workday: "09:00 Family support session; 11:30 multidisciplinary case meeting; 14:00 documentation & rights advocacy; 16:00 supervision.",
+        continuation: "M.S.W. (Clinical track), psychotherapy training, or social service management.",
+        pros: ["Direct professional license from B.S.W.", "Deeply meaningful, community-impact work"],
+        cons: ["Emotional fatigue and heavy caseloads", "Modest starting public-sector pay (improves with M.S.W.)"],
+        idealFor: "Empathetic, patient communicators with emotional resilience and a drive to help others.",
+        skillsToBuild: "Active listening, community volunteering, emotional boundaries, and clear case writing."
+      }
     }
   };
 
@@ -761,6 +1025,186 @@
         dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
         url: "https://admissions.haifa.ac.il/"
+      }
+    ],
+    law: [
+      {
+        id: "tau_law", region: "center", type: "university", funded: true,
+        name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        program: { he: "תואר ראשון במשפטים (LL.B.)", ar: "لقب أول في الحقوق (LL.B.)", en: "LL.B. in Law" },
+        duration: { he: "3.5 שנים", ar: "3.5 سنوات", en: "3.5 years" },
+        admission: { he: "סכם ~675+, פסיכומטרי ובגרות גבוהים.", ar: "سخم ~675+، بسيخومتري وبجروت عاليان.", en: "Composite cutoff ~675+, high Psychometric & Bagrut." },
+        psychoBagrut: { he: "סכם ~675+", ar: "سخم ~675+", en: "Composite ~675+" },
+        languageReq: { he: "רמת אנגלית ועברית (יע״ל) לפי תקנון האוניברסיטה.", ar: "متطلبات الإنجليزية والعبرية (يعيل) حسب الجامعة.", en: "English & Hebrew/YAEL per university rules." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע, הצטיינות ופר״ח.", ar: "منح مساعدة، تفوّق وبيرح.", en: "Need/merit grants & Perach." },
+        dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن طلابي.", en: "Campus dorms available." },
+        url: "https://law.tau.ac.il/"
+      },
+      {
+        id: "huji_law", region: "jerusalem", type: "university", funded: true,
+        name: { he: "האוניברסיטה העברית בירושלים", ar: "الجامعة العبرية في القدس", en: "Hebrew University of Jerusalem" },
+        city: { he: "ירושלים", ar: "القدس", en: "Jerusalem" },
+        program: { he: "תואר ראשון במשפטים (LL.B.)", ar: "لقب أول في الحقوق (LL.B.)", en: "LL.B. in Law" },
+        duration: { he: "3.5 שנים", ar: "3.5 سنوات", en: "3.5 years" },
+        admission: { he: "בדיקת סיכויי קבלה במחשבון האוניברסיטה (שקלול בגרות ופסיכומטרי).", ar: "فحص فرص القبول في حاسبة الجامعة (بجروت + بسيخومتري).", en: "Check eligibility via HUJI admissions calculator." },
+        psychoBagrut: { he: "שקלול בגרות + פסיכומטרי תחרותי", ar: "بجروت + بسيخومتري تنافسي", en: "Competitive Bagrut + Psychometric" },
+        languageReq: { he: "אנגלית ויע״ל בהתאם לתקנון.", ar: "إنجليزية وיעيل حسب الأنظمة.", en: "English & YAEL requirements." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Merit & need scholarships." },
+        dorms: { he: "יש מעונות הר הצופים.", ar: "يتوفر سكن جبل المشارف.", en: "Mt. Scopus dorms available." },
+        url: "https://law.huji.ac.il/"
+      }
+    ],
+    acct: [
+      {
+        id: "tau_acct", region: "center", type: "university", funded: true,
+        name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        program: { he: "חשבונאות (דו-חוגי, B.A.)", ar: "محاسبة (ثنائي المسار B.A.)", en: "B.A. in Accounting (Dual-Major)" },
+        duration: { he: "3 שנים + שנת השלמה", ar: "3 سنوات + سنة إكمال", en: "3 years + completion year" },
+        admission: { he: "סכם ~660+ וציון כמותי חזק בפסיכומטרי.", ar: "سخم ~660+ وعلامة كميّة قوية في البسيخومتري.", en: "Composite ~660+ & strong quantitative score." },
+        psychoBagrut: { he: "סכם ~660+", ar: "سخم ~660+", en: "Composite ~660+" },
+        languageReq: { he: "אנגלית ועברית (יע״ל).", ar: "إنجليزية وعبرية (يعيل).", en: "English & YAEL." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה (שנת השלמה בתעריף נפרד).", ar: "مموّل — ~12,203 ₪/سنة (سنة الإكمال بتسعيرة منفصلة).", en: "Publicly funded ~₪12,203/yr (completion year separate)." },
+        scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Need & merit grants." },
+        dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
+        url: "https://en-coller.tau.ac.il/"
+      },
+      {
+        id: "bgu_acct", region: "south", type: "university", funded: true,
+        name: { he: "אוניברסיטת בן-גוריון בנגב", ar: "جامعة بن غوريون في النقب", en: "Ben-Gurion University" },
+        city: { he: "באר שבע", ar: "بئر السبع", en: "Beer Sheva" },
+        program: { he: "כלכלה וחשבונאות (B.A.)", ar: "اقتصاد ومحاسبة (B.A.)", en: "Economics & Accounting" },
+        duration: { he: "3.5 שנים + שנת השלמה", ar: "3.5 سنوات + سنة إكمال", en: "3.5 yrs + completion year" },
+        admission: { he: "סכם כמותי/ניהול לפי מחשבון בן-גוריון.", ar: "سخم كمي/إدارة حسب حاسبة بن غوريون.", en: "Quantitative composite per BGU calculator." },
+        psychoBagrut: { he: "סכם ~650+", ar: "سخم ~650+", en: "Composite ~650+" },
+        languageReq: { he: "אנגלית ועברית (יע״ל).", ar: "إنجليزية وعبرية (يعيل).", en: "English & YAEL." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        scholarships: { he: "מלגות דיקנאט ונגב.", ar: "منح عمادة والنقب.", en: "Dean & Negev grants." },
+        dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
+        url: "https://in.bgu.ac.il/"
+      }
+    ],
+    industrial: [
+      {
+        id: "technion_ie", region: "north", type: "university", funded: true,
+        name: { he: "הטכניון — מכון טכנולוגי לישראל", ar: "التخنيون — معهد إسرائيل للتكنولوجيا", en: "Technion" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "הנדסת תעשייה וניהול (B.Sc.)", ar: "الهندسة الصناعية والإدارة (B.Sc.)", en: "B.Sc. Industrial Engineering & Management" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "סכם טכניון ~86+, מתמטיקה ופיזיקה/מדעי הטבע ברמה גבוהה.", ar: "سخم تخنيون ~86+، رياضيات وفيزياء بمستوى عالٍ.", en: "Technion composite ~86+, strong math & physics." },
+        psychoBagrut: { he: "סכם טכניון ~86+", ar: "سخم تخنيون ~86+", en: "Technion score ~86+" },
+        languageReq: { he: "אנגלית ויע״ל לפי תקנון הטכניון.", ar: "إنجليزية وיעيل حسب التخنيون.", en: "English & YAEL." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        scholarships: { he: "מלגות מצוינות וסיוע.", ar: "منح تفوّق ومساعدة.", en: "Merit & need grants." },
+        dorms: { he: "מעונות נרחבים בקמפוס.", ar: "سكن واسع في الحرم.", en: "Extensive campus dorms." },
+        url: "https://admissions.technion.ac.il/"
+      },
+      {
+        id: "braude_ie", region: "north", type: "college", funded: true,
+        name: { he: "המכללה האקדמית להנדסה בראודה", ar: "كلية براوده للهندسة", en: "Braude College of Engineering" },
+        city: { he: "כרמיאל", ar: "كرميئيل", en: "Karmiel" },
+        program: { he: "הנדסת תעשייה וניהול (B.Sc.)", ar: "الهندسة الصناعية والإدارة (B.Sc.)", en: "B.Sc. Industrial Engineering" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "פסיכומטרי ~580+ ומתמטיקה 4–5 יח״ל (או מכינה).", ar: "بسيخومتري ~580+ ورياضيات 4–5 وحدات (أو سنة تحضيرية).", en: "Psychometric ~580+ & 4–5u math (or prep)." },
+        psychoBagrut: { he: "פסיכומטרי ~580+", ar: "بسيخومتري ~580+", en: "Psychometric ~580+" },
+        languageReq: { he: "אנגלית ועברית (יע״ל).", ar: "إنجليزية وعبرية.", en: "English & YAEL." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        scholarships: { he: "מלגות פריפריה וסיוע.", ar: "منح الضواحي ومساعدة.", en: "Periphery & need grants." },
+        dorms: { he: "יש מעונות סטודנטים.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
+        url: "https://www.braude.ac.il/"
+      }
+    ],
+    electrical: [
+      {
+        id: "technion_ee", region: "north", type: "university", funded: true,
+        name: { he: "הטכניון — מכון טכנולוגי לישראל", ar: "التخنيون", en: "Technion" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "הנדסת חשמל ומחשבים (B.Sc.)", ar: "هندسة الكهرباء والحاسوب (B.Sc.)", en: "B.Sc. Electrical & Computer Engineering" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "סכם טכניון ~89+, מתמטיקה ופיזיקה 5 יח״ל.", ar: "سخم تخنيون ~89+، رياضيات وفيزياء 5 وحدات.", en: "Technion composite ~89+, 5u math & physics." },
+        psychoBagrut: { he: "סכם טכניון ~89+", ar: "سخم ~89+", en: "Composite ~89+" },
+        languageReq: { he: "אנגלית ויע״ל.", ar: "إنجليزية وיעيل.", en: "English & YAEL." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        scholarships: { he: "מלגות הצטיינות וסיוע.", ar: "منح تفوق ومساعدة.", en: "Merit & need grants." },
+        dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
+        url: "https://ece.technion.ac.il/"
+      },
+      {
+        id: "bgu_ee", region: "south", type: "university", funded: true,
+        name: { he: "אוניברסיטת בן-גוריון בנגב", ar: "جامعة بن غوريون", en: "Ben-Gurion University" },
+        city: { he: "באר שבע", ar: "بئر السبع", en: "Beer Sheva" },
+        program: { he: "הנדסת חשמל ומחשבים (B.Sc.)", ar: "هندسة الكهرباء والحاسوب (B.Sc.)", en: "B.Sc. Electrical & Computer Engineering" },
+        duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
+        admission: { he: "סכם הנדסה כמותי גבוה + פיזיקה 5 יח״ל (או סיווג).", ar: "سخم هندسي كمي عالٍ + فيزياء 5 وحدات.", en: "High quantitative score + 5u physics." },
+        psychoBagrut: { he: "סכם הנדסה ~530+ (בסולם אב״ג)", ar: "سخم هندسة حسب بن غوريون", en: "BGU engineering cutoff" },
+        languageReq: { he: "אנגלית ויע״ל.", ar: "إنجليزية وיעيل.", en: "English & YAEL." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        scholarships: { he: "מלגות נגב וסיוע.", ar: "منح النقب ومساعدة.", en: "Negev & need grants." },
+        dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
+        url: "https://in.bgu.ac.il/"
+      }
+    ],
+    medicine: [
+      {
+        id: "huji_med", region: "jerusalem", type: "university", funded: true,
+        name: { he: "האוניברסיטה העברית והדסה", ar: "الجامعة العبرية وهداسا", en: "Hebrew University & Hadassah" },
+        city: { he: "ירושלים", ar: "القدس", en: "Jerusalem" },
+        program: { he: "רפואה (M.D. — מסלול 6 שנתי)", ar: "الطب البشري (M.D. — 6 سنوات)", en: "M.D. Medicine (6-year)" },
+        duration: { he: "6 שנים + שנת סטאז׳", ar: "6 سنوات + سنة ستاج", en: "6 years + internship" },
+        admission: { he: "בגרות ופסיכומטרי גבוהים מאוד (לרוב 720+) + מרק״ם.", ar: "بجروت وبسيخومتري مرتفعان جدًا (عادةً 720+) + ميركم.", en: "Very high Bagrut & Psychometric (720+) + MIRKAM." },
+        psychoBagrut: { he: "פסיכומטרי ~720+ ומרק״ם", ar: "بسيخومتري ~720+ وميركم", en: "Psychometric ~720+ & MIRKAM" },
+        languageReq: { he: "עברית (יע״ל גבוה) ואנגלית.", ar: "عبرية (يعيل مرتفع) وإنجليزية.", en: "High Hebrew YAEL & English." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה בשנים הקדם-קליניות (תעריף תואר שני/גבוה בשנים הקליניות).", ar: "مموّل — ~12,203 ₪/سنة في السنوات الأولى.", en: "Publicly funded (~₪12,203/yr pre-clinical)." },
+        scholarships: { he: "מלגות מצוינות וסיוע.", ar: "منح تفوّق ومساعدة.", en: "Merit & need grants." },
+        dorms: { he: "מעונות עין כרם.", ar: "سكن عين كارم.", en: "Ein Kerem dorms." },
+        url: "https://medicine.ekmd.huji.ac.il/"
+      },
+      {
+        id: "tau_med", region: "center", type: "university", funded: true,
+        name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
+        city: { he: "תל אביב-יافו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        program: { he: "רפואה (M.D.)", ar: "الطب البشري (M.D.)", en: "M.D. Medicine" },
+        duration: { he: "6 שנים + שנת סטאז׳", ar: "6 سنوات + سنة ستاج", en: "6 years + internship" },
+        admission: { he: "סכם רפואה גבוה מאוד + מבחן מו״ר.", ar: "سخم طب مرتفع جدًا + اختبار مور.", en: "Top medical composite + MOR assessment." },
+        psychoBagrut: { he: "פסיכומטרי ~725+ ומו״ר", ar: "بسيخومتري ~725+ ومور", en: "Psychometric ~725+ & MOR" },
+        languageReq: { he: "עברית ואנגלית ברמה גבוהה.", ar: "عبرية وإنجليزية بمستوى عالٍ.", en: "High Hebrew & English." },
+        tuition: { he: "מתוקצב — בסיס אוניברסיטאי.", ar: "مموّل — قسط جامعي أساسي.", en: "Publicly funded base." },
+        scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Need & merit grants." },
+        dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
+        url: "https://med.tau.ac.il/"
+      }
+    ],
+    social: [
+      {
+        id: "haifa_sw", region: "north", type: "university", funded: true,
+        name: { he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa" },
+        city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
+        program: { he: "עבודה סוציאלית (B.S.W.)", ar: "العمل الاجتماعي (B.S.W.)", en: "B.S.W. Social Work" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "סכם ~610+, ראיון התאמה/קו״ח בהתאם לשנתון.", ar: "سخم ~610+، ومقابلة/سيرة ذاتية حسب السنة.", en: "Composite ~610+ & suitability review." },
+        psychoBagrut: { he: "סכם ~610+", ar: "سخم ~610+", en: "Composite ~610+" },
+        languageReq: { he: "יע״ל 120+ ואנגלית.", ar: "يعيل 120+ وإنجليزية.", en: "YAEL 120+ & English." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        scholarships: { he: "מלגות דיקנאט ופר״ח.", ar: "منح عمادة وبيرح.", en: "Dean & Perach grants." },
+        dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
+        url: "https://sw.haifa.ac.il/"
+      },
+      {
+        id: "huji_sw", region: "jerusalem", type: "university", funded: true,
+        name: { he: "האוניברסיטה העברית", ar: "الجامعة العبرية", en: "Hebrew University" },
+        city: { he: "ירושלים", ar: "القدس", en: "Jerusalem" },
+        program: { he: "עבודה סוציאלית (B.S.W.)", ar: "العمل الاجتماعي (B.S.W.)", en: "B.S.W. Social Work" },
+        duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
+        admission: { he: "שקלול בגרות + פסיכומטרי לפי מחשבון האוניברסיטה.", ar: "معدل بجروت + بسيخومتري حسب حاسبة الجامعة.", en: "Bagrut + Psychometric per HUJI calculator." },
+        psychoBagrut: { he: "סכם בינוני-גבוה", ar: "سخم متوسط-مرتفع", en: "Moderate-high composite" },
+        languageReq: { he: "יע״ל 120+ ואנגלית.", ar: "يعيل 120+ وإنجليزية.", en: "YAEL 120+ & English." },
+        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        scholarships: { he: "מלגות סיוע ופר״ח.", ar: "منح مساعدة وبيرح.", en: "Need & Perach grants." },
+        dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
+        url: "https://sw.huji.ac.il/"
       }
     ]
   };
