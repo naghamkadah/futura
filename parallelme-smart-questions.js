@@ -499,14 +499,11 @@
     vidBtn.textContent = "🎬 וידאו 3D";
     vidBtn.onclick = () => {
       ensureSampleSelection();
-      try {
-        const p = window.parent;
-        if (p && p !== window && typeof p.openAiVideoForField === "function" && typeof p.getFieldData === "function") {
-          const name = activeMajor?.name?.he || "מדעי המחשב";
-          p.openAiVideoForField(name, p.getFieldData(name));
-          return;
-        }
-      } catch (_) {}
+      const name = activeMajor?.name?.[language] || activeMajor?.name?.he || "מדעי המחשב";
+      if (typeof window.openAiVideoForField === "function") {
+        window.openAiVideoForField(name, window.getFieldData ? window.getFieldData(name) : {});
+        return;
+      }
       if (typeof go === "function") go("simulation");
       if (typeof renderAll === "function") renderAll();
     };
