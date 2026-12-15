@@ -517,6 +517,14 @@
       if (typeof window.pmExportPdfReport === "function") window.pmExportPdfReport();
     };
     bar.appendChild(pdfBtn);
+    const b2bBtn = document.createElement("button");
+    b2bBtn.type = "button";
+    b2bBtn.className = "mini active";
+    b2bBtn.textContent = "📊 B2B Analytics";
+    b2bBtn.onclick = () => {
+      if (typeof window.pmOpenB2bDashboard === "function") window.pmOpenB2bDashboard();
+    };
+    bar.appendChild(b2bBtn);
     const exitBtn = document.createElement("button");
     exitBtn.type = "button";
     exitBtn.className = "mini";
