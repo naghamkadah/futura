@@ -1,517 +1,63 @@
 <!DOCTYPE html>
-<!-- ParallelMe AI deployment refresh 2026-12-14 -->
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
-  <link rel="stylesheet" href="styles.css?v=13" />
-<link rel="stylesheet" href="intro.css?v=2" />
-<link rel="stylesheet" href="smart-future.css?v=1">
-<script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
-  var hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
-  var internal = ["questions", "summary", "recommendations", "doors", "explore", "compare", "simulation"];
-  var screen = (params.get("screen") || params.get("step") || "").toLowerCase();
-  var skip = params.get("skipIntro") === "1" ||
-    Boolean(params.get("major")) ||
-    internal.indexOf(screen) !== -1 ||
-    internal.indexOf(hash) !== -1 ||
-    Boolean(sessionStorage.getItem("parallelme_campus_return"));
-  window.__pmSkipIntro = skip;
-  document.documentElement.classList.add(skip ? "pm-cinematic-active" : "intro-is-visible");
-})();
-</script>
+  <title>ParallelMe AI — יועץ AI אישי לבחירה בין תחומי לימוד</title>
+  <link rel="stylesheet" href="intro.css?v=2" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      var internal = ["questions", "summary", "recommendations", "doors", "explore", "compare", "simulation"];
+      var screen = (params.get("screen") || params.get("step") || "").toLowerCase();
+      var replay = params.get("replayIntro") === "1";
+      var skip = !replay && (
+        params.get("skipIntro") === "1" ||
+        params.get("admin") === "1" ||
+        Boolean(params.get("major")) ||
+        internal.indexOf(screen) !== -1 ||
+        internal.indexOf(hash) !== -1 ||
+        Boolean(sessionStorage.getItem("parallelme_campus_return"))
+      );
+      if (skip) {
+        window.location.replace("parallelme-journey.html" + window.location.search + window.location.hash);
+      } else {
+        document.documentElement.classList.add("intro-is-visible");
+      }
+    })();
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: #061b18;
+      color: #e9f8ef;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="top-utility-row">
-      <button type="button" id="ai-settings-btn" class="ai-btn" hidden>
-        <span>🤖</span>
-        <span data-i18n="aiBtnLabel">חיבור Gemini AI</span>
-        <span id="ai-status-dot" class="status-dot"></span>
-      </button>
-      <button type="button" id="open-settings-btn" class="settings-btn">
-        <span>⚙️</span>
-        <span data-i18n="settingsBtn">הגדרות</span>
-      </button>
-    </div>
-
-   
-<style>
-  .campus-link-area {
-    text-align: center;
-    margin: 18px 0;
-  }
-  .campus-main-link {
-    display: inline-block;
-    padding: 14px 28px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #123b32, #245849);
-    color: #f5d393;
-    font-weight: 700;
-    text-decoration: none;
-    border: 1px solid #d3aa63;
-    box-shadow: 0 6px 20px #123b3222;
-  }
-  .campus-main-link:hover {
-    transform: translateY(-2px);
-  }
-  .campus-ar, .campus-en { display: none; }
-  html[lang="ar"] .campus-he { display: none; }
-  html[lang="ar"] .campus-ar { display: inline; }
-  html[lang="en"] .campus-he { display: none; }
-  html[lang="en"] .campus-en { display: inline; }
-</style>
-
-<div class="campus-link-area">
-  <a href="campus.html" class="campus-main-link">
-    <span class="campus-he">🏛️ מדריך אוניברסיטאות ומכללות</span>
-    <span class="campus-ar">🏛️ دليل الجامعات والكليات</span>
-    <span class="campus-en">🏛️ Universities & Colleges Guide</span>
-  </a>
-</div>
-
-    <section class="hero-banner">
-      <div class="hero-overlay">
-        <span class="hero-kicker" data-i18n="heroKicker">✦ חקר מסלולי עתיד אישיים</span>
-        <h2 data-i18n="heroTitle">מגלים איך כל בחירת לימודים נראית בחיים האמיתיים</h2>
-        <p data-i18n="heroDesc">מסע קצר ומדויק של 8 שאלות, השוואה אובייקטיבית בין מכללות, והדמיה של שני עתידים אפשריים.</p>
-      </div>
-    </section>
-
-    <nav class="stepper" aria-label="שלבי התהליך">
-      <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span><span data-i18n="step1Label">היכרות</span></button>
-      <button type="button" class="step-pill" data-step="3"><span class="step-num">2</span><span data-i18n="step3Label">שני תחומים</span></button>
-      <button type="button" class="step-pill" data-step="4"><span class="step-num">3</span><span data-i18n="step4Label">השוואה וייעוץ</span></button>
-      <button type="button" class="step-pill" data-step="5"><span class="step-num">4</span><span data-i18n="step5Label">שני עתידים</span></button>
-    </nav>
-
-    <main class="card-container">
-      <!-- STEP 1: Gradual Onboarding -->
-      <section id="step-1" class="step-panel active">
-        <div class="panel-header">
-          <span class="tag" data-i18n="step1Tag">שלב 1 מתוך 5</span>
-          <h2 data-i18n="step1Title">היכרות קצרה איתך</h2>
-          <p class="muted" data-i18n="step1Desc">שאלה אחת בכל פעם. אפשר לדלג על שאלות לא הכרחיות או להשתמש בקלט קולי בדפדפנים תומכים.</p>
-        </div>
-
-        <div class="progress-track">
-          <div id="question-progress" class="progress-fill" style="width: 12.5%;"></div>
-        </div>
-
-        <div class="exploration-stage">
-          <div class="question-box">
-            <div id="question-counter" class="question-counter">1 / 8</div>
-            <h3 id="question-text"></h3>
-            <div id="quick-chips" class="choice-grid"></div>
-            <div class="input-row">
-              <textarea id="question-input" rows="2" placeholder=""></textarea>
-              <button type="button" id="voice-btn" class="icon-btn" title="קלט קולי">🎙️</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="actions-row">
-          <button type="button" id="prev-q-btn" class="btn secondary" data-i18n="prevBtn">הקודם</button>
-          <div class="actions-right">
-            <button type="button" id="skip-q-btn" class="btn ghost" data-i18n="skipBtn">דלג</button>
-            <button type="button" id="next-q-btn" class="btn primary" data-i18n="nextBtn">הבא</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- STEP 3: Choose Two Fields -->
-      <section id="step-3" class="step-panel">
-        <div class="panel-header">
-          <span class="tag" data-i18n="step3Tag">שלב 3 מתוך 5</span>
-          <h2 data-i18n="step3Title">בחירה בין שני תחומי לימוד</h2>
-          <p class="muted" data-i18n="step3Desc">בחר/י זוג דוגמה מוכן או הזנ/י כל שני תחומי לימוד שברצונך להשוות.</p>
-        </div>
-
-        <div class="presets-row">
-          <button type="button" class="preset-btn" data-a="חשבונאות" data-b="פסיכולוגיה">חשבונאות ↔ פסיכולוגיה</button>
-          <button type="button" class="preset-btn" data-a="מדעי המחשב" data-b="הנדסת תעשייה וניהול">מדעי המחשב ↔ תעשייה וניהול</button>
-          <button type="button" class="preset-btn" data-a="רפואה" data-b="ביולוגיה">רפואה ↔ ביולוגיה</button>
-        </div>
-
-        <div class="versus-grid">
-          <div class="versus-card option-a">
-            <span class="versus-badge">A</span>
-            <label for="field-a" data-i18n="fieldALabel">מקצוע ראשון</label>
-            <input type="text" id="field-a" placeholder="מקצוע ראשון" />
-          </div>
-          <div class="vs-circle">VS</div>
-          <div class="versus-card option-b">
-            <span class="versus-badge">B</span>
-            <label for="field-b" data-i18n="fieldBLabel">מקצוע שני</label>
-            <input type="text" id="field-b" placeholder="מקצוע שני" />
-          </div>
-        </div>
-
-        <div class="actions-row">
-          <button type="button" id="back-to-2" class="btn secondary" data-i18n="backBtn">חזרה</button>
-          <button type="button" id="compare-btn" class="btn primary" data-i18n="compareBtn">צור השוואה מותאמת אישית</button>
-        </div>
-      </section>
-
-      <!-- STEP 4: Balanced Comparison & Advice -->
-      <section id="step-4" class="step-panel">
-        <div class="panel-header">
-          <span class="tag" data-i18n="step4Tag">שלב 4 מתוך 5</span>
-          <h2 id="compare-heading">השוואה אישית וייעוץ מאוזן</h2>
-          <p class="muted" data-i18n="step4Desc">ההשוואה משלבת נתונים לימודיים לצד התאמה לפרופיל שאישרת. נתונים רשמיים כמו סף קבלה ושכר לימוד דורשים בדיקה מול מוסד הלימודים.</p>
-        </div>
-
-        <div id="profile-summary-banner" class="summary-banner"></div>
-        <div id="comparison-cards" class="comparison-grid"></div>
-
-        <div class="actions-row">
-          <button type="button" id="back-to-3" class="btn secondary" data-i18n="backBtn">חזרה</button>
-          <button type="button" id="to-futures-btn" class="btn primary" data-i18n="toFuturesBtn">צפה בהדמיית שני העתידים ←</button>
-        </div>
-      </section>
-
-      <!-- STEP 5: Two Possible Futures -->
-      <section id="step-5" class="step-panel">
-        <div class="panel-header">
-          <span class="tag" data-i18n="step5Tag">שלב 5 מתוך 5</span>
-          <h2 data-i18n="step5Title">שני עתידים אפשריים</h2>
-          <p class="muted" data-i18n="step5Desc">הדמיה חווייתית של יום בחיי סטודנט ויום בחיים המקצועיים בכל אחד משני המסלולים.</p>
-        </div>
-
-        <div class="mode-toggle" role="group">
-          <button type="button" class="toggle-btn active" data-mode="student" data-i18n="studentDayBtn">🎓 יום בחיי סטודנט</button>
-          <button type="button" class="toggle-btn" data-mode="career" data-i18n="careerDayBtn">💼 יום בחיים המקצועיים</button>
-        </div>
-
-        <div id="futures-grid" class="comparison-grid"></div>
-
-        <div class="disclaimer-box" data-i18n="disclaimerText">
-          ⚠️ <strong>גבולות המערכת ואחריות:</strong> ההמלצות והתרחישים הם אמצעים לחשיבה ולהמחשה בלבד — לא תחזית לעתיד, לא אבחון פסיכולוגי מוסמך ולא תחליף לייעוץ לימודים אנושי. ההחלטה הסופית היא שלך בלבד.
-        </div>
-
-        <div class="actions-row">
-          <button type="button" id="back-to-4" class="btn secondary" data-i18n="backBtn">חזרה להשוואה</button>
-          <button type="button" id="restart-btn" class="btn primary" data-i18n="restartBtn">התחל השוואה חדשה</button>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="settings-modal" class="modal-backdrop" hidden>
-    <div class="modal-card settings-card" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <h3 data-i18n="settingsTitle">⚙️ הגדרות</h3>
-        <button type="button" id="close-settings-modal" class="icon-btn">✕</button>
-      </div>
-
-      <div class="sub-block">
-        <h4 data-i18n="settingsLangLabel">בחירת שפה</h4>
-        <div class="lang-switcher modal-lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="he">עברית</button>
-          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
-          <button type="button" class="lang-btn" data-lang="en">English</button>
-        </div>
-      </div>
-
-      <hr class="settings-divider" />
-
-      <div class="sub-block">
-        <button type="button" id="toggle-profile-btn" class="btn secondary profile-toggle-btn">
-          <span>👤</span>
-          <span data-i18n="step2Label">פרופיל אישי</span>
-        </button>
-
-        <div id="settings-profile-section" class="settings-profile-section" hidden>
-          <p class="muted" data-i18n="step2Desc">בדוק/י וערכ/י את הפרטים שלך. התמונה והפרטים נשמרים אך ורק במכשיר שלך — אף משתמש אחר לא יכול לראות אותם.</p>
-
-          <div class="profile-avatar-row">
-            <div id="avatar-preview" class="avatar-preview">👤</div>
-            <div class="avatar-controls">
-              <label for="prof-avatar-input" class="btn secondary" data-i18n="uploadPhotoBtn">העלאת תמונה אישית</label>
-              <input type="file" id="prof-avatar-input" accept="image/*" hidden />
-              <button type="button" id="remove-avatar-btn" class="btn ghost" data-i18n="removePhotoBtn">הסר תמונה</button>
-            </div>
-          </div>
-
-          <div class="profile-grid">
-            <label class="field-card">
-              <span data-i18n="lblFirstName">שם פרטי</span>
-              <input type="text" id="prof-first-name" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblLastName">שם משפחה</span>
-              <input type="text" id="prof-last-name" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblTasks">סוג המשימות המועדף ביום-יום</span>
-              <input type="text" id="prof-tasks" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblAcademics">רקע אקדמי (מתמטיקה, אנגלית ופסיכומטרי)</span>
-              <input type="text" id="prof-academics" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblExams">סגנון למידה ומבחנים</span>
-              <input type="text" id="prof-exams" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblDuration">אורך מסלול והשקעת זמן</span>
-              <input type="text" id="prof-duration" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblGoals">העדיפות המרכזית בקריירה</span>
-              <input type="text" id="prof-goals" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblBudget">תקציב ושילוב עבודה בתואר</span>
-              <input type="text" id="prof-budget" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblLocation">אזור מגורים ונכונות לנסיעה/מעבר</span>
-              <input type="text" id="prof-location" />
-            </label>
-            <label class="field-card">
-              <span data-i18n="lblPrep">נכונות למכינה / מסלול מתוגבר</span>
-              <input type="text" id="prof-prep" />
-            </label>
-          </div>
-
-          <label class="consent-box">
-            <input type="checkbox" id="consent-check" checked />
-            <span data-i18n="consentText">אני מאשר/ת שימוש בנתונים שהזנתי לצורך ההשוואה וההדמיה (נשמר מקומית בדפדפן בלבד, וניתן לעריכה או מחיקה בכל רגע).</span>
-          </label>
-
-          <div class="actions-row">
-            <button type="button" id="clear-profile-btn" class="btn ghost" data-i18n="clearBtn">נקה נתונים</button>
-            <button type="button" id="save-profile-btn" class="btn primary" data-i18n="saveProfileBtn">שמור פרופיל אישי</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions-row">
-        <span></span>
-        <button type="button" id="done-settings-btn" class="btn primary" data-i18n="doneBtn">סיום</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="ai-modal" class="modal-backdrop" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <h3 data-i18n="aiModalTitle">🤖 חיבור Gemini AI (לכל תחום לימוד בעולם)</h3>
-        <button type="button" id="close-ai-modal" class="icon-btn">✕</button>
-      </div>
-      <p class="muted" data-i18n="aiModalDesc">הזינו מפתח Gemini API חינמי מ-Google AI Studio כדי לנתח כל שני תחומי לימוד בעולם בזמן אמת לפי 8 השאלות שלכם. המפתח נשמר בדפדפן שלכם בלבד ואינו נשלח ל-GitHub.</p>
-      <label class="field-card">
-        <span>Gemini API Key</span>
-        <input type="password" id="gemini-key-input" placeholder="AIza..." />
-      </label>
-      <div class="actions-row">
-        <button type="button" id="clear-ai-key" class="btn ghost" data-i18n="clearKeyBtn">מחק מפתח</button>
-        <button type="button" id="save-ai-key" class="btn primary" data-i18n="saveKeyBtn">שמור והפעל AI</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="video-modal" class="modal-backdrop" hidden>
-    <div class="modal-card video-modal-card" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <h3 id="video-modal-title">🎬 סרטון AI — הדמיית העתיד שלך</h3>
-        <button type="button" id="close-video-modal" class="icon-btn">✕</button>
-      </div>
-      <p id="video-status-text" class="muted"></p>
-      <div id="video-stage" class="video-stage">
-        <canvas id="ai-video-canvas" width="800" height="450"></canvas>
-        <button type="button" id="video-center-overlay" class="video-center-overlay" hidden aria-label="Play">▶</button>
-        <div class="video-player-bar" dir="ltr">
-          <button type="button" id="video-bar-play-btn" class="video-bar-btn" title="Play / Pause">⏸</button>
-          <input type="range" id="video-seek-bar" class="video-seek-bar" min="0" max="600" value="0" aria-label="Video timeline" />
-          <span id="video-time-label" class="video-time-label">1 / 6</span>
-          <button type="button" id="video-bar-voice-btn" class="video-bar-btn" title="Voice">🔊</button>
-          <button type="button" id="video-fullscreen-btn" class="video-bar-btn" title="Fullscreen">⛶</button>
-        </div>
-      </div>
-      <div id="video-caption-box" class="video-caption-box"></div>
-      <div class="actions-row video-controls">
-        <div class="actions-right">
-          <button type="button" id="video-play-btn" class="btn primary">⏯️ נגן / השהה</button>
-          <button type="button" id="video-voice-btn" class="btn secondary">🔊 קריינות</button>
-        </div>
-        <button type="button" id="video-download-btn" class="btn secondary">⬇️ הורד סרטון</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js?v=15"></script>
   <script src="intro.js?v=2"></script>
-<script>
-(function () {
-  const KEY = "parallelme_campus_return";
-  const campusLink = document.querySelector('a[href="campus.html"]');
-
-  if (campusLink) {
-    campusLink.addEventListener("click", function () {
-      saveCurrentQuestion();
-      saveProfileToStorage();
-
-      sessionStorage.setItem(KEY, JSON.stringify({
-        step: state.step,
-        question: state.qIndex,
-        language: state.lang,
-        fieldA: els.fieldA.value,
-        fieldB: els.fieldB.value,
-        careerMode: state.careerMode
-      }));
-    });
-  }
-
-  const saved = sessionStorage.getItem(KEY);
-
-  if (saved) {
-    try {
-      const previous = JSON.parse(saved);
-      if (previous && previous.step) {
-        state.qIndex = previous.question || 0;
-        state.careerMode = previous.careerMode || "student";
-        els.fieldA.value = previous.fieldA || "";
-        els.fieldB.value = previous.fieldB || "";
-        applyLanguage(previous.language || "he");
-        goToStep(previous.step);
+  <script>
+    (function () {
+      function goJourney(detail) {
+        var url = new URL("parallelme-journey.html", window.location.href);
+        var cur = new URLSearchParams(window.location.search);
+        cur.forEach(function (v, k) {
+          if (k !== "replayIntro") url.searchParams.set(k, v);
+        });
+        if (detail && detail.lang) url.searchParams.set("lang", detail.lang);
+        window.location.replace(url.toString());
       }
-    } catch (_) {}
-    document.getElementById("parallelme-intro")?.remove();
-    document.documentElement.classList.remove("intro-is-visible");
-    document.body.classList.remove("intro-is-visible");
-  }
-})();
-</script>
-<style>
-#future-doors-btn {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  z-index: 900;
-  background: #103e35;
-  color: #edcb82;
-  border: 2px solid #edcb82;
-  border-radius: 40px;
-  padding: 14px 22px;
-  cursor: pointer;
-  font-weight: bold;
-  box-shadow: 0 8px 30px #0004;
-}
-#future-portal {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: radial-gradient(circle, #22564a, #061b1b);
-  color: #fff9ea;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 25px;
-}
-#future-portal.show { display: flex; }
-.portal-pair {
-  display: flex;
-  gap: 35px;
-  margin: 35px 0;
-  width: 100%;
-  justify-content: center;
-}
-.portal-door {
-  width: min(38vw, 230px);
-  height: 290px;
-  border: 6px solid #7ee2c4;
-  border-radius: 120px 120px 12px 12px;
-  background: radial-gradient(circle, #398e84, #103e35);
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-  box-shadow: 0 0 35px #45dabb88;
-  transition: transform .4s;
-}
-.portal-door:nth-child(2) {
-  border-color: #edcb82;
-  background: radial-gradient(circle, #b58a4b, #433027);
-  box-shadow: 0 0 35px #edcb8288;
-}
-.portal-door:hover { transform: scale(1.08); }
-#portal-message {
-  font-size: 22px;
-  line-height: 1.7;
-  max-width: 600px;
-}
-.portal-close {
-  background: #edcb82;
-  border: none;
-  border-radius: 25px;
-  padding: 12px 25px;
-  cursor: pointer;
-}
-@media(max-width:600px) {
-  .portal-pair { gap: 14px; }
-  .portal-door { height: 220px; font-size: 15px; }
-}
-</style>
-
-<button id="future-doors-btn" type="button">
-  🚪 بوّابات المستقبل
-</button>
-
-<div id="future-portal">
-  <h1>✨ اختاري مستقبلك</h1>
-  <p id="portal-message">قدامك طريقين... أي واحد بتختاري؟</p>
-  <div class="portal-pair">
-    <button class="portal-door" id="portal-one"></button>
-    <button class="portal-door" id="portal-two"></button>
-  </div>
-  <button class="portal-close" id="portal-close">رجوع للموقع</button>
-</div>
-
-<script>
-(function () {
-  const portal = document.getElementById("future-portal");
-  const message = document.getElementById("portal-message");
-  const doorOne = document.getElementById("portal-one");
-  const doorTwo = document.getElementById("portal-two");
-
-  document.getElementById("future-doors-btn")
-    .addEventListener("click", function () {
-      doorOne.textContent =
-        document.getElementById("field-a").value || "المستقبل الأول";
-      doorTwo.textContent =
-        document.getElementById("field-b").value || "المستقبل الثاني";
-      message.textContent = "قدامك طريقين... أي واحد بتختاري؟";
-      portal.style.background =
-        "radial-gradient(circle, #22564a, #061b1b)";
-      portal.classList.add("show");
-    });
-
-  [doorOne, doorTwo].forEach(function (door, index) {
-    door.addEventListener("click", function () {
-      const field = door.textContent;
-      message.textContent =
-        "✨ دخلتِ عالم " + field +
-        " — تخيّلي كيف ممكن تكون حياتك بهالمسار!";
-      portal.style.background = index === 0
-        ? "radial-gradient(circle, #287b75, #061b1b)"
-        : "radial-gradient(circle, #a47738, #211525)";
-    });
-  });
-
-  document.getElementById("portal-close")
-    .addEventListener("click", function () {
-      portal.classList.remove("show");
-    });
-})();
-</script>
-<script src="smart-future.js?v=1"></script>
-<script src="parallelme-launch.js?v=2"></script>
+      window.addEventListener("parallelme:intro-closing", function (e) { goJourney(e.detail); });
+      window.addEventListener("parallelme:intro-complete", function (e) { goJourney(e.detail); });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".pmi-start, .pmi-skip")) {
+          setTimeout(function () { goJourney(); }, 180);
+        }
+      }, true);
+    })();
+  </script>
 </body>
 </html>
