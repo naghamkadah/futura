@@ -172,10 +172,12 @@
         btn = document.createElement("button");
         btn.type = "button";
         btn.className = "button primary pm-pdf-btn";
+        btn.textContent = label;
         btn.addEventListener("click", window.pmExportPdfReport);
         actions.appendChild(btn);
+      } else if (btn.textContent !== label) {
+        btn.textContent = label;
       }
-      btn.textContent = label;
     });
   }
 
