@@ -1433,6 +1433,71 @@
       weights: { people: 4, society: 4, empathy: 4, hands: 3, clinical: 3, school_env: 2, clinic: 3, meaning: 4 },
       keywords: ["עבודה סוציאלית", "רווחה", "קהילה", "סיוע", "عمل اجتماعي", "رعاية", "مجتمع", "social work", "welfare", "community"],
       workFriendly: true
+    },
+    econ: {
+      weights: { numbers: 4, econ: 4, math: 3, business: 3, formulas: 2, corp_env: 4, salary: 3, logic: 2 },
+      keywords: ["כלכלה", "בנק", "שוק ההון", "פיננסים", "اقتصاد", "بنوك", "مالية", "economics", "finance", "banking"],
+      mathImportant: true
+    },
+    infosys: {
+      weights: { tech: 4, cs_subj: 3, numbers: 3, business: 3, projects: 4, hitech: 4, corp_env: 3, salary: 3 },
+      keywords: ["מערכות מידע", "erp", "crm", "אנליסט", "نظم معلومات", "تحليل نظم", "information systems", "bi"],
+      mathImportant: true,
+      centerJobBias: true
+    },
+    sweng: {
+      weights: { tech: 4, cs_subj: 4, math: 3, logic: 4, projects: 4, hitech: 4, salary: 4, detail: 2 },
+      keywords: ["הנדסת תוכנה", "תכנות", "פיתוח", "קוד", "هندسة برمجيات", "تطوير", "software engineering", "coding"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    biotech: {
+      weights: { science: 4, bio: 4, hands: 3, clinical: 2, lab_env: 4, research: 3, tech: 2 },
+      keywords: ["ביוטכנולוגיה", "פארמה", "גנטיקה", "מעבדה", "تكنولوجيا حيوية", "أدوية", "biotech", "pharma", "genetics"],
+      gradForResearch: true
+    },
+    marketing: {
+      weights: { creative: 3, business: 4, art: 2, people: 3, visual: 3, projects: 3, studio_env: 3, corp_env: 3, growth: 4 },
+      keywords: ["שיווק", "דיגיטל", "תקשורת", "מיתוג", "פרסום", "تسويق", "إعلام", "إعلان", "marketing", "digital", "media"],
+      workFriendly: true
+    },
+    civil: {
+      weights: { math: 4, logic: 3, hands: 4, projects: 4, detail: 3, formulas: 3, salary: 3 },
+      keywords: ["הנדסה אזרחית", "בניין", "בנייה", "תשתיות", "هندسة مدنية", "بناء", "إنشاءات", "civil engineering", "construction"],
+      mathImportant: true,
+      fourYearClinical: true
+    },
+    arch: {
+      weights: { creative: 4, art: 4, visual: 4, studio: 4, studio_env: 4, projects: 3, hands: 2, detail: 2 },
+      keywords: ["אדריכלות", "עיצוב פנים", "תכנון", "معمارية", "عمارة", "تصميم داخلي", "architecture", "urban"],
+      portfolioRequired: true,
+      longPathForClinical: true
+    },
+    physio: {
+      weights: { science: 4, bio: 3, people: 4, hands: 4, clinical: 4, clinic: 4, meaning: 4, empathy: 3 },
+      keywords: ["פיזיותרפיה", "שיקום", "ספורט", "תנועה", "علاج طبيعي", "تأهيل", "physiotherapy", "rehab", "physical therapy"],
+      fourYearClinical: true
+    },
+    speech: {
+      weights: { people: 4, lang: 4, science: 3, empathy: 4, clinical: 4, clinic: 4, school_env: 3, meaning: 4 },
+      keywords: ["קלינאות תקשורת", "הפרעות בתקשורת", "שפה", "דיבור", "שמיעה", "نطق", "سمع", "تخاطب", "speech", "audiology"],
+      fourYearClinical: true
+    },
+    pharmacy: {
+      weights: { science: 4, bio: 4, detail: 4, lab_env: 3, clinic: 3, clinical: 3, salary: 3 },
+      keywords: ["רוקחות", "תרופות", "כימיה", "בית מרקחת", "صيدلة", "أدوية", "كيمياء", "pharmacy", "pharma", "chemistry"],
+      fourYearClinical: true
+    },
+    polisci: {
+      weights: { society: 4, lang: 3, research: 4, reading: 3, lead: 3, people: 2, meaning: 2 },
+      keywords: ["מדעי המדינה", "יחסים בינלאומיים", "פוליטיקה", "ממשל", "علوم سياسية", "دبلوماسية", "political", "diplomacy"],
+      workFriendly: true
+    },
+    crim: {
+      weights: { society: 4, people: 3, research: 3, empathy: 3, reading: 3, meaning: 3 },
+      keywords: ["קרימינולוגיה", "פלילי", "שיקום", "אכיפה", "علم الجريمة", "جنائي", "criminology", "forensic"],
+      workFriendly: true
     }
   };
 
