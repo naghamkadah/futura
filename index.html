@@ -3,61 +3,1038 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParallelMe AI — יועץ AI אישי לבחירה בין תחומי לימוד</title>
-  <link rel="stylesheet" href="intro.css?v=2" />
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
-      var internal = ["questions", "summary", "recommendations", "doors", "explore", "compare", "simulation"];
-      var screen = (params.get("screen") || params.get("step") || "").toLowerCase();
-      var replay = params.get("replayIntro") === "1";
-      var skip = !replay && (
-        params.get("skipIntro") === "1" ||
-        params.get("admin") === "1" ||
-        Boolean(params.get("major")) ||
-        internal.indexOf(screen) !== -1 ||
-        internal.indexOf(hash) !== -1 ||
-        Boolean(sessionStorage.getItem("parallelme_campus_return"))
-      );
-      if (skip) {
-        window.location.replace("parallelme-journey.html" + window.location.search + window.location.hash);
-      } else {
-        document.documentElement.classList.add("intro-is-visible");
-      }
-    })();
-  </script>
+  <title>ParallelMe AI — יועץ AI אישי לבחירה בין שני תחומי לימוד</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    html, body {
-      margin: 0;
-      min-height: 100vh;
-      background: #061b18;
-      color: #e9f8ef;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-ring {
+      animation: pulseRing 1.5s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
   </style>
 </head>
-<body>
-  <script src="intro.js?v=2"></script>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goToStep(0)">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          P
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-slate-900 leading-tight">ParallelMe AI</h1>
+          <p class="text-xs text-slate-500">לא רק לבחור מה ללמוד — להבין איך זה ישתלב בחיים שלך</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <select id="langSelect" onchange="changeLanguage()" class="text-xs bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none">
+          <option value="he">עברית</option>
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+        <button onclick="resetAll()" class="text-xs text-slate-500 hover:text-rose-600 font-medium px-2 py-1 rounded transition">
+          איפוס נתונים
+        </button>
+      </div>
+    </div>
+
+    <!-- Stepper Bar -->
+    <div id="stepperBar" class="hidden bg-slate-50 border-t border-slate-100 py-2.5 px-4">
+      <div class="max-w-4xl mx-auto flex items-center justify-between text-xs font-medium text-slate-500">
+        <div id="nav-step-1" class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-200 text-slate-700 font-bold">1</span>
+          <span>היכרות</span>
+        </div>
+        <div class="h-px bg-slate-200 flex-1 mx-2"></div>
+        <div id="nav-step-2" class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-200 text-slate-700 font-bold">2</span>
+          <span>אישור פרופיל</span>
+        </div>
+        <div class="h-px bg-slate-200 flex-1 mx-2"></div>
+        <div id="nav-step-3" class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-200 text-slate-700 font-bold">3</span>
+          <span>בחירת תחומים</span>
+        </div>
+        <div class="h-px bg-slate-200 flex-1 mx-2"></div>
+        <div id="nav-step-4" class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center bg-slate-200 text-slate-700 font-bold">4-5</span>
+          <span>השוואה ושני עתידים</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+
+    <!-- STEP 0: WELCOME & CONSENT -->
+    <section id="step-0" class="fade-in max-w-3xl mx-auto text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-100">
+        <span>✨</span>
+        <span>אב-טיפוס אינטראקטיבי | קורס יישומי בינה מלאכותית</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+        מתלבטים בין שני תחומי לימוד?<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-l from-indigo-600 to-violet-600">
+          בואו לראות איך כל בחירה תיראה בחיים שלכם
+        </span>
+      </h2>
+
+      <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        ParallelMe AI מנתח את תחומי העניין, החוזקות והאילוצים האישיים שלכם, משווה בין שני מסלולים אקדמיים, וממחיש שני תרחישי עתיד אפשריים — כסטודנטים ובחיים המקצועיים.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button onclick="startOnboarding()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+          <span>התחלת היכרות קצרה</span>
+          <span>←</span>
+        </button>
+
+        <button onclick="loadDemoProfile()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-indigo-700 border border-indigo-200 font-semibold transition flex items-center justify-center gap-2">
+          <span>⚡</span>
+          <span>טען דוגמה מוכנה (חשבונאות מול פסיכולוגיה)</span>
+        </button>
+      </div>
+
+      <!-- Transparency & Boundaries Box -->
+      <div class="glass-card rounded-2xl p-5 text-right max-w-2xl mx-auto mt-8 border-r-4 border-r-amber-400">
+        <div class="flex items-start gap-3">
+          <span class="text-xl">🛡️</span>
+          <div class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+            <p class="font-bold text-slate-800">שקיפות, פרטיות וגבולות המערכת:</p>
+            <p>
+              <strong>ParallelMe AI</strong> הוא כלי עזר לחשיבה ולהמחשה בלבד — ואינו מהווה אבחון פסיכולוגי מוסמך, ייעוץ לימודים אנושי או הבטחה לקבלה ללימודים ולתעסוקה.
+            </p>
+            <p>
+              המערכת משתמשת אך ורק בנתונים שתאשרו בכרטיסייה האישית, ללא המצאת עובדות, ותוכלו לערוך או למחוק את המידע בכל רגע.
+            </p>
+            <label class="flex items-center gap-2 pt-1 cursor-pointer select-none">
+              <input type="checkbox" id="consentCheck" checked class="w-4 h-4 accent-indigo-600 rounded">
+              <span class="text-slate-800 font-medium">אני מבין/ה ומסכים/ה לעיבוד הנתונים לצורך ההשוואה וההדמיה.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: GRADUAL ONBOARDING -->
+    <section id="step-1" class="hidden fade-in max-w-2xl mx-auto">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+            שלב 1 מתוך 5 • היכרות קצרה
+          </span>
+          <span id="qCounter" class="text-xs font-semibold text-slate-500">שאלה 1 מתוך 5</span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div id="qProgress" class="bg-indigo-600 h-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 id="qTitle" class="text-xl sm:text-2xl font-bold text-slate-900"></h3>
+          <p id="qSubtitle" class="text-sm text-slate-500"></p>
+        </div>
+
+        <!-- Quick Suggestion Chips -->
+        <div id="qChips" class="flex flex-wrap gap-2"></div>
+
+        <!-- Input Box + Voice Simulation -->
+        <div class="relative">
+          <textarea id="qInput" rows="3" placeholder="כתבו כאן בחופשיות או לחצו על המיקרופון להקלטה..."
+            class="w-full rounded-xl border border-slate-300 p-3.5 pl-12 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none"></textarea>
+          <button id="micBtn" onclick="toggleVoiceSim()" title="הקלטה קולית (הדמיה)"
+            class="absolute left-3 bottom-3 w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 flex items-center justify-center transition">
+            🎙️
+          </button>
+        </div>
+        <p id="voiceStatus" class="hidden text-xs text-rose-600 font-medium">● מקליט קול... מדמה תמלול תשובה לשדה הטקסט</p>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button onclick="prevQuestion()" id="prevQBtn" class="px-4 py-2 text-sm text-slate-500 hover:text-slate-800 font-medium">
+            → חזרה
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button onclick="skipQuestion()" id="skipQBtn" class="px-4 py-2 text-sm text-slate-500 hover:text-slate-700 font-medium">
+              דילוג על שאלה
+            </button>
+            <button onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+              המשך ←
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: PROFILE CONFIRMATION CARD -->
+    <section id="step-2" class="hidden fade-in max-w-2xl mx-auto">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+              שלב 2 מתוך 5 • אישור פרופיל אישי
+            </span>
+            <h3 class="text-2xl font-bold text-slate-900 mt-2">הכרטיסייה האישית שלך</h3>
+          </div>
+          <span class="text-2xl">🪪</span>
+        </div>
+
+        <p class="text-sm text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <strong>עיקרון השקיפות:</strong> ריכזנו כאן אך ורק את הפרטים שמסרת. המערכת אינה מניחה הנחות או ממציאה עובדות. באפשרותך לערוך כל שדה לפני שנמשיך להשוואה.
+        </p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">תחומי עניין ומה מושך אותך</label>
+            <input id="prof-interests" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">חוזקות ויכולות בולטות</label>
+            <input id="prof-strengths" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">סגנון למידה מועדף</label>
+            <input id="prof-style" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">מטרות תעסוקתיות ואישיות</label>
+            <input id="prof-goals" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">אילוצים רלוונטיים (תקציב, זמן, שילוב עבודה)</label>
+            <input id="prof-constraints" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="goToStep(1)" class="px-4 py-2 text-sm text-slate-500 hover:text-slate-800 font-medium">
+            → חזרה לשאלות
+          </button>
+          <button onclick="confirmProfile()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+            ✓ מאשר/ת את הפרופיל — המשך לבחירת תחומים
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: CHOOSE TWO FIELDS OF STUDY -->
+    <section id="step-3" class="hidden fade-in max-w-3xl mx-auto">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+            שלב 3 מתוך 5 • הגדרת ההתלבטות
+          </span>
+          <h3 class="text-2xl font-bold text-slate-900 mt-2">בין אילו שני תחומי לימוד ההתלבטות שלך?</h3>
+          <p class="text-sm text-slate-500 mt-1">הזינו שני מסלולים מוגדרים או בחרו מתוך ההתלבטויות הנפוצות להדגמה.</p>
+        </div>
+
+        <!-- Preset Pairs -->
+        <div class="space-y-2">
+          <span class="text-xs font-semibold text-slate-500">התלבטויות נפוצות (לחיצה למילוי אוטומטי):</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setFields('חשבונאות', 'פסיכולוגיה')" class="px-3.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200 transition">
+              חשבונאות ⚖️ פסיכולוגיה
+            </button>
+            <button onclick="setFields('מדעי המחשב', 'הנדסת תעשייה וניהול')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              מדעי המחשב ⚖️ הנדסת תעשייה וניהול
+            </button>
+            <button onclick="setFields('כלכלה וניהול', 'משפטים')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              כלכלה וניהול ⚖️ משפטים
+            </button>
+          </div>
+        </div>
+
+        <!-- Two Input Boxes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2">
+            <label class="block text-xs font-bold text-blue-800">אפשרות א' (מסלול ראשון)</label>
+            <input id="fieldAInput" type="text" placeholder="לדוגמה: חשבונאות"
+              class="w-full rounded-lg border border-blue-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-200 space-y-2">
+            <label class="block text-xs font-bold text-purple-800">אפשרות ב' (מסלול שני)</label>
+            <input id="fieldBInput" type="text" placeholder="לדוגמה: פסיכולוגיה"
+              class="w-full rounded-lg border border-purple-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="goToStep(2)" class="px-4 py-2 text-sm text-slate-500 hover:text-slate-800 font-medium">
+            → חזרה לפרופיל
+          </button>
+          <button onclick="runComparison()" class="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-200 transition">
+            הפק השוואה אישית והדמיית עתידים ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 & 5: COMPARISON, ADVISORY & TWO POSSIBLE FUTURES -->
+    <section id="step-4" class="hidden fade-in space-y-6">
+
+      <!-- Top Summary Banner -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+            שלבים 4 ו-5 • ניתוח אישי והמחשת עתיד
+          </span>
+          <h2 id="comparisonHeader" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5"></h2>
+          <p id="profileBadgeText" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="goToStep(3)" class="self-start sm:self-center text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3.5 py-2 rounded-lg transition">
+          ✎ שינוי תחומי לימוד
+        </button>
+      </div>
+
+      <!-- View Tabs -->
+      <div class="flex bg-slate-200/70 p-1 rounded-xl max-w-xl mx-auto">
+        <button id="tab-analysis" onclick="switchResultTab('analysis')" class="flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition">
+          📊 שלב 4: השוואה וייעוץ אישי
+        </button>
+        <button id="tab-futures" onclick="switchResultTab('futures')" class="flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+          🎬 שלב 5: שני עתידים אפשריים
+        </button>
+        <button id="tab-decision" onclick="switchResultTab('decision')" class="flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+          🧭 החלטה עצמאית
+        </button>
+      </div>
+
+      <!-- TAB 1: PERSONALIZED ADVISORY & COMPARISON (STEP 4) -->
+      <div id="view-analysis" class="space-y-6">
+
+        <!-- Personalized Fit Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Field A Card -->
+          <div class="glass-card rounded-2xl p-6 border-t-4 border-t-blue-600 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="titleA" class="text-xl font-extrabold text-blue-900"></h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">מסלול א'</span>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-emerald-700 uppercase">יתרונות בהתאמה לפרופיל שלך</h4>
+              <ul id="prosA" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside"></ul>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-rose-700 uppercase">קשיים ואתגרים שכדאי להביא בחשבון</h4>
+              <ul id="consA" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside"></ul>
+            </div>
+
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-1">
+              <h4 class="text-xs font-bold text-amber-800">❓ שאלות שכדאי לבדוק לפני החלטה:</h4>
+              <ul id="questionsA" class="text-xs text-amber-900 space-y-1 list-disc list-inside"></ul>
+            </div>
+          </div>
+
+          <!-- Field B Card -->
+          <div class="glass-card rounded-2xl p-6 border-t-4 border-t-purple-600 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="titleB" class="text-xl font-extrabold text-purple-900"></h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-50 text-purple-700">מסלול ב'</span>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-emerald-700 uppercase">יתרונות בהתאמה לפרופיל שלך</h4>
+              <ul id="prosB" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside"></ul>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-rose-700 uppercase">קשיים ואתגרים שכדאי להביא בחשבון</h4>
+              <ul id="consB" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside"></ul>
+            </div>
+
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-1">
+              <h4 class="text-xs font-bold text-amber-800">❓ שאלות שכדאי לבדוק לפני החלטה:</h4>
+              <ul id="questionsB" class="text-xs text-amber-900 space-y-1 list-disc list-inside"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Objective Comparison Table -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <h4 class="font-bold text-slate-800 text-sm">השוואה אקדמית ותעסוקתית (נתונים מבוססי מקורות רשמיים)</h4>
+            <span class="text-[11px] text-slate-500">* נתוני שכר ותנאי קבלה משתנים בין מוסדות ודורשים אימות</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-slate-50/50 text-xs text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-5 font-bold">פרמטר</th>
+                  <th id="thA" class="py-3 px-5 font-bold text-blue-800"></th>
+                  <th id="thB" class="py-3 px-5 font-bold text-purple-800"></th>
+                </tr>
+              </thead>
+              <tbody id="comparisonTableBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="text-center pt-2">
+          <button onclick="switchResultTab('futures')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition">
+            מעבר לשלב 5: חוויית שני עתידים אפשריים 🎬 ←
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: TWO POSSIBLE FUTURES SIMULATION (STEP 5) -->
+      <div id="view-futures" class="hidden space-y-6">
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-indigo-900">
+            <strong>הדמיית עתידים (Storyboard אינטראקטיבי):</strong> להלן המחשה של שני ימים אפשריים בכל מסלול. זכרו — אלו הדמיות למחשבה בלבד ואינן חיזוי עתיד.
+          </div>
+
+          <!-- Toggle Student Day vs Professional Day -->
+          <div class="flex bg-white p-1 rounded-xl border border-indigo-200 shrink-0">
+            <button id="mode-student" onclick="setSimulationMode('student')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+              🎓 יום בחיי סטודנט/ית
+            </button>
+            <button id="mode-career" onclick="setSimulationMode('career')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              💼 יום בחיים המקצועיים
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Screen Simulation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Future A -->
+          <div class="glass-card rounded-2xl overflow-hidden border border-blue-200 flex flex-col">
+            <div id="simBannerA" class="h-44 bg-gradient-to-br from-blue-600 to-cyan-600 p-6 text-white flex flex-col justify-between relative">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">עתיד א'</span>
+                <span id="simEmojiA" class="text-3xl">📊</span>
+              </div>
+              <div>
+                <h3 id="simTitleA" class="text-xl font-extrabold"></h3>
+                <p id="simSubtitleA" class="text-xs text-blue-100 mt-0.5"></p>
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div id="simScenesA" class="space-y-3"></div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">הדמיית AI חזותית-טקסטואלית</span>
+                <button onclick="playSceneAnimation('A')" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                  <span>▶ נגן רצף יום</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Future B -->
+          <div class="glass-card rounded-2xl overflow-hidden border border-purple-200 flex flex-col">
+            <div id="simBannerB" class="h-44 bg-gradient-to-br from-purple-600 to-fuchsia-600 p-6 text-white flex flex-col justify-between relative">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">עתיד ב'</span>
+                <span id="simEmojiB" class="text-3xl">🧠</span>
+              </div>
+              <div>
+                <h3 id="simTitleB" class="text-xl font-extrabold"></h3>
+                <p id="simSubtitleB" class="text-xs text-purple-100 mt-0.5"></p>
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div id="simScenesB" class="space-y-3"></div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">הדמיית AI חזותית-טקסטואלית</span>
+                <button onclick="playSceneAnimation('B')" class="text-xs font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1">
+                  <span>▶ נגן רצף יום</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INDEPENDENT DECISION -->
+      <div id="view-decision" class="hidden max-w-2xl mx-auto">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 text-center space-y-5">
+          <span class="text-4xl">🧭</span>
+          <h3 class="text-2xl font-extrabold text-slate-900">ההחלטה נשארת בידיים שלך</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            ParallelMe AI מציג את התמונה המלאה, אך אינו מחליט במקומך. באיזה כיוון תרצה/י להעמיק כצעד הבא?
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button id="chooseBtnA" onclick="selectDirection('A')" class="p-4 rounded-xl border-2 border-blue-200 hover:border-blue-600 bg-blue-50/50 text-blue-900 font-bold text-sm transition"></button>
+            <button id="chooseBtnB" onclick="selectDirection('B')" class="p-4 rounded-xl border-2 border-purple-200 hover:border-purple-600 bg-purple-50/50 text-purple-900 font-bold text-sm transition"></button>
+          </div>
+
+          <div id="nextStepsBox" class="hidden text-right bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2 mt-4 fade-in">
+            <h4 id="chosenHeadline" class="font-bold text-emerald-900 text-sm"></h4>
+            <p class="text-xs text-emerald-800">המלצות לצעדים מעשיים להמשך בדיקה עצמאית:</p>
+            <ul class="text-xs text-emerald-900 list-disc list-inside space-y-1">
+              <li>לעיין בסילבוס הקורסים של שנה א' במוסדות הלימוד הרלוונטיים.</li>
+              <li>לשוחח עם סטודנט/ית משנה מתקדמת או בוגר/ת טרי/יה מהתחום.</li>
+              <li>להשתתף ביום פתוח או בהרצאת התנסות כדי להרגיש את האווירה מקרוב.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-400">
+    ParallelMe AI • פרויקט קורס יישומי בינה מלאכותית • כלי עזר לחשיבה והמחשה בלבד
+  </footer>
+
   <script>
-    (function () {
-      function goJourney(detail) {
-        var url = new URL("parallelme-journey.html", window.location.href);
-        var cur = new URLSearchParams(window.location.search);
-        cur.forEach(function (v, k) {
-          if (k !== "replayIntro") url.searchParams.set(k, v);
-        });
-        if (detail && detail.lang) url.searchParams.set("lang", detail.lang);
-        window.location.replace(url.toString());
+    // --- STATE ---
+    let currentStep = 0;
+    let currentQuestionIndex = 0;
+    let simMode = 'student'; // 'student' | 'career'
+    let voiceInterval = null;
+
+    const profile = {
+      interests: '',
+      strengths: '',
+      style: '',
+      goals: '',
+      constraints: ''
+    };
+
+    let fieldA = 'חשבונאות';
+    let fieldB = 'פסיכולוגיה';
+
+    const questions = [
+      {
+        key: 'interests',
+        title: 'מהם תחומי העניין המרכזיים שלך?',
+        subtitle: 'אילו נושאים, פעילויות או סוגי אינטראקציות גורמים לך לסקרנות ועניין?',
+        chips: ['עבודה עם אנשים', 'ניתוח נתונים ומספרים', 'פתרון בעיות מורכבות', 'יצירתיות וחדשנות', 'הבנת התנהגות אנושית'],
+        sampleVoice: 'אני מאוד אוהבת לעבוד עם אנשים, אבל גם נהנית לנתח נתונים ולהבין לעומק איך דברים עובדים.'
+      },
+      {
+        key: 'strengths',
+        title: 'מהן החוזקות והיכולות הבולטות שלך?',
+        subtitle: 'באילו משימות או מקצועות הרגשת שיש לך יתרון טבעי?',
+        chips: ['חשיבה אנליטית', 'הקשבה ואמפתיה', 'סדר וארגון', 'עבודה בצוות', 'למידה עצמאית'],
+        sampleVoice: 'יש לי חשיבה אנליטית טובה, סדר וארגון, וגם יכולת הקשבה גבוהה לאנשים.'
+      },
+      {
+        key: 'style',
+        title: 'איזה סגנון למידה מתאים לך יותר?',
+        subtitle: 'איך קל לך יותר ללמוד ולהיבחן לאורך התואר?',
+        chips: ['תרגול מעשי ומספרים', 'קריאת מאמרים ותיאוריות', 'פרויקטים ועבודת צוות', 'למידה מובנית וברורה'],
+        sampleVoice: 'אני מעדיפה למידה מובנית וברורה עם תרגול מעשי, אבל גם אוהבת דיונים ותיאוריות.'
+      },
+      {
+        key: 'goals',
+        title: 'מה חשוב לך בעתיד המקצועי?',
+        subtitle: 'מהם הערכים והמטרות שיגרמו לך להרגיש סיפוק בקריירה?',
+        chips: ['יציבות כלכלית ושכר גבוה', 'משמעות ועזרה לאחרים', 'אופק ניהולי ועסקי', 'גמישות ועצמאות'],
+        sampleVoice: 'חשובה לי יציבות כלכלית וביטחון תעסוקתי, לצד תחושת משמעות בעבודה.'
+      },
+      {
+        key: 'constraints',
+        title: 'האם יש אילוצים שחשוב לקחת בחשבון?',
+        subtitle: 'אפשר לדלג אם אין, או לציין מגבלות כמו תקציב, משך לימודים או צורך לעבוד תוך כדי.',
+        chips: ['מגבלת תקציב', 'צורך לשלב עבודה במהלך התואר', 'העדפה לתואר של 3 שנים', 'אין אילוצים מיוחדים'],
+        sampleVoice: 'יש לי מגבלת תקציב ולכן חשוב לי מסלול שמאפשר כניסה מהירה יחסית לשוק העבודה ללא התמחויות ארוכות ללא שכר.'
       }
-      window.addEventListener("parallelme:intro-closing", function (e) { goJourney(e.detail); });
-      window.addEventListener("parallelme:intro-complete", function (e) { goJourney(e.detail); });
-      document.addEventListener("click", function (e) {
-        if (e.target.closest(".pmi-start, .pmi-skip")) {
-          setTimeout(function () { goJourney(); }, 180);
+    ];
+
+    // Knowledge base for preset & dynamic fields
+    const presetKnowledge = {
+      'חשבונאות': {
+        emoji: '📊',
+        duration: '3.5 שנים (כולל שנת השלמה) + שנתיים התמחות ובחינות מועצה',
+        curriculum: 'חשבונאות פיננסית, ביקורת, מיסים, מימון, כלכלה ומשפט עסקי',
+        workload: 'גבוה ואינטנסיבי, דורש דיוק, עמידה בזמנים ותרגול רציף',
+        costs: 'שכר לימוד אוניברסיטאי רגיל (שנת השלמה לעיתים בתעריף שונה — דורש בדיקה במוסד)',
+        career: 'רואה חשבון, חשב/ת בחברות, יועץ/ת מס, אנליסט/ית פיננסי, מנהל/ת כספים (CFO)',
+        pros: [
+          'התאמה מצוינת לחוזקה בניתוח נתונים, סדר וחשיבה אנליטית.',
+          'מסלול ברור עם ביקוש יציב ואופק כלכלי חזק כבר בשנים הראשונות.',
+          'אפשרות להתקדם לתפקידי ניהול פיננסי ואסטרטגיה בארגונים.'
+        ],
+        cons: [
+          'הדרך לרישיון ארוכה וכוללת שנת השלמה, התמחות ובחינות מועצה מאתגרות.',
+          'העבודה השוטפת עשויה להיות טכנית ומרובת דוחות, עם פחות דגש טיפולי-אישי.'
+        ],
+        questions: [
+          'האם ארגיש סיפוק מעבודה שמתמקדת בעיקר בדוחות פיננסיים ורגולציה?',
+          'האם אוכל לעמוד כלכלית ומנטלית בשנת ההשלמה ובתקופת ההתמחות?'
+        ],
+        studentDay: [
+          { time: '09:00 • בוקר', title: 'הרצאה בחשבונאות פיננסית', desc: 'ניתוח דוחות כספיים של חברה ציבורית בכיתה עם המרצה.' },
+          { time: '13:00 • צהריים', title: 'תרגול בקבוצת לימוד', desc: 'פתרון תרגילים במיסים ובמימון בספרייה לקראת בוחן אמצע.' },
+          { time: '17:30 • ערב', title: 'עבודת סטודנט חלקית', desc: 'עבודה במשרה חלקית במשרד רואי חשבון לצבירת ניסיון ראשוני.' }
+        ],
+        careerDay: [
+          { time: '08:30 • בוקר', title: 'סקירת נתונים וישיבת צוות', desc: 'בחינת תזרים מזומנים ותקציב רבעוני עם הנהלת החברה.' },
+          { time: '12:30 • צהריים', title: 'פגישה עם לקוחות ומנהלי מחלקות', desc: 'הצגת תובנות פיננסיות והמלצות להתייעלות כלכלית.' },
+          { time: '16:30 • ערב', title: 'סגירת דוחות ותכנון קדימה', desc: 'השלמת בקרה פיננסית ויציאה הביתה בשעה מוגדרת יחסית.' }
+        ]
+      },
+      'פסיכולוגיה': {
+        emoji: '🧠',
+        duration: '3 שנים לתואר ראשון + 2-3 שנים תואר שני (חובה לטיפול) + התמחות',
+        curriculum: 'פסיכולוגיה קוגניטיבית, חברתית, התפתחותית, פסיכופתולוגיה ושיטות מחקר וסטטיסטיקה',
+        workload: 'בינוני-גבוה; הרבה קריאת מאמרים באנגלית, כתיבת עבודות וסטטיסטיקה',
+        costs: 'שכר לימוד רגיל בתואר ראשון; תואר שני והתמחות כרוכים בעלויות ובזמן ממושך',
+        career: 'פסיכולוג/ית (קליני/ת, ארגוני/ת, חינוכי/ת), משאבי אנוש (HR), מחקר חוויית משתמש (UX)',
+        pros: [
+          'חיבור ישיר לאהבה לעבודה עם אנשים, הקשבה והבנת נפש האדם.',
+          'התואר משלב גם מחקר וניתוח נתונים סטטיסטיים — כך שחוזקות אנליטיות באות לידי ביטוי.',
+          'פתיחת דלתות גם לעולמות הארגוניים, משאבי אנוש וייעוץ.'
+        ],
+        cons: [
+          'תואר ראשון בלבד אינו מאפשר לעסוק בטיפול — נדרש תואר שני תחרותי והתמחות ארוכה.',
+          'מבחינת מגבלת תקציב ויציבות כלכלית מהירה, ההחזר הכלכלי איטי יותר בהשוואה לחשבונאות.'
+        ],
+        questions: [
+          'האם אהיה פתוח/ה לכיוונים כמו פסיכולוגיה ארגונית או HR אם לא אמשיך למסלול הקליני?',
+          'כיצד אתמודד עם אי-הוודאות והתחרות בקבלה לתואר שני?'
+        ],
+        studentDay: [
+          { time: '10:00 • בוקר', title: 'סמינר בפסיכולוגיה חברתית', desc: 'דיון מעמיק במחקרים על קבלת החלטות והתנהגות אנושית.' },
+          { time: '14:00 • צהריים', title: 'מעבדה בשיטות מחקר וסטטיסטיקה', desc: 'ניתוח נתוני שאלונים במחשב ובדיקת השערות מחקר.' },
+          { time: '17:00 • ערב', title: 'התנדבות בקהילה / חונכות', desc: 'ליווי אישי במסגרת התנדבותית שצוברת ניסיון שטח משמעותי.' }
+        ],
+        careerDay: [
+          { time: '09:00 • בוקר', title: 'פגישות ייעוץ / ליווי אישי', desc: 'שיחות עומק, אבחון צרכים ובניית תהליכי התפתחות.' },
+          { time: '13:00 • צהריים', title: 'ישיבת צוות רב-מקצועית', desc: 'חשיבה משותפת עם אנשי מקצוע על מקרים מורכבים.' },
+          { time: '17:00 • ערב', title: 'סיכום מפגשים והדרכה מקצועית', desc: 'תיעוד תהליכים ולמידה מתמשכת מתוך תחושת שליחות.' }
+        ]
+      }
+    };
+
+    // --- NAVIGATION & STEPS ---
+    function goToStep(step) {
+      if (step > 0 && !document.getElementById('consentCheck').checked) {
+        alert('אנא אשרו את הסכמתכם לעיבוד הנתונים כדי להמשיך.');
+        return;
+      }
+      currentStep = step;
+      for (let i = 0; i <= 4; i++) {
+        document.getElementById(`step-${i}`).classList.add('hidden');
+      }
+      document.getElementById(`step-${step}`).classList.remove('hidden');
+
+      const stepper = document.getElementById('stepperBar');
+      if (step === 0) {
+        stepper.classList.add('hidden');
+      } else {
+        stepper.classList.remove('hidden');
+        updateStepperUI(step);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStepperUI(activeStep) {
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`nav-step-${i}`);
+        const badge = el.querySelector('span:first-child');
+        if (i < activeStep) {
+          el.className = 'flex items-center gap-1.5 text-emerald-700 font-semibold';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center bg-emerald-100 text-emerald-700 font-bold';
+          badge.innerText = '✓';
+        } else if (i === activeStep) {
+          el.className = 'flex items-center gap-1.5 text-indigo-700 font-bold';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center bg-indigo-600 text-white font-bold';
+          badge.innerText = i === 4 ? '4-5' : i;
+        } else {
+          el.className = 'flex items-center gap-1.5 text-slate-400';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center bg-slate-200 text-slate-600 font-bold';
+          badge.innerText = i === 4 ? '4-5' : i;
         }
-      }, true);
-    })();
+      }
+    }
+
+    // --- DEMO QUICK LOAD ---
+    function loadDemoProfile() {
+      profile.interests = 'אוהבת לעבוד עם אנשים, מתעניינת בהתנהגות אנושית ובכלכלה';
+      profile.strengths = 'טובה בניתוח נתונים, סדר וארגון, הקשבה גבוהה';
+      profile.style = 'למידה מובנית המשלבת תרגול מעשי ודיונים';
+      profile.goals = 'יציבות כלכלית, ביטחון תעסוקתי ותחושת משמעות';
+      profile.constraints = 'מגבלת תקציב — חשוב להשתלב בעבודה תוך זמן סביר';
+
+      fieldA = 'חשבונאות';
+      fieldB = 'פסיכולוגיה';
+
+      populateProfileForm();
+      document.getElementById('fieldAInput').value = fieldA;
+      document.getElementById('fieldBInput').value = fieldB;
+      goToStep(2);
+    }
+
+    // --- STEP 1: ONBOARDING QUESTIONS ---
+    function startOnboarding() {
+      currentQuestionIndex = 0;
+      renderQuestion();
+      goToStep(1);
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestionIndex];
+      document.getElementById('qCounter').innerText = `שאלה ${currentQuestionIndex + 1} מתוך ${questions.length}`;
+      document.getElementById('qProgress').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+      document.getElementById('qTitle').innerText = q.title;
+      document.getElementById('qSubtitle').innerText = q.subtitle;
+      document.getElementById('qInput').value = profile[q.key] || '';
+
+      const chipsContainer = document.getElementById('qChips');
+      chipsContainer.innerHTML = '';
+      q.chips.forEach(chipText => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 border border-slate-200 transition';
+        btn.innerText = `+ ${chipText}`;
+        btn.onclick = () => {
+          const input = document.getElementById('qInput');
+          input.value = input.value ? `${input.value}, ${chipText}` : chipText;
+        };
+        chipsContainer.appendChild(btn);
+      });
+
+      document.getElementById('prevQBtn').style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+      stopVoiceSim();
+    }
+
+    function nextQuestion() {
+      const q = questions[currentQuestionIndex];
+      profile[q.key] = document.getElementById('qInput').value.trim();
+
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        populateProfileForm();
+        goToStep(2);
+      }
+    }
+
+    function skipQuestion() {
+      const q = questions[currentQuestionIndex];
+      if (!profile[q.key]) {
+        profile[q.key] = 'לא צוין (דולג)';
+      }
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        populateProfileForm();
+        goToStep(2);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    function toggleVoiceSim() {
+      const btn = document.getElementById('micBtn');
+      const status = document.getElementById('voiceStatus');
+      if (voiceInterval) {
+        stopVoiceSim();
+        return;
+      }
+      btn.classList.add('bg-rose-100', 'text-rose-600', 'pulse-ring');
+      status.classList.remove('hidden');
+
+      const sample = questions[currentQuestionIndex].sampleVoice;
+      const input = document.getElementById('qInput');
+      input.value = '';
+      let idx = 0;
+      voiceInterval = setInterval(() => {
+        if (idx < sample.length) {
+          input.value += sample[idx];
+          idx++;
+        } else {
+          stopVoiceSim();
+        }
+      }, 28);
+    }
+
+    function stopVoiceSim() {
+      if (voiceInterval) {
+        clearInterval(voiceInterval);
+        voiceInterval = null;
+      }
+      const btn = document.getElementById('micBtn');
+      const status = document.getElementById('voiceStatus');
+      if (btn) btn.classList.remove('bg-rose-100', 'text-rose-600', 'pulse-ring');
+      if (status) status.classList.add('hidden');
+    }
+
+    // --- STEP 2: PROFILE CONFIRMATION ---
+    function populateProfileForm() {
+      document.getElementById('prof-interests').value = profile.interests || '';
+      document.getElementById('prof-strengths').value = profile.strengths || '';
+      document.getElementById('prof-style').value = profile.style || '';
+      document.getElementById('prof-goals').value = profile.goals || '';
+      document.getElementById('prof-constraints').value = profile.constraints || '';
+    }
+
+    function confirmProfile() {
+      profile.interests = document.getElementById('prof-interests').value.trim() || 'לא צוין';
+      profile.strengths = document.getElementById('prof-strengths').value.trim() || 'לא צוין';
+      profile.style = document.getElementById('prof-style').value.trim() || 'לא צוין';
+      profile.goals = document.getElementById('prof-goals').value.trim() || 'לא צוין';
+      profile.constraints = document.getElementById('prof-constraints').value.trim() || 'ללא אילוצים מיוחדים';
+      goToStep(3);
+    }
+
+    // --- STEP 3: FIELDS SELECTION ---
+    function setFields(a, b) {
+      document.getElementById('fieldAInput').value = a;
+      document.getElementById('fieldBInput').value = b;
+    }
+
+    function getFieldData(name) {
+      if (presetKnowledge[name]) return presetKnowledge[name];
+      // Dynamic fallback for any custom field entered by the user
+      return {
+        emoji: '🎓',
+        duration: '3 עד 4 שנים (בהתאם למוסד ולמסלול — דורש בדיקה רשמית)',
+        curriculum: `קורסי יסוד, מתודולוגיה והתמחות מעשית בתחום ${name}`,
+        workload: 'בינוני עד גבוה, משלב הרצאות, תרגולים ופרויקטים',
+        costs: 'שכר לימוד אקדמי בהתאם לסוג המוסד (אוניברסיטה / מכללה)',
+        career: `תפקידי מחקר, פיתוח, ניהול או ייעוץ בעולמות ${name}`,
+        pros: [
+          `הזדמנות לפתח מומחיות ממוקדת בתחום ${name} בהתאם לסקרנות שלך.`,
+          `שילוב בין הידע התיאורטי לבין החוזקות שציינת (${profile.strengths}).`,
+          `פתיחת אפשרויות תעסוקה מגוונות והמשך לתארים מתקדמים.`
+        ],
+        cons: [
+          `תקופת הסתגלות לעומס האקדמי ולדרישות הקדם של מסלול ${name}.`,
+          `חלק מהנתונים המעודכנים (ספי קבלה ועלויות מדויקות) דורשים אימות מול ידיעון המוסד.`
+        ],
+        questions: [
+          `אילו קורסי חובה בשנה א' בתחום ${name} הכי מעניינים או מאתגרים עבורי?`,
+          `מהם תנאי הקבלה העדכניים והאם נדרשת מכינה או ניסיון קודם?`
+        ],
+        studentDay: [
+          { time: '09:30 • בוקר', title: `הרצאת מבוא ב-${name}`, desc: 'היכרות עם מושגי היסוד והמודלים המרכזיים בתחום.' },
+          { time: '13:30 • צהריים', title: 'סדנה מעשית ועבודה בקבוצות', desc: 'יישום החומר על מקרה בוחן אמיתי יחד עם סטודנטים נוספים.' },
+          { time: '17:00 • ערב', title: 'למידה עצמאית ותכנון שבועי', desc: 'סיכום הרצאות והתאמת לוח הזמנים לאילוצים האישיים.' }
+        ],
+        careerDay: [
+          { time: '09:00 • בוקר', title: `פתיחת יום מקצועי ב-${name}`, desc: 'תעדוף משימות, פגישת צוות וקביעת יעדים ליום העבודה.' },
+          { time: '13:00 • צהריים', title: 'עבודת עומק ופתרון אתגרים', desc: 'שימוש בכלים המקצועיים שנרכשו בתואר כדי לייצר ערך.' },
+          { time: '17:00 • ערב', title: 'סיכום יום והתפתחות מקצועית', desc: 'מעקב אחר התקדמות הפרויקטים ושמירה על איזון בית-עבודה.' }
+        ]
+      };
+    }
+
+    function runComparison() {
+      const a = document.getElementById('fieldAInput').value.trim();
+      const b = document.getElementById('fieldBInput').value.trim();
+      if (!a || !b) {
+        alert('אנא הזינו שני תחומי לימוד להשוואה.');
+        return;
+      }
+      fieldA = a;
+      fieldB = b;
+
+      const dataA = getFieldData(fieldA);
+      const dataB = getFieldData(fieldB);
+
+      document.getElementById('comparisonHeader').innerText = `${fieldA}  מול  ${fieldB}`;
+      document.getElementById('profileBadgeText').innerText =
+        `מותאם לפרופיל שאישרת: חוזקות (${profile.strengths}) • מטרות (${profile.goals}) • אילוצים (${profile.constraints})`;
+
+      // Populate Tab 1 (Advisory & Table)
+      document.getElementById('titleA').innerText = `${dataA.emoji} ${fieldA}`;
+      document.getElementById('titleB').innerText = `${dataB.emoji} ${fieldB}`;
+      document.getElementById('thA').innerText = fieldA;
+      document.getElementById('thB').innerText = fieldB;
+
+      fillList('prosA', dataA.pros);
+      fillList('consA', dataA.cons);
+      fillList('questionsA', dataA.questions);
+
+      fillList('prosB', dataB.pros);
+      fillList('consB', dataB.cons);
+      fillList('questionsB', dataB.questions);
+
+      const rows = [
+        { label: 'תוכני הלימוד המרכזיים', valA: dataA.curriculum, valB: dataB.curriculum },
+        { label: 'משך הלימודים והכשרה', valA: dataA.duration, valB: dataB.duration },
+        { label: 'עומס אקדמי צפוי', valA: dataA.workload, valB: dataB.workload },
+        { label: 'עלויות ושכר לימוד', valA: dataA.costs, valB: dataB.costs },
+        { label: 'אפשרויות המשך ותעסוקה', valA: dataA.career, valB: dataB.career }
+      ];
+
+      const tbody = document.getElementById('comparisonTableBody');
+      tbody.innerHTML = '';
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3.5 px-5 font-semibold text-slate-800 bg-slate-50/40">${r.label}</td>
+          <td class="py-3.5 px-5">${r.valA}</td>
+          <td class="py-3.5 px-5">${r.valB}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Populate Decision Buttons
+      document.getElementById('chooseBtnA').innerText = `להעמיק במסלול ${fieldA} ←`;
+      document.getElementById('chooseBtnB').innerText = `להעמיק במסלול ${fieldB} ←`;
+      document.getElementById('nextStepsBox').classList.add('hidden');
+
+      renderSimulation();
+      switchResultTab('analysis');
+      goToStep(4);
+    }
+
+    function fillList(id, items) {
+      const ul = document.getElementById(id);
+      ul.innerHTML = '';
+      items.forEach(text => {
+        const li = document.createElement('li');
+        li.innerText = text;
+        ul.appendChild(li);
+      });
+    }
+
+    // --- STEP 5: SIMULATION & TABS ---
+    function switchResultTab(tabName) {
+      ['analysis', 'futures', 'decision'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = 'flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.className = 'flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition';
+    }
+
+    function setSimulationMode(mode) {
+      simMode = mode;
+      const btnStudent = document.getElementById('mode-student');
+      const btnCareer = document.getElementById('mode-career');
+
+      if (mode === 'student') {
+        btnStudent.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+        btnCareer.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnCareer.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+        btnStudent.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      }
+      renderSimulation();
+    }
+
+    function renderSimulation() {
+      const dataA = getFieldData(fieldA);
+      const dataB = getFieldData(fieldB);
+
+      const modeLabel = simMode === 'student' ? 'יום אפשרי בחיי סטודנט/ית' : 'יום אפשרי בחיים המקצועיים';
+
+      document.getElementById('simEmojiA').innerText = dataA.emoji;
+      document.getElementById('simTitleA').innerText = fieldA;
+      document.getElementById('simSubtitleA').innerText = modeLabel;
+
+      document.getElementById('simEmojiB').innerText = dataB.emoji;
+      document.getElementById('simTitleB').innerText = fieldB;
+      document.getElementById('simSubtitleB').innerText = modeLabel;
+
+      renderScenes('simScenesA', simMode === 'student' ? dataA.studentDay : dataA.careerDay, 'blue');
+      renderScenes('simScenesB', simMode === 'student' ? dataB.studentDay : dataB.careerDay, 'purple');
+    }
+
+    function renderScenes(containerId, scenes, color) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      scenes.forEach((sc, index) => {
+        const card = document.createElement('div');
+        card.id = `${containerId}-scene-${index}`;
+        card.className = `p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 transition-all duration-300`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold text-${color}-700 mb-1">
+            <span>${sc.time}</span>
+            <span>סצנה ${index + 1}/3</span>
+          </div>
+          <p class="font-bold text-sm text-slate-900">${sc.title}</p>
+          <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${sc.desc}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function playSceneAnimation(side) {
+      const containerId = side === 'A' ? 'simScenesA' : 'simScenesB';
+      const ringColor = side === 'A' ? 'ring-blue-500' : 'ring-purple-500';
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          for (let j = 0; j < 3; j++) {
+            const el = document.getElementById(`${containerId}-scene-${j}`);
+            if (el) el.classList.remove('ring-2', ringColor, 'bg-white', 'scale-[1.02]');
+          }
+          const active = document.getElementById(`${containerId}-scene-${i}`);
+          if (active) active.classList.add('ring-2', ringColor, 'bg-white', 'scale-[1.02]');
+        }, i * 1100);
+      }
+    }
+
+    function selectDirection(side) {
+      const chosen = side === 'A' ? fieldA : fieldB;
+      document.getElementById('chosenHeadline').innerText = `בחרת להעמיק בכיוון: ${chosen}`;
+      document.getElementById('nextStepsBox').classList.remove('hidden');
+    }
+
+    function changeLanguage() {
+      const lang = document.getElementById('langSelect').value;
+      if (lang === 'en') {
+        document.documentElement.dir = 'ltr';
+        alert('Prototype Note: Multi-language support (Hebrew / Arabic / English) is built into the architecture. Currently displaying Hebrew demo content.');
+      } else if (lang === 'ar') {
+        document.documentElement.dir = 'rtl';
+        alert('ملاحظة: النظام يدعم العربية والعبرية والإنجليزية. العرض الحالي باللغة العبرية.');
+      } else {
+        document.documentElement.dir = 'rtl';
+      }
+    }
+
+    function resetAll() {
+      profile.interests = '';
+      profile.strengths = '';
+      profile.style = '';
+      profile.goals = '';
+      profile.constraints = '';
+      currentQuestionIndex = 0;
+      goToStep(0);
+    }
   </script>
 </body>
 </html>
