@@ -6,11 +6,11 @@
   const DEFAULT_TENANT = "default-org";
   let brandConfig = {
     tenantId: DEFAULT_TENANT,
-    brandName: "PARALLELME AI",
+    brandName: "PARALLELME",
     institutionName: {
-      he: "ParallelMe AI — המרכז להכוונה אקדמית",
-      ar: "ParallelMe AI — مركز التوجيه الأكاديمي",
-      en: "ParallelMe AI — Academic Guidance Hub"
+      he: "ParallelMe — המרכז להכוונה אקדמית",
+      ar: "ParallelMe — مركز التوجيه الأكاديمي",
+      en: "ParallelMe — Academic Guidance Hub"
     },
     colors: { bg: "#061b18", mint: "#6be7bd", gold: "#ebc783" },
     tuitionBaseNis: 12203
@@ -475,7 +475,7 @@
               <input id="pm-wl-tenant" type="text" value="${escapeHtml(tenantId)}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
             </label>
             <label>Brand Name
-              <input id="pm-wl-brand" type="text" value="${escapeHtml(brandConfig.brandName || "PARALLELME AI")}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
+              <input id="pm-wl-brand" type="text" value="${escapeHtml(brandConfig.brandName || "PARALLELME")}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
             </label>
             <div style="display:flex;gap:8px;">
               <label style="flex:1;">Accent Mint <input id="pm-wl-mint" type="color" value="${escapeHtml((brandConfig.colors && brandConfig.colors.mint) || "#6be7bd")}" style="width:100%;height:34px;border:0;background:transparent;" /></label>
@@ -508,7 +508,7 @@
       const nextTenant = sanitizeTenant(overlay.querySelector("#pm-wl-tenant").value);
       const nextCfg = {
         tenantId: nextTenant,
-        brandName: overlay.querySelector("#pm-wl-brand").value.trim() || "PARALLELME AI",
+        brandName: overlay.querySelector("#pm-wl-brand").value.trim() || "PARALLELME",
         colors: {
           ...brandConfig.colors,
           mint: overlay.querySelector("#pm-wl-mint").value,
