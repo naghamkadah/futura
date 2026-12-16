@@ -1,10 +1,10 @@
 {
   "tenantId": "default-org",
-  "brandName": "PARALLELME AI",
+  "brandName": "PARALLELME",
   "institutionName": {
-    "he": "ParallelMe AI — המרכז להכוונה אקדמית",
-    "ar": "ParallelMe AI — مركز التوجيه الأكاديمي",
-    "en": "ParallelMe AI — Academic Guidance Hub"
+    "he": "ParallelMe — המרכז להכוונה אקדמית",
+    "ar": "ParallelMe — مركز التوجيه الأكاديمي",
+    "en": "ParallelMe — Academic Guidance Hub"
   },
   "colors": {
     "bg": "#061b18",
