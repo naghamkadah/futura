@@ -823,6 +823,13 @@
         messagingSenderId:"855895070411", appId:"1:855895070411:web:3dd2affc52ba9576e4ed4e"
       });
       auth = FA.getAuth(app); db = FS.getFirestore(app);
+      window.__pmFirebase = {
+        getDb: () => db,
+        getFS: () => FS,
+        getUser: () => accountUser,
+        getAuth: () => auth
+      };
+      try { window.dispatchEvent(new CustomEvent("parallelme:firebase-ready")); } catch {}
       let first = true;
       FA.onAuthStateChanged(auth,user => { const initial = first; first = false; void loadAccount(user,initial); }, () => {
         accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(true); paintAccount();
