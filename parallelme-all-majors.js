@@ -1209,6 +1209,201 @@
     ]
   };
 
+  // Register 12 additional high-demand Israeli majors (total 26 majors)
+  (function registerExtendedMajors() {
+    const ext = [
+      ["econ", "3 שנים", "3 سنوات", "3 years", "בינונית-גבוהה — מתמטיקה וסטטיסטיקה כלכלית.", "متوسطة-مرتفعة — رياضيات وإحصاء اقتصادي.", "Moderate-high — math & econometrics.",
+        ["מיקרו ומאקרו כלכלה", "אקונומטריקה וסטטיסטיקה", "מימון ושוק ההון"],
+        ["الاقتصاد الجزئي والكلي", "الاقتصاد القياسي والإحصاء", "التمويل وسوق المال"],
+        ["Micro & Macroeconomics", "Econometrics & Stats", "Finance & Capital Markets"],
+        ["כלכלן/ית ואנליסט/ית פיננסי/ת", "בנקאות, ביטוח ושוק ההון", "ייעוץ כלכלי ומגזר ציבורי"],
+        ["خبير/ة اقتصاد ومحلل/ة مالي/ة", "البنوك والتأمين وسوق المال", "الاستشارات الاقتصادية والقطاع العام"],
+        ["Economist & Financial Analyst", "Banking & Capital Markets", "Economic Consulting & Public Sector"],
+        { id: "tau_ec", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם ~650+", "سخم ~650+", "Composite ~650+"], url: "https://social-sciences.tau.ac.il/" },
+        { id: "haifa_ec", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~620+", "سخم ~620+", "Composite ~620+"], url: "https://admissions.haifa.ac.il/" }
+      ],
+      ["infosys", "3–3.5 שנים", "3–3.5 سنوات", "3–3.5 years", "בינונית-גבוהה — שילוב טכנולוגיה, מסדי נתונים וניהול.", "متوسطة-مرتفعة — دمج التقنية وقواعد البيانات والإدارة.", "Moderate-high — tech, databases & management.",
+        ["ניתוח ועיצוב מערכות מידע", "SQL, Python ומסדי נתונים", "BI ואבטחת מידע"],
+        ["تحليل وتصميم نظم المعلومات", "SQL وPython وقواعد البيانات", "ذكاء الأعمال وأمن المعلومات"],
+        ["Systems Analysis & Design", "SQL, Python & Databases", "BI & Cybersecurity"],
+        ["מנתח/ת מערכות מידע", "אנליסט/ית נתונים ו-BI", "מנהל/ת פרויקטים והטמעת ERP"],
+        ["محلل/ة نظم معلومات", "محلل/ة بيانات وذكاء أعمال", "مدير/ة مشاريع وتنفيذ ERP"],
+        ["Systems Analyst", "BI & Data Analyst", "ERP & Tech Project Manager"],
+        { id: "bgu_is", region: "south", type: "university", he: "אוניברסיטת בן-גוריון", ar: "جامعة بن غوريون", en: "Ben-Gurion University", city: ["באר שבע", "بئر السبع", "Beer Sheva"], adm: ["סכם כמותי/ניהול", "سخم كمي/إدارة", "Quantitative cutoff"], url: "https://in.bgu.ac.il/" },
+        { id: "yvc_is", region: "north", type: "college", he: "המכללה האקדמית עמק יזרעאל", ar: "كلية عيمق يزراعيل", en: "Max Stern Yezreel Valley College", city: ["עמק יזרעאל", "مرج ابن عامر", "Yezreel Valley"], adm: ["בגרות + פסיכומטרי ~550+", "بجروت + بسيخومتري ~550+", "Bagrut + Psych ~550+"], url: "https://www.yvc.ac.il/" }
+      ],
+      ["sweng", "4 שנים", "4 سنوات", "4 years", "גבוהה — מתמטיקה, תכנות אינטנסיבי וארכיטקטורת מערכות.", "مرتفعة — رياضيات وبرمجة مكثفة وهندسة نظم.", "High — math, intensive coding & architecture.",
+        ["אלגוריתמים ומבני נתונים", "ארכיטקטורת תוכנה וענן", "בדיקות אוטומטיות ו-DevOps"],
+        ["الخوارزميات وهياكل البيانات", "هندسة البرمجيات والسحابة", "الاختبار التلقائي وDevOps"],
+        ["Algorithms & Data Structures", "Software Architecture & Cloud", "Automated QA & DevOps"],
+        ["מהנדס/ת תוכנה Full-Stack / Backend", "מהנדס/ת DevOps וענן", "מוביל/ת צוות פיתוח"],
+        ["مهندس/ة برمجيات Full-Stack / Backend", "مهندس/ة DevOps وسحابة", "قائد/ة فريق تطوير"],
+        ["Full-Stack / Backend Engineer", "DevOps & Cloud Engineer", "Tech Lead"],
+        { id: "technion_se", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם טכניון ~88+", "سخم تخنيون ~88+", "Technion ~88+"], url: "https://admissions.technion.ac.il/" },
+        { id: "braude_se", region: "north", type: "college", he: "מכללת בראודה להנדסה", ar: "كلية براوده للهندسة", en: "Braude College", city: ["כרמיאל", "كرميئيل", "Karmiel"], adm: ["פסיכומטרי ~600+ ומתמטיקה 4–5 יח״ל", "بسيخومتري ~600+ ورياضيات 4–5 وحدات", "Psych ~600+ & 4-5u math"], url: "https://www.braude.ac.il/" }
+      ],
+      ["biotech", "3–4 שנים", "3–4 سنوات", "3–4 years", "גבוהה — ביולוגיה, כימיה ומעבדות.", "مرتفعة — أحياء وكيمياء ومختبرات.", "High — biology, chemistry & lab work.",
+        ["ביולוגיה מולקולרית והנדסה גנטית", "ביוכימיה ומיקרוביולוגיה", "תהליכי פארמה ופודטק"],
+        ["البيولوجيا الجزيئية والهندسة الوراثية", "الكيمياء الحيوية والأحياء الدقيقة", "صناعة الأدوية والغذاء"],
+        ["Molecular Biology & Genetics", "Biochemistry & Microbiology", "Pharma & Food-Tech"],
+        ["חוקר/ת מעבדה ומו״פ בפארמה", "בקרת והבטחת איכות (QA/QC)", "פיתוח ביוטכנולוגי ומזון"],
+        ["باحث/ة مختبرات وتطوير دوائي", "ضبط الجودة (QA/QC)", "تطوير تكنولوجيا حيوية وغذائية"],
+        ["Pharma R&D Scientist", "QA/QC Specialist", "Biotech & Food-Tech Developer"],
+        { id: "technion_bt", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם טכניון ~84+", "سخم تخنيون ~84+", "Technion ~84+"], url: "https://admissions.technion.ac.il/" },
+        { id: "telhai_bt", region: "north", type: "college", he: "המכללה האקדמית תל-חי", ar: "كلية تل حاي", en: "Tel-Hai College", city: ["גליל עליון", "الجليل الأعلى", "Upper Galilee"], adm: ["בגרות + פסיכומטרי ~570+", "بجروت + بسيخومتري ~570+", "Bagrut + Psych ~570+"], url: "https://www.telhai.ac.il/" }
+      ],
+      ["marketing", "3 שנים", "3 سنوات", "3 years", "בינונית — פרויקטים, כתיבה, מיתוג ואנליטיקה.", "متوسطة — مشاريع، كتابة، بناء علامات وتحليلات.", "Moderate — projects, branding & analytics.",
+        ["שיווק דיגיטלי וקמפיינים", "התנהגות צרכנים ומיתוג", "תקשורת, תוכן ו-SEO/Analytics"],
+        ["التسويق الرقمي والحملات", "سلوك المستهلك والهوية", "الإعلام والمحتوى والتحليلات"],
+        ["Digital Marketing & Campaigns", "Consumer Behavior & Branding", "Media, Content & Analytics"],
+        ["מנהל/ת שיווק דיגיטלי וקמפיינים", "אסטרטג/ית מותג ותוכן", "מנהל/ת מדיה חברתית וצמיחה"],
+        ["مدير/ة تسويق رقمي وحملات", "استراتيجي/ة علامة تجارية ومحتوى", "مدير/ة تواصل اجتماعي ونمو"],
+        ["Digital Marketing Manager", "Brand & Content Strategist", "Growth & Social Media Lead"],
+        { id: "idc_mk", region: "center", type: "university", he: "אוניברסיטת רייכמן", ar: "جامعة رايخمان", en: "Reichman University", city: ["הרצליה", "هرتسليا", "Herzliya"], adm: ["מוסד לא מתוקצב — שכ״ל פרטי", "مؤسسة خاصة — قسط خاص", "Private tuition"], url: "https://www.runi.ac.il/" },
+        { id: "sapir_mk", region: "south", type: "college", he: "המכללה האקדמית ספיר", ar: "كلية سبير", en: "Sapir Academic College", city: ["שדרות", "سديروت", "Sderot"], adm: ["בגרות מלאה וסכם ~550+", "بجروت وسخم ~550+", "Bagrut & composite ~550+"], url: "https://www.sapir.ac.il/" }
+      ],
+      ["civil", "4 שנים", "4 سنوات", "4 years", "גבוהה — פיזיקה, מכניקה, תכן מבנים ומתמטיקה.", "مرتفعة — فيزياء وميكانيكا وتصميم منشآت ورياضيات.", "High — physics, mechanics, structural design & math.",
+        ["מכניקה הנדסית וחוזק חומרים", "תכן בטון, פלדה ומבנים", "ניהול בנייה, תחבורה והידרולוגיה"],
+        ["الميكانيكا الهندسية ومقاومة المواد", "تصميم الخرسانة والفولاذ والمنشآت", "إدارة البناء والطرق والمياه"],
+        ["Engineering Mechanics", "Concrete & Steel Design", "Construction & Transport Mgmt"],
+        ["מהנדס/ת קונסטרוקציה ותכנון", "מהנדס/ת ביצוע ופיקוח באתרים", "מנהל/ת פרויקטי תשתית ובנייה"],
+        ["مهندس/ة إنشاءات وتخطيط", "مهندس/ة تنفيذ وإشراف ميداني", "مدير/ة مشاريع بنية تحتية"],
+        ["Structural Design Engineer", "Site & Execution Engineer", "Infrastructure Project Manager"],
+        { id: "technion_ce", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם טכניון ~83+", "سخم تخنيون ~83+", "Technion ~83+"], url: "https://cee.technion.ac.il/" },
+        { id: "sce_ce", region: "south", type: "college", he: "SCE המכללה האקדמית להנדסה", ar: "كلية SCE للهندسة", en: "SCE Engineering College", city: ["באר שבע / אשדוד", "بئر السبع / أشدود", "Beer Sheva / Ashdod"], adm: ["פסיכומטרי ~560+ ומתמטיקה 4–5 יח״ל", "بسيخومتري ~560+ ورياضيات 4–5 وحدات", "Psych ~560+ & 4-5u math"], url: "https://www.sce.ac.il/" }
+      ],
+      ["arch", "5 שנים", "5 سنوات", "5 years", "גבוהה מאוד — 5 שנים, סטודיו אינטנסיבי ובחינות קבלה.", "مرتفعة جدًا — 5 سنوات، ستوديو مكثف واختبار قبول.", "Very high — 5 years, intensive studio & admission exam.",
+        ["סטודיו לתכנון אדריכלי", "הנדסת בניין וחומרים", "תכנון עירוני והדמיות 3D"],
+        ["ستوديو التصميم المعماري", "هندسة البناء والمواد", "التخطيط الحضري والنمذجة ثلاثية الأبعاد"],
+        ["Architectural Design Studio", "Building Systems & Materials", "Urban Planning & 3D Modeling"],
+        ["אדריכל/ית מתכנן/ת (בכפוף לרישוי)", "מתכנן/ת ערים ונוף", "אדריכל/ית פנים ומבנים מסחריים"],
+        ["مهندس/ة معماري/ة (بعد الترخيص)", "مخطط/ة مدن ومناظر", "تصميم داخلي ومبانٍ تجارية"],
+        ["Licensed Architect", "Urban Planner", "Commercial & Interior Architect"],
+        { id: "technion_ar", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם + בחינת מיון באדריכלות", "سخم + امتحان قبول معماري", "Composite + architecture exam"], url: "https://architecture.technion.ac.il/" },
+        { id: "tau_ar", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם + תיק עבודות/מבחן כניסה", "سخم + ملف أعمال/اختبار قبول", "Composite + portfolio/exam"], url: "https://arts.tau.ac.il/" }
+      ],
+      ["physio", "4 שנים", "4 سنوات", "4 years", "גבוהה — מדעי הרפואה + 1,000+ שעות התנסות קלינית.", "مرتفعة — علوم طبية + أكثر من 1,000 ساعة تدريب سريري.", "High — medical sciences + 1,000+ clinical hours.",
+        ["אנטומיה, פיזיולוגיה וקינזיולוגיה", "שיקום אורתופדי, נוירולוגי ונשימתי", "התנסות קלינית בבתי חולים"],
+        ["التشريح والفيزيولوجيا وعلم الحركة", "التأهيل العظمي والعصبي والتنفسي", "التدريب السريري في المستشفيات"],
+        ["Anatomy & Kinesiology", "Orthopedic & Neuro Rehab", "Hospital Clinical Rotations"],
+        ["פיזיותרפיסט/ית בבתי חולים וקופות חולים", "שיקום ספורט ומרפאות פרטיות", "התפתחות הילד ושיקום גריאטרי"],
+        ["أخصائي/ة علاج طبيعي في المستشفيات والصناديق", "تأهيل رياضي وعيادات خاصة", "تطوير الطفل وتأهيل المسنين"],
+        ["Hospital / HMO Physiotherapist", "Sports Rehab Clinic", "Pediatric & Neuro Rehab"],
+        { id: "tau_pt", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם ~660+", "سخم ~660+", "Composite ~660+"], url: "https://med.tau.ac.il/" },
+        { id: "haifa_pt", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~650+", "سخم ~650+", "Composite ~650+"], url: "https://admissions.haifa.ac.il/" }
+      ],
+      ["speech", "3.5–4 שנים", "3.5–4 سنوات", "3.5–4 years", "גבוהה — שפה, אודיולוגיה, נוירולוגיה וקליניקה.", "مرتفعة — لغة، سمعيات، أعصاب وتدريب سريري.", "High — linguistics, audiology, neurology & clinic.",
+        ["התפתחות שפה ודיבור", "אודיולוגיה ומכשירי שמיעה", "התנסות קלינית מונחית"],
+        ["تطور اللغة والنطق", "السمعيات وأجهزة السمع", "تدريب سريري موجّه"],
+        ["Speech & Language Development", "Audiology & Hearing Tech", "Supervised Clinical Practicum"],
+        ["קלינאי/ת תקשורת במכוני שמיעה", "טיפול בילדים במערכת החינוך והבריאות", "שיקום דיבור ובליעה בבתי חולים"],
+        ["أخصائي/ة نطق وسمع في مراكز السمع", "علاج الأطفال في المدارس والمراكز", "تأهيل النطق والبلع في المستشفيات"],
+        ["Clinical Audiologist", "Pediatric Speech Therapist", "Hospital Speech & Swallow Rehab"],
+        { id: "tau_sp", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם ~675+", "سخم ~675+", "Composite ~675+"], url: "https://med.tau.ac.il/" },
+        { id: "haifa_sp", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~665+", "سخم ~665+", "Composite ~665+"], url: "https://admissions.haifa.ac.il/" }
+      ],
+      ["pharmacy", "4 שנים", "4 سنوات", "4 years", "גבוהה — כימיה, ביולוגיה, פרמקולוגיה וסטאז׳.", "مرتفعة — كيمياء وأحياء وأدوية وسنة تدريب.", "High — chemistry, biology, pharmacology & internship.",
+        ["כימיה אורגנית ותרופתית", "פרמקולוגיה ורוקחות קלינית", "סטאז׳ של חצי שנה ובחינת רישוי"],
+        ["الكيمياء العضوية والدوائية", "علم الأدوية والصيدلة السريرية", "تدريب نصف سنة وامتحان ترخيص"],
+        ["Organic & Medicinal Chemistry", "Clinical Pharmacology", "6-Month Internship & Licensing"],
+        ["רוקח/ת קהילתי/ת וקליני/ת", "רוקחות בבתי חולים וקופות חולים", "מו״פ ורגולציה בחברות פארמה"],
+        ["صيدلي/ة مجتمعي/ة وسريري/ة", "صيدلة المستشفيات وصناديق المرضى", "البحث والتنظيم في شركات الأدوية"],
+        ["Community / Clinical Pharmacist", "Hospital Pharmacist", "Pharma R&D & Regulatory Affairs"],
+        { id: "huji_ph", region: "jerusalem", type: "university", he: "האוניברסיטה העברית", ar: "الجامعة العبرية", en: "Hebrew University", city: ["ירושלים", "القدس", "Jerusalem"], adm: ["בגרות + פסיכומטרי ~640+ וראיון", "بجروت + بسيخومتري ~640+ ومقابلة", "Bagrut + Psych ~640+ & interview"], url: "https://pharmacy.huji.ac.il/" },
+        { id: "bgu_ph", region: "south", type: "university", he: "אוניברסיטת בן-גוריון", ar: "جامعة بن غوريون", en: "Ben-Gurion University", city: ["באר שבע", "بئر السبع", "Beer Sheva"], adm: ["סכם מדעי הבריאות + ראיון", "سخم علوم الصحة + مقابلة", "Health sciences composite + interview"], url: "https://in.bgu.ac.il/" }
+      ],
+      ["polisci", "3 שנים", "3 سنوات", "3 years", "בינונית — קריאה תיאורטית, כתיבה אקדמית ומחקר.", "متوسطة — قراءة نظرية، كتابة أكاديمية وبحث.", "Moderate — theory reading, essays & policy research.",
+        ["ממשל ופוליטיקה השוואתית", "יחסים בינלאומיים ודיפלומטיה", "מדיניות ציבורית ומחקר"],
+        ["الأنظمة والحكومات المقارنة", "العلاقات الدولية والدبلوماسية", "السياسة العامة والبحث"],
+        ["Comparative Politics", "International Relations", "Public Policy & Research"],
+        ["שירות ציבורי, משרדי ממשלה ורשויות", "תקשורת, דוברות ומכוני מחקר", "עמותות, דיפלומטיה וניהול פרויקטים"],
+        ["القطاع العام والوزارات والبلديات", "الإعلام، الناطقية ومراكز الأبحاث", "الجمعيات، الدبلوماسية وإدارة المشاريع"],
+        ["Public Sector & Municipalities", "Media & Policy Think Tanks", "NGOs, Diplomacy & Project Mgmt"],
+        { id: "huji_ps", region: "jerusalem", type: "university", he: "האוניברסיטה העברית", ar: "الجامعة العبرية", en: "Hebrew University", city: ["ירושלים", "القدس", "Jerusalem"], adm: ["שקלול בגרות ופסיכומטרי לפי מחשבון", "معدل بجروت وبسيخومتري حسب الحاسبة", "Bagrut + Psych per calculator"], url: "https://politics.huji.ac.il/" },
+        { id: "haifa_ps", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~580+", "سخم ~580+", "Composite ~580+"], url: "https://admissions.haifa.ac.il/" }
+      ],
+      ["crim", "3 שנים", "3 سنوات", "3 years", "בינונית — מדעי החברה, חוק, פסיכולוגיה ושטח.", "متوسطة — علوم اجتماعية، قانون، نفس وتطبيق.", "Moderate — social sciences, law, psych & fieldwork.",
+        ["תאוריות בקרימינולוגיה וענישה", "משפט פלילי ופסיכולוגיה משפטית", "שיקום, מניעה ואכיפה"],
+        ["نظريات الجريمة والعقاب", "القانون الجنائي وعلم النفس الشرعي", "التأهيل والوقاية وإنفاذ القانون"],
+        ["Criminological Theory", "Criminal Law & Forensic Psych", "Rehabilitation & Prevention"],
+        ["שיקום אסירים ונוער בסיכון", "תפקידי אכיפה, ביטחון וחקירות", "תואר שני בקרימינולוגיה קלינית/ייעוץ"],
+        ["تأهيل السجناء والشبيبة في خطر", "وظائف الأمن والتحقيق وإنفاذ القانون", "لقب ثانٍ في الجريمة السريرية أو الإرشاد"],
+        ["Rehabilitation & Youth Support", "Security & Investigations", "Clinical Criminology (with M.A.)"],
+        { id: "biu_cr", region: "center", type: "university", he: "אוניברסיטת בר-אילן", ar: "جامعة بار إيلان", en: "Bar-Ilan University", city: ["רמת גן", "رمات غان", "Ramat Gan"], adm: ["סכם ~590+", "سخم ~590+", "Composite ~590+"], url: "https://crim.biu.ac.il/" },
+        { id: "haifa_cr", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~590+", "سخم ~590+", "Composite ~590+"], url: "https://admissions.haifa.ac.il/" }
+      ]
+    ];
+
+    for (const row of ext) {
+      const [id, dHe, dAr, dEn, difHe, difAr, difEn, sHe, sAr, sEn, cHe, cAr, cEn, inst1, inst2] = row;
+      DATA[id] = {
+        he: {
+          about: `${sHe.join(", ")}. מסלול אקדמי מבוקש בישראל.`,
+          subjects: sHe,
+          duration: dHe,
+          difficulty: difHe,
+          studentDay: `09:00 הרצאה ב${sHe[0]}; 12:30 תרגול/סדנה ב${sHe[1]}; 16:00 עבודה עצמית וסיכומים.`,
+          careers: cHe,
+          workday: `09:00 עבודה מרכזית ב${cHe[0]}; 13:00 שיתוף פעולה עם צוות; 16:30 סיכום משימות.`,
+          continuation: "תואר שני מחקרי או יישומי, התמחויות והסמכות מקצועיות בתחום.",
+          pros: ["ביקוש ממשי בשוק העבודה בישראל", "שילוב ידע אקדמי עם כלים מעשיים"],
+          cons: ["דרישות קבלה או השקעה גבוהות בחלק מהמוסדות", "כדאי לבדוק דרישות רישוי/תואר שני לפי המסלול"],
+          idealFor: "מי שמתחבר לתחומי הליבה של המסלול ומעוניין בבסיס מקצועי יציב.",
+          skillsToBuild: "אנגלית אקדמית, חשיבה ביקורתית, משמעת עצמית ובדיקת תנאי סף מראש."
+        },
+        ar: {
+          about: `${sAr.join("، ")}. مسار أكاديمي مطلوب في إسرائيل.`,
+          subjects: sAr,
+          duration: dAr,
+          difficulty: difAr,
+          studentDay: `09:00 محاضرة في ${sAr[0]}؛ 12:30 تطبيق/مختبر في ${sAr[1]}؛ 16:00 مراجعة وتلخيص.`,
+          careers: cAr,
+          workday: `09:00 عمل أساسي في ${cAr[0]}؛ 13:00 تنسيق مع الفريق؛ 16:30 إنهاء المهام.`,
+          continuation: "لقب ثانٍ بحثي أو تطبيقي، تخصصات مهنية وشهادات اعتماد.",
+          pros: ["طلب حقيقي في سوق العمل في إسرائيل", "دمج بين المعرفة الأكاديمية والتطبيق العملي"],
+          cons: ["متطلبات قبول أو جهد دراسي مرتفع في بعض المؤسسات", "يُنصح بفحص متطلبات الترخيص أو اللقب الثاني"],
+          idealFor: "من ينجذب لمجالات التخصص الأساسية ويبحث عن مسار مهني متين.",
+          skillsToBuild: "إنجليزية أكاديمية، تفكير نقدي، انضباط ذاتي وفحص شروط القبول مسبقًا."
+        },
+        en: {
+          about: `${sEn.join(", ")}. An established, high-demand academic path in Israel.`,
+          subjects: sEn,
+          duration: dEn,
+          difficulty: difEn,
+          studentDay: `09:00 Lecture in ${sEn[0]}; 12:30 lab/tutorial in ${sEn[1]}; 16:00 independent study.`,
+          careers: cEn,
+          workday: `09:00 Core work as ${cEn[0]}; 13:00 team collaboration; 16:30 wrap-up.`,
+          continuation: "Graduate study (M.A./M.Sc.) and specialized professional certifications.",
+          pros: ["Real labor market demand in Israel", "Strong combination of theory and applied skills"],
+          cons: ["Competitive cutoffs or demanding workload at top schools", "Verify licensing or graduate requirements"],
+          idealFor: "Students drawn to the core subjects seeking a solid professional foundation.",
+          skillsToBuild: "Academic English, critical thinking, self-discipline, and early cutoff checks."
+        }
+      };
+      INSTITUTIONS_BY_MAJOR[id] = [inst1, inst2].map(inst => ({
+        id: inst.id,
+        region: inst.region,
+        type: inst.type,
+        funded: inst.id !== "idc_mk",
+        name: { he: inst.he, ar: inst.ar, en: inst.en },
+        city: { he: inst.city[0], ar: inst.city[1], en: inst.city[2] },
+        program: { he: inst.he + " — מסלול מלא", ar: inst.ar + " — مسار كامل", en: inst.en + " — Full Track" },
+        duration: { he: dHe, ar: dAr, en: dEn },
+        admission: { he: inst.adm[0], ar: inst.adm[1], en: inst.adm[2] },
+        psychoBagrut: { he: inst.adm[0], ar: inst.adm[1], en: inst.adm[2] },
+        languageReq: { he: "אנגלית ויע״ל בהתאם לתקנון המוסד.", ar: "إنجليزية ويعيل حسب أنظمة المؤسسة.", en: "English & YAEL per institution." },
+        tuition: {
+          he: inst.id === "idc_mk" ? "מוסד לא מתוקצב — שכר לימוד פרטי (לבדוק באתר המוסד)." : "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.",
+          ar: inst.id === "idc_mk" ? "مؤسسة غير ممولة — قسط خاص (يجب فحص الموقع)." : "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.",
+          en: inst.id === "idc_mk" ? "Private unsubsidized tuition (check site)." : "Publicly funded base ~₪12,203/yr."
+        },
+        scholarships: { he: "מלגות סיוע, הצטיינות ופר״ח.", ar: "منح مساعدة، تفوق وبيرح.", en: "Need/merit grants & Perach." },
+        dorms: { he: "יש לבדוק זמינות מעונות באתר המוסד.", ar: "يُفحص توفر السكن في موقع المؤسسة.", en: "Verify dorm availability online." },
+        url: inst.url
+      }));
+    }
+  })();
+
   const LABELS = {
     he: {
       heading: "מדריך מלא ומפורט לתחום",
