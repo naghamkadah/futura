@@ -11,7 +11,7 @@
     modal.innerHTML = `
       <div class="pm-video-card" role="dialog" aria-modal="true">
         <div class="pm-video-header">
-          <h3 id="video-modal-title">🎬 ParallelMe AI</h3>
+          <h3 id="video-modal-title">🎬 ParallelMe</h3>
           <button type="button" id="close-video-modal" class="pm-video-close" aria-label="Close">✕</button>
         </div>
         <p id="video-status-text" class="pm-video-status"></p>
