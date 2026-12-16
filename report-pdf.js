@@ -5,7 +5,7 @@
   const TXT = {
     he: {
       btn: "📄 הורד / הדפס דוח PDF",
-      title: "ParallelMe AI — דוח הכוונה אקדמית אישי",
+      title: "ParallelMe — דוח הכוונה אקדמית אישי",
       subtitle: "השוואה מותאמת אישית ללימודים בישראל",
       profile: "פרופיל ונתונים שהוזנו",
       psycho: "פסיכומטרי",
@@ -24,7 +24,7 @@
     },
     ar: {
       btn: "📄 تصدير / طباعة تقرير PDF",
-      title: "ParallelMe AI — تقرير التوجيه الأكاديمي الشخصي",
+      title: "ParallelMe — تقرير التوجيه الأكاديمي الشخصي",
       subtitle: "مقارنة مخصّصة للدراسة الجامعية في إسرائيل",
       profile: "الملف الشخصي والمعطيات المدخلة",
       psycho: "البسيخومتري",
@@ -43,7 +43,7 @@
     },
     en: {
       btn: "📄 Export / Print PDF Report",
-      title: "ParallelMe AI — Personal Academic Guidance Report",
+      title: "ParallelMe — Personal Academic Guidance Report",
       subtitle: "Personalized Study & Career Comparison (Israel)",
       profile: "Student Profile & Inputs",
       psycho: "Psychometric",
