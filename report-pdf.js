@@ -172,7 +172,7 @@
       if (!btn) {
         btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "button primary pm-pdf-btn";
+        btn.className = "button pm-pdf-btn";
         btn.textContent = label;
         btn.addEventListener("click", window.pmExportPdfReport);
         actions.appendChild(btn);
