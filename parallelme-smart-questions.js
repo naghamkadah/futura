@@ -472,7 +472,10 @@
   function isGuestUnlocked() {
     try {
       if (sessionStorage.getItem("parallelme_guest_unlocked") === "1") return true;
-      if (new URLSearchParams(window.location.search).get("guest") === "1") return true;
+      if (new URLSearchParams(window.location.search).get("guest") === "1") {
+        sessionStorage.setItem("parallelme_guest_unlocked", "1");
+        return true;
+      }
     } catch (_) {}
     return false;
   }
@@ -671,12 +674,22 @@
     const authed = signed || accountState === "loadError";
     const guest = accountState === "guest";
     const unlocked = signed || isAdminMode() || isGuestUnlocked();
-    n.heading.textContent = guest ? AT(accountMode === "signup" ? "signup" : "login") : AT("account");
+    if (unlocked && !signed && accountOpen === true && !n.form.dataset.userOpened) {
+      accountOpen = false;
+    }
+    n.heading.textContent = unlocked && guest
+      ? (language === "ar" ? "وضع الضيف" : language === "en" ? "Guest Mode" : "מצב אורח")
+      : guest ? AT(accountMode === "signup" ? "signup" : "login") : AT("account");
     document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked);
+    const guestActiveText = language === "ar"
+      ? "تصفح حر — يتم حفظ تقدمك على هذا الجهاز"
+      : language === "en"
+        ? "Browsing as guest — progress saved on this device"
+        : "גלישה כאורח — ההתקדמות נשמרת במכשיר זה";
     n.status.textContent = accountState === "loading" ? AT("loading") :
       accountState === "loadError" ? AT("loadError") : accountState === "offline" ? AT("offline") :
       signed ? (AT("connected") + " " + (accountName || accountUser.email || "") + " · " + AT(syncState)) :
-      (localFailed ? AT("localError") : AT("guest"));
+      (localFailed ? AT("localError") : (unlocked ? guestActiveText : AT("guest")));
     n.status.setAttribute("role","status");
     n.toggle.textContent = accountOpen ? AT("close") : AT("login") + " / " + AT("signup");
     n.toggle.hidden = !unlocked || signed;
@@ -684,6 +697,22 @@
     n.save.hidden = !signed; n.save.textContent = AT("save");
     n.retry.hidden = !["loadError","offline"].includes(accountState); n.retry.textContent = AT("retry");
     n.form.hidden = !guest || (unlocked && !accountOpen);
+    const guestBtn = document.getElementById("pm-guest-continue-btn");
+    if (guestBtn) {
+      guestBtn.textContent = language === "ar"
+        ? "👤 المتابعة كضيف"
+        : language === "en"
+          ? "👤 Continue as Guest"
+          : "👤 המשך כאורח";
+    }
+    const adminBtn = document.getElementById("pm-admin-login-btn");
+    if (adminBtn) {
+      adminBtn.textContent = language === "ar"
+        ? "🛠️ دخول كمديرة"
+        : language === "en"
+          ? "🛠️ Admin Login"
+          : "🛠️ כניסה כמנהלת";
+    }
     n.login.textContent = AT("login"); n.signup.textContent = AT("signup");
     n.login.setAttribute("aria-pressed",String(accountMode==="login"));
     n.signup.setAttribute("aria-pressed",String(accountMode==="signup"));
@@ -714,7 +743,7 @@
       #pm-account [hidden] {display:none!important}
       #pm-account .pm-account-row {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
       #pm-account .pm-account-title {font-weight:800;color:#f2d79a}
-      #pm-account .pm-account-status {flex:1;font-size:13px;overflow-wrap:anywhere}
+      #pm-account .pm-account-status {flex:1 1 200px;min-width:0;font-size:13px;overflow-wrap:break-word;line-height:1.45}
       #pm-account button {border:1px solid #ddc78a99;border-radius:11px;background:#174f40;color:#f5e1b6;padding:9px 13px;font:inherit;cursor:pointer}
       #pm-account button[aria-pressed="true"] {background:#daca94;color:#123e32}
       #pm-account button:disabled {opacity:.6;cursor:wait}
@@ -764,7 +793,7 @@
       heading:"heading",status:"status",toggle:"toggle",logout:"logout",save:"save",retry:"retry",form:"form",login:"login",signup:"signup",nameWrap:"name-wrap",name:"name",nameLabel:"name-label",emailLabel:"email-label",email:"email",passLabel:"pass-label",password:"password",copyWrap:"copy-wrap",copy:"copy",copyLabel:"copy-label",submit:"submit",forgot:"forgot",privacy:"privacy",msg:"msg"
     }).map(([key,id])=>[key,find(id)]));
     const n = accountNodes;
-    n.toggle.onclick = () => { accountOpen = !accountOpen; accountMessage = ""; paintAccount(); if (accountOpen) n.email.focus(); else n.password.value = ""; };
+    n.toggle.onclick = () => { accountOpen = !accountOpen; n.form.dataset.userOpened = accountOpen ? "1" : ""; accountMessage = ""; paintAccount(); if (accountOpen) n.email.focus(); else n.password.value = ""; };
     n.login.onclick = () => { accountMode = "login"; accountMessage = ""; paintAccount(); };
     n.signup.onclick = () => { accountMode = "signup"; accountMessage = ""; paintAccount(); };
     n.form.onsubmit = async e => {
