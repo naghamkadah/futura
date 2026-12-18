@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParallelMe for Institutions — פתרון B2B להכוונה אקדמית</title>
+  <style>
+    :root { --bg:#061b18; --card:#0a2722; --mint:#6be7bd; --gold:#ebc783; --text:#ecfdf5; --muted:#99f6e4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(circle at top,#0d352e 0%,var(--bg) 60%); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1080px; margin:0 auto; padding:24px 18px 60px; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:18px; border-bottom:1px solid rgba(107,231,189,0.16); }
+    .logo { font-weight:900; letter-spacing:1px; color:var(--gold); font-size:1.1rem; }
+    .lang-row { display:flex; gap:8px; }
+    .btn { padding:9px 16px; border-radius:999px; border:1px solid rgba(107,231,189,0.35); background:rgba(107,231,189,0.12); color:var(--mint); font-weight:700; cursor:pointer; text-decoration:none; font-size:0.9rem; display:inline-flex; align-items:center; gap:6px; }
+    .btn.primary { background:var(--mint); color:#04241e; border-color:var(--mint); }
+    .btn.gold { background:rgba(235,199,131,0.16); color:var(--gold); border-color:rgba(235,199,131,0.55); }
+    .hero { padding:42px 0 28px; text-align:center; }
+    .eyebrow { display:inline-block; padding:5px 14px; border-radius:999px; border:1px solid rgba(235,199,131,0.45); color:var(--gold); font-size:0.82rem; font-weight:700; margin-bottom:14px; }
+    h1 { margin:0 0 12px; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.2; }
+    .hero p { max-width:720px; margin:0 auto 22px; color:var(--muted); font-size:1.05rem; }
+    .cta-row { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-top:34px; }
+    .card { background:var(--card); border:1px solid rgba(107,231,189,0.2); border-radius:18px; padding:20px; }
+    .card h3 { margin:0 0 8px; color:var(--gold); font-size:1.05rem; }
+    .card p { margin:0; font-size:0.9rem; color:#d1fae5; }
+    .demo-box { margin-top:34px; background:linear-gradient(135deg,rgba(107,231,189,0.12),rgba(235,199,131,0.08)); border:1px solid rgba(235,199,131,0.3); border-radius:20px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; align-items:center; }
+    input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(107,231,189,0.3); background:#041612; color:#fff; font-size:0.92rem; margin-bottom:10px; }
+    footer { margin-top:40px; padding-top:18px; border-top:1px solid rgba(107,231,189,0.14); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:0.85rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">✦ PARALLELME · B2B</div>
+      <div class="lang-row">
+        <button type="button" class="btn" onclick="setB2bLang('he')">עברית</button>
+        <button type="button" class="btn" onclick="setB2bLang('ar')">العربية</button>
+        <button type="button" class="btn" onclick="setB2bLang('en')">English</button>
+        <a class="btn gold" href="parallelme-journey.html?skipIntro=1">🚀 <span data-k="openApp">לפלטפורמת הסטודנטים</span></a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" data-k="eyebrow">פתרון ממותג לבתי ספר, מכללות ומרכזי צעירים</div>
+      <h1 data-k="h1">הפכו את ההתלבטות האקדמית של התלמידים שלכם להחלטה ברורה</h1>
+      <p data-k="sub">פלטפורמה תלת-לשונית (עברית, ערבית, אנגלית) עם 26 תחומי לימוד בישראל, מחשבון סיכויי קבלה ומלגות, דוח PDF אישי, הדמיית וידאו 3D ולוח ניהול מבודד לכל מוסד.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="parallelme-journey.html?skipIntro=1&org=demo-college" data-k="tryStudent">✨ התנסות כסטודנט (Demo)</a>
+        <a class="btn gold" href="parallelme-journey.html?skipIntro=1&admin=1&org=demo-college" data-k="tryAdmin">📊 כניסה ללוח מנהל מוסד</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 data-k="f1t">🏫 בידוד מלא לכל מוסד (Multi-Tenant)</h3>
+        <p data-k="f1d">כל בית ספר או מכללה מקבלים קישור ייחודי (?org=your-school) וקוד ניהול פרטי. המנהל רואה אך ורק את הנתונים והפניות של תלמידיו.</p>
+      </div>
+      <div class="card">
+        <h3 data-k="f2t">🎯 מחשבון קבלה ומלגות ישראלי</h3>
+        <p data-k="f2d">חישוב התאמה אינדיקטיבי לפי בגרות ופסיכומטרי + סימולציית מלגות (פר"ח, ממדים ללימודים, סיוע סוציו-אקונומי והצטיינות).</p>
+      </div>
+      <div class="card">
+        <h3 data-k="f3t">📄 דוח PDF והדמיית קריירה 3D</h3>
+        <p data-k="f3d">כל תלמיד מקבל דוח A4 להדפסה עם ניתוח מלא והשוואת מוסדות, בנוסף לסרטון הדמיה של יום בחיי הסטודנט והמקצוע.</p>
+      </div>
+      <div class="card">
+        <h3 data-k="f4t">🎨 White-Label וייצוא CSV</h3>
+        <p data-k="f4d">התאמת שם המותג והצבעים של המוסד שלכם בלחיצת כפתור, כולל ייצוא לידים לייעוץ אקדמי ישירות ל-CSV.</p>
+      </div>
+    </section>
+
+    <section class="demo-box">
+      <div>
+        <h2 style="margin:0 0 8px;color:var(--gold);" data-k="ctaTitle">רוצים פיילוט ממותג למוסד שלכם?</h2>
+        <p style="margin:0;color:#d1fae5;font-size:0.95rem;" data-k="ctaSub">השאירו פרטים ונפתח לכם סביבת ניהול ייעודית עם לוגו, צבעים וקישור פרטי לתלמידים תוך 24 שעות.</p>
+      </div>
+      <form id="b2b-lead-form">
+        <input id="b2b-org" type="text" required placeholder="שם בית הספר / המכללה / הארגון" />
+        <input id="b2b-contact" type="text" required placeholder="שם איש קשר + טלפון או אימייל" />
+        <textarea id="b2b-notes" rows="2" placeholder="כמה תלמידים/מועמדים יש במוסד?"></textarea>
+        <button type="submit" class="btn primary" style="width:100%;justify-content:center;" data-k="submitBtn">📩 בקשו דמו והצעת מחיר</button>
+        <div id="b2b-form-msg" style="margin-top:8px;font-size:0.86rem;color:var(--mint);"></div>
+      </form>
+    </section>
+
+    <footer>
+      <span>© PARALLELME · B2B Academic Guidance Platform</span>
+      <a class="btn" href="campus.html">🏛️ Campus Guide</a>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      he: {
+        dir:"rtl", openApp:"לפלטפורמת הסטודנטים", eyebrow:"פתרון ממותג לבתי ספר, מכללות ומרכזי צעירים",
+        h1:"הפכו את ההתלבטות האקדמית של התלמידים שלכם להחלטה ברורה",
+        sub:"פלטפורמה תלת-לשונית (עברית, ערבית, אנגלית) עם 26 תחומי לימוד בישראל, מחשבון סיכויי קבלה ומלגות, דוח PDF אישי, הדמיית וידאו 3D ולוח ניהול מבודד לכל מוסד.",
+        tryStudent:"✨ התנסות כסטודנט (Demo)", tryAdmin:"📊 כניסה ללוח מנהל מוסד",
+        f1t:"🏫 בידוד מלא לכל מוסד (Multi-Tenant)", f1d:"כל בית ספר או מכללה מקבלים קישור ייחודי (?org=your-school) וקוד ניהול פרטי. המנהל רואה אך ורק את הנתונים והפניות של תלמידיו.",
+        f2t:"🎯 מחשבון קבלה ומלגות ישראלי", f2d:"חישוב התאמה אינדיקטיבי לפי בגרות ופסיכומטרי + סימולציית מלגות (פר\"ח, ממדים ללימודים, סיוע סוציו-אקונומי והצטיינות).",
+        f3t:"📄 דוח PDF והדמיית קריירה 3D", f3d:"כל תלמיד מקבל דוח A4 להדפסה עם ניתוח מלא והשוואת מוסדות, בנוסף לסרטון הדמיה של יום בחיי הסטודנט והמקצוע.",
+        f4t:"🎨 White-Label וייצוא CSV", f4d:"התאמת שם המותג והצבעים של המוסד שלכם בלחיצת כפתור, כולל ייצוא לידים לייעוץ אקדמי ישירות ל-CSV.",
+        ctaTitle:"רוצים פיילוט ממותג למוסד שלכם?", ctaSub:"השאירו פרטים ונפתח לכם סביבת ניהול ייעודית עם לוגו, צבעים וקישור פרטי לתלמידים תוך 24 שעות.",
+        submitBtn:"📩 בקשו דמו והצעת מחיר", sent:"תודה! הבקשה נשמרה."
+      },
+      ar: {
+        dir:"rtl", openApp:"منصة الطلاب", eyebrow:"حل متكامل ومخصص للمدارس، الكليات ومراكز الشباب",
+        h1:"حوِّلوا حيرة طلابكم الأكاديمية إلى قرار واضح ومدروس",
+        sub:"منصة ثلاثية اللغات (عربي، عبري، إنجليزي) تضم 26 تخصصاً في إسرائيل، حاسبة فرص القبول والمنح، تقرير PDF شخصي، فيديو محاكاة 3D ولوحة إدارة معزولة لكل مؤسسة.",
+        tryStudent:"✨ تجربة المنصة كطالب (Demo)", tryAdmin:"📊 دخول لوحة مدير المؤسسة",
+        f1t:"🏫 عزل كامل لكل مؤسسة (Multi-Tenant)", f1d:"تحصل كل مدرسة أو كلية على رابط خاص (?org=your-school) وكود إدارة خاص. يرى المدير إحصائيات وطلبات طلابه فقط.",
+        f2t:"🎯 حاسبة القبول والمنح في إسرائيل", f2d:"تقدير فرص القبول حسب البجروت والبسيخومتري مع احتساب المنح (פר\"ח، ממדים ללימודים، دعم اجتماعي وتفوق).",
+        f3t:"📄 تقرير PDF ومحاكاة 3D للمستقبل", f3d:"يحصل كل طالب على تقرير A4 جاهز للطباعة ومقارنة مؤسسات، إضافة إلى فيديو محاكاة ليوم في حياة الطالب والمهنة.",
+        f4t:"🎨 تخصيص الهوية (White-Label) وتصدير CSV", f4d:"تغيير اسم المؤسسة والألوان بضغطة زر مع تصدير قائمة طلبات الاستشارة إلى ملف CSV.",
+        ctaTitle:"هل ترغبون بنسخة تجريبية مخصصة لمؤسستكم؟", ctaSub:"اتركوا بياناتكم لنجهز لكم بيئة إدارة خاصة بشعاركم وألوانكم خلال 24 ساعة.",
+        submitBtn:"📩 اطلب عرضاً تجريبياً", sent:"شكراً! تم حفظ طلبك بنجاح."
+      },
+      en: {
+        dir:"ltr", openApp:"Student Platform", eyebrow:"White-Label B2B Solution for Schools, Colleges & Youth Hubs",
+        h1:"Turn Student Career Uncertainty Into Clear Academic Decisions",
+        sub:"Trilingual platform (HE / AR / EN) featuring 26 Israeli majors, admission & scholarship calculator, printable PDF reports, 3D future simulation, and isolated per-institution analytics.",
+        tryStudent:"✨ Try Student Demo", tryAdmin:"📊 Open Institution Admin Demo",
+        f1t:"🏫 Strict Multi-Tenant Isolation", f1d:"Each school or college gets a dedicated link (?org=your-school) and private admin code. Admins see only their own students.",
+        f2t:"🎯 Israeli Admission & Scholarship Estimator", f2d:"Indicative matching by Bagrut & Psychometric scores plus Israeli grant simulation (Perach, Mimadim, Merit, Socio-economic).",
+        f3t:"📄 Branded PDF Report & 3D Simulation", f3d:"Students receive a printable A4 decision report alongside an interactive 3D future-day preview.",
+        f4t:"🎨 White-Label & CSV Export", f4d:"Customize institution branding and colors in one click, and export student consultation leads to CSV.",
+        ctaTitle:"Want a Branded Pilot for Your Institution?", ctaSub:"Leave your details and we will set up a dedicated white-label environment within 24 hours.",
+        submitBtn:"📩 Request Demo & Pricing", sent:"Thank you! Your request has been saved."
+      }
+    };
+
+    let currentLang = "he";
+    function setB2bLang(lang) {
+      currentLang = I18N[lang] ? lang : "he";
+      const d = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = d.dir;
+      document.querySelectorAll("[data-k]").forEach((el) => {
+        const k = el.getAttribute("data-k");
+        if (d[k]) el.textContent = d[k];
+      });
+    }
+
+    document.getElementById("b2b-lead-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const org = document.getElementById("b2b-org").value.trim();
+      const contact = document.getElementById("b2b-contact").value.trim();
+      const notes = document.getElementById("b2b-notes").value.trim();
+      const key = "parallelme_b2b_sales_leads_v1";
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        arr.unshift({ org, contact, notes, createdAt: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch {}
+      document.getElementById("b2b-form-msg").textContent = I18N[currentLang].sent;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
