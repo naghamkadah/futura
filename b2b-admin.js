@@ -26,6 +26,10 @@
 
   function getTenantId() {
     try {
+      const scope = window.__pmGetAdminScope && window.__pmGetAdminScope();
+      if (scope && scope.role === "tenant" && scope.tenantId) {
+        return sanitizeTenant(scope.tenantId);
+      }
       const params = new URLSearchParams(window.location.search);
       const fromUrl = params.get("org");
       if (fromUrl) return sanitizeTenant(fromUrl);
@@ -185,6 +189,7 @@
 
   function applyBrand(cfg) {
     brandConfig = { ...brandConfig, ...cfg };
+    window.__pmBrandConfig = brandConfig;
     window.__pmTenantId = getTenantId();
     const root = document.documentElement;
     if (brandConfig.colors) {
@@ -419,6 +424,9 @@
 
     overlay.querySelector("#pm-b2b-csv").onclick = () => exportTenantCsv(tenantId, merged);
 
+    const scope = window.__pmGetAdminScope && window.__pmGetAdminScope();
+    const isTenantLocked = Boolean(scope && scope.role === "tenant" && scope.tenantId);
+
     const topMajors = Object.entries(merged.majorViews || {})
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8);
@@ -471,8 +479,8 @@
         <div style="background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;">
           <h3 style="margin:0 0 12px;font-size:1rem;color:#ebc783;">🎨 White-Label & Tenant Link</h3>
           <div style="display:grid;gap:8px;font-size:0.85rem;">
-            <label>Institution Tenant ID (for ?org= link)
-              <input id="pm-wl-tenant" type="text" value="${escapeHtml(tenantId)}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
+            <label>Institution Tenant ID ${isTenantLocked ? `<span style="color:#fde68a;">(🔒 Locked to your institution)</span>` : `(for ?org= link)`}
+              <input id="pm-wl-tenant" type="text" value="${escapeHtml(tenantId)}" ${isTenantLocked ? "disabled" : ""} style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:${isTenantLocked ? "#041411" : "#071f1b"};color:${isTenantLocked ? "#99f6e4" : "#fff"};" />
             </label>
             <label>Brand Name
               <input id="pm-wl-brand" type="text" value="${escapeHtml(brandConfig.brandName || "PARALLELME")}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
@@ -505,7 +513,9 @@
     `;
 
     overlay.querySelector("#pm-wl-save").onclick = () => {
-      const nextTenant = sanitizeTenant(overlay.querySelector("#pm-wl-tenant").value);
+      const nextTenant = isTenantLocked
+        ? tenantId
+        : sanitizeTenant(overlay.querySelector("#pm-wl-tenant").value);
       const nextCfg = {
         tenantId: nextTenant,
         brandName: overlay.querySelector("#pm-wl-brand").value.trim() || "PARALLELME",
