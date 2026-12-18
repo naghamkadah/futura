@@ -166,6 +166,9 @@
     .button:disabled { opacity: .4; cursor: not-allowed; }
     .button.outline { background: transparent; }
     .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .actions .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .pm-search-bar { width: 100%; max-width: 420px; margin: 0 auto 16px; display: block; padding: 11px 16px; border-radius: 999px; border: 1px solid #6be7bd55; background: #07221d; color: #f5fff9; font: inherit; font-size: 14px; outline: none; }
+    .pm-search-bar:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #ebc78322; }
 
     /* Questions */
     .question-box { max-width: 820px; margin: auto; }
@@ -312,6 +315,8 @@
       .panel { padding: 16px; }
       .simstage { height: 310px; }
       .top { justify-content: center; }
+      .actions { flex-direction: column; align-items: center; }
+      .actions .button { width: 100%; max-width: 340px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { animation: none !important; transition: none !important; }
@@ -338,7 +343,7 @@
 
     <!-- 1. QUESTIONS -->
     <section class="screen" id="questions">
-      <div class="eyebrow">✦ DISCOVER YOURSELF ✦</div>
+      <div class="eyebrow" data-t="eyebrowQ">✦ בואו נגלה מה מתאים לך ✦</div>
       <h2 class="title" data-t="questionTitle">בואו נכיר</h2>
       <p class="subtitle" data-t="questionSub">ענו בקצב שלכם — בחירה מרובה איפה שמתאים, טקסט אישי או קול, ונתונים אופציונליים.</p>
       <div class="panel question-box">
@@ -361,7 +366,7 @@
 
     <!-- 2. SUMMARY -->
     <section class="screen" id="summary">
-      <div class="eyebrow">✦ YOUR PROFILE SUMMARY ✦</div>
+      <div class="eyebrow" data-t="eyebrowSum">✦ הסיכום האישי שלך ✦</div>
       <h2 class="title" data-t="summaryTitle">הסיכום האישי שלך לפני ההמלצות</h2>
       <p class="subtitle" data-t="summarySub">בדקו את הנתונים שסיפקתם. אפשר לערוך כל חלק לפני שנחשב עבורכם את המלצות הלימודים.</p>
       <div class="panel" id="summaryContainer"></div>
@@ -369,11 +374,12 @@
 
     <!-- 3. RECOMMENDATIONS -->
     <section class="screen" id="recommendations">
-      <div class="eyebrow">✦ YOUR PERSONAL PATHS ✦</div>
+      <div class="eyebrow" data-t="eyebrowRec">✦ המסלולים המותאמים עבורך ✦</div>
       <h2 class="title" data-t="recTitle">המסלולים המומלצים עבורך</h2>
       <p class="subtitle" data-t="recSub">ההמלצות משתנות בהתאם לתשובות, לטקסט החופשי ולאילוצים שלך. בחרו שני תחומים להשוואה ולפתיחת הדלתות.</p>
       <div class="panel">
         <div class="chip" id="reasons"></div>
+        <input type="search" id="pm-major-search" class="pm-search-bar" placeholder="🔍 סינון מהיר מתוך 26 תחומים..." aria-label="Filter majors" />
         <div id="recNotice" class="pm-rec-notice" hidden></div>
         <div class="cards" id="majorCards"></div>
         <div class="simulation-meta" id="chosenCount"></div>
@@ -386,7 +392,7 @@
 
     <!-- 4. TWO DOORS -->
     <section class="screen" id="doors">
-      <div class="eyebrow">✦ YOUR TWO FUTURES ✦</div>
+      <div class="eyebrow" data-t="eyebrowDoors">✦ שני העתידים שלך ✦</div>
       <h2 class="title" data-t="doorsTitle">שני שערים... איזה עתיד תרצו לחקור?</h2>
       <p class="subtitle" data-t="doorsSub">כל דלת מובילה לחוויה מלאה ומותאמת לתחום שבחרתם. לאחר מכן תוכלו להשוות ביניהם זה לצד זה.</p>
       <div class="panel">
@@ -400,7 +406,7 @@
 
     <!-- 5. EXPLORE MAJOR -->
     <section class="screen" id="explore">
-      <div class="eyebrow">✦ EXPLORE A POSSIBLE FUTURE ✦</div>
+      <div class="eyebrow" data-t="eyebrowExp">✦ הצצה מעמיקה למסלול ✦</div>
       <h2 class="title" id="exploreTitle"></h2>
       <p class="subtitle" data-t="exploreSub">למדו לעומק מה לומדים, מוסדות בישראל, עלויות ואפשרויות תעסוקה לפני הסימולציה.</p>
       <div class="panel">
@@ -427,7 +433,7 @@
 
     <!-- 6. SIDE-BY-SIDE COMPARISON -->
     <section class="screen" id="compare">
-      <div class="eyebrow">✦ SIDE-BY-SIDE COMPARISON ✦</div>
+      <div class="eyebrow" data-t="eyebrowCmp">✦ השוואה זה לצד זה ✦</div>
       <h2 class="title" data-t="compareTitle">השוואה מלאה בין שני המסלולים</h2>
       <p class="subtitle" data-t="compareSub">הבדלים ממשיים במשך, קושי, תנאי קבלה, מוסדות, עלויות, תעסוקה והתאמה אישית לפרופיל שלך.</p>
       <div class="panel" id="compareContainer"></div>
@@ -435,7 +441,7 @@
 
     <!-- 7. SIMULATION -->
     <section class="screen" id="simulation">
-      <div class="eyebrow">✦ A DAY IN YOUR POSSIBLE FUTURE ✦</div>
+      <div class="eyebrow" data-t="eyebrowSim">✦ יום בעתיד האפשרי שלך ✦</div>
       <h2 class="title" id="simTitle"></h2>
       <p class="subtitle" data-t="simSub">הדמיה של יום בחיי סטודנט ויום עבודה אפשרי במסלול שבחרתם.</p>
       <div class="panel">
@@ -467,6 +473,13 @@
     "use strict";
     const dict = {
       he: {
+        eyebrowQ: "✦ בואו נגלה מה מתאים לך ✦",
+        eyebrowSum: "✦ הסיכום האישי שלך ✦",
+        eyebrowRec: "✦ המסלולים המותאמים עבורך ✦",
+        eyebrowDoors: "✦ שני העתידים שלך ✦",
+        eyebrowExp: "✦ הצצה מעמיקה למסלול ✦",
+        eyebrowCmp: "✦ השוואה זה לצד זה ✦",
+        eyebrowSim: "✦ יום בעתיד האפשרי שלך ✦",
         questionTitle: "בואו נכיר",
         questionSub: "ענו בקצב שלכם — בחירה מרובה איפה שמתאים, כתיבה או דיבור, ונתונים אופציונליים.",
         summaryTitle: "הסיכום האישי שלך לפני ההמלצות",
@@ -493,6 +506,13 @@
         footer: "כלי עזר אינטראקטיבי לבחירת מסלול לימודים וקריירה"
       },
       ar: {
+        eyebrowQ: "✦ اكتشف ما يناسبك ✦",
+        eyebrowSum: "✦ ملخص ملفك الشخصي ✦",
+        eyebrowRec: "✦ المسارات المخصصة لك ✦",
+        eyebrowDoors: "✦ مستقبلاك المحتملان ✦",
+        eyebrowExp: "✦ نظرة معمّقة على التخصص ✦",
+        eyebrowCmp: "✦ مقارنة جنباً إلى جنب ✦",
+        eyebrowSim: "✦ يوم في مستقبلك المحتمل ✦",
         questionTitle: "خلّينا نتعرّف عليك",
         questionSub: "أجب براحتك — اختيار متعدد حيث يناسب، كتابة أو صوت، ومعطيات اختيارية.",
         summaryTitle: "ملخصك الشخصي قبل عرض التوصيات",
@@ -519,6 +539,13 @@
         footer: "أداة تفاعلية للاستكشاف الأكاديمي والمهني"
       },
       en: {
+        eyebrowQ: "✦ DISCOVER YOURSELF ✦",
+        eyebrowSum: "✦ YOUR PROFILE SUMMARY ✦",
+        eyebrowRec: "✦ YOUR PERSONAL PATHS ✦",
+        eyebrowDoors: "✦ YOUR TWO FUTURES ✦",
+        eyebrowExp: "✦ EXPLORE A POSSIBLE FUTURE ✦",
+        eyebrowCmp: "✦ SIDE-BY-SIDE COMPARISON ✦",
+        eyebrowSim: "✦ A DAY IN YOUR POSSIBLE FUTURE ✦",
         questionTitle: "Let us get to know you",
         questionSub: "Answer at your own pace — multi-select where fitting, typing or voice, plus optional background details.",
         summaryTitle: "Your Personal Summary Before Recommendations",
@@ -919,12 +946,31 @@
       });
     }
     window.pmGetSelection = () => ({ selected: [...selected], activeMajor, majors });
+    const searchInput = el("pm-major-search");
+    if (searchInput) {
+      const updateSearchPh = () => {
+        searchInput.placeholder = language === "ar"
+          ? "🔍 بحث سريع بين 26 تخصصاً..."
+          : language === "en"
+            ? "🔍 Quick filter across 26 majors..."
+            : "🔍 סינון מהיר מתוך 26 תחומים...";
+      };
+      updateSearchPh();
+      ["ar", "he", "en"].forEach(code => el(code).addEventListener("click", updateSearchPh));
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const cards = el("majorCards")?.children || [];
+        for (const card of cards) {
+          card.style.display = !q || card.textContent.toLowerCase().includes(q) ? "" : "none";
+        }
+      });
+    }
   </script>
   <script src="video-simulator.js?v=2"></script>
-  <script src="parallelme-all-majors.js?v=4"></script>
-  <script src="parallelme-smart-questions.js?v=11"></script>
-  <script src="report-pdf.js?v=4"></script>
-  <script src="b2b-admin.js?v=4"></script>
-  <script src="admission-calculator.js?v=1"></script>
+  <script src="parallelme-all-majors.js?v=5"></script>
+  <script src="parallelme-smart-questions.js?v=12"></script>
+  <script src="report-pdf.js?v=5"></script>
+  <script src="b2b-admin.js?v=5"></script>
+  <script src="admission-calculator.js?v=2"></script>
 </body>
 </html>
