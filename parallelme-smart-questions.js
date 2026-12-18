@@ -469,6 +469,13 @@
     return null;
   }
   window.__pmGetAdminScope = getAdminScope;
+  function isGuestUnlocked() {
+    try {
+      if (sessionStorage.getItem("parallelme_guest_unlocked") === "1") return true;
+      if (new URLSearchParams(window.location.search).get("guest") === "1") return true;
+    } catch (_) {}
+    return false;
+  }
   function isAdminMode() {
     return Boolean(getAdminScope());
   }
@@ -570,7 +577,7 @@
     document.getElementById("pm-account")?.after(bar);
   }
   function lockJourney(lock) {
-    const unlocked = !lock || isAdminMode();
+    const unlocked = !lock || isAdminMode() || isGuestUnlocked();
     document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked && accountState !== "signed");
     document.querySelectorAll(".screen, #progress, #resetJourneyBtn, #replayIntroBtn").forEach(n => {
       n.inert = !unlocked; n.classList.toggle("pm-account-locked", !unlocked);
@@ -663,19 +670,20 @@
     const signed = accountState === "signed";
     const authed = signed || accountState === "loadError";
     const guest = accountState === "guest";
+    const unlocked = signed || isAdminMode() || isGuestUnlocked();
     n.heading.textContent = guest ? AT(accountMode === "signup" ? "signup" : "login") : AT("account");
-    document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !signed);
+    document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked);
     n.status.textContent = accountState === "loading" ? AT("loading") :
       accountState === "loadError" ? AT("loadError") : accountState === "offline" ? AT("offline") :
       signed ? (AT("connected") + " " + (accountName || accountUser.email || "") + " · " + AT(syncState)) :
       (localFailed ? AT("localError") : AT("guest"));
     n.status.setAttribute("role","status");
     n.toggle.textContent = accountOpen ? AT("close") : AT("login") + " / " + AT("signup");
-    n.toggle.hidden = true;
+    n.toggle.hidden = !unlocked || signed;
     n.logout.hidden = !authed; n.logout.textContent = AT("logout");
     n.save.hidden = !signed; n.save.textContent = AT("save");
     n.retry.hidden = !["loadError","offline"].includes(accountState); n.retry.textContent = AT("retry");
-    n.form.hidden = !guest;
+    n.form.hidden = !guest || (unlocked && !accountOpen);
     n.login.textContent = AT("login"); n.signup.textContent = AT("signup");
     n.login.setAttribute("aria-pressed",String(accountMode==="login"));
     n.signup.setAttribute("aria-pressed",String(accountMode==="signup"));
@@ -747,6 +755,7 @@
         <label class="pm-account-check" id="pm-account-copy-wrap"><input type="checkbox" id="pm-account-copy"><span id="pm-account-copy-label"></span></label>
         <p class="pm-account-note" id="pm-account-privacy"></p>
         <div class="pm-account-row"><button type="submit" id="pm-account-submit"></button><button type="button" id="pm-account-forgot"></button></div>
+        <div class="pm-account-row"><button type="button" id="pm-guest-continue-btn" style="width:100%;margin-top:4px;background:rgba(107,231,189,0.16);border:1px solid rgba(107,231,189,0.5);color:#6be7bd;font-weight:700;">👤 המשך כאורח / متابعة كضيف (Guest)</button></div>
         <div class="pm-account-row"><button type="button" id="pm-admin-login-btn" style="width:100%;margin-top:4px;background:rgba(20,75,60,0.85);border-style:dashed;">🛠️ כניסה כמנהלת / دخول كمديرة (Admin)</button></div>
       </form><p id="pm-account-msg" role="status" class="pm-account-note"></p>`;
     el("progress").before(panel);
@@ -786,6 +795,15 @@
       catch(e) { accountMessage=authError(e); }
       finally { actionBusy=false; paintAccount(); }
     };
+    panel.querySelector("#pm-guest-continue-btn")?.addEventListener("click", () => {
+      try { sessionStorage.setItem("parallelme_guest_unlocked", "1"); } catch (_) {}
+      accountOpen = false;
+      accountMessage = "";
+      restoreState(readGuest());
+      renderRestored(true);
+      lockJourney(false);
+      paintAccount();
+    });
     panel.querySelector("#pm-admin-login-btn")?.addEventListener("click", () => {
       const msg = language === "ar"
         ? "أدخلي رمز المديرة (Admin Code):"
