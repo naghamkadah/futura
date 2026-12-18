@@ -447,11 +447,30 @@
   }
   const ADMIN_EMAILS = new Set(["nnaghamqqdah@gmail.com"]);
   const ADMIN_CODE = "parallelme2026";
-  function isAdminMode() {
+  const DEFAULT_TENANT_CODES = {
+    "demo-college": "demo2026",
+    "technion-prep": "tech2026"
+  };
+  function getTenantCodes() {
+    const fromCfg = (window.__pmBrandConfig && window.__pmBrandConfig.tenantCodes) || {};
+    return { ...DEFAULT_TENANT_CODES, ...fromCfg };
+  }
+  function getAdminScope() {
     try {
-      if (sessionStorage.getItem("parallelme_admin") === "1") return true;
+      const role = sessionStorage.getItem("parallelme_admin_role");
+      const tenant = sessionStorage.getItem("parallelme_admin_tenant");
+      if (sessionStorage.getItem("parallelme_admin") === "1") {
+        return { role: role || "super", tenantId: tenant || null };
+      }
     } catch (_) {}
-    return Boolean(accountUser && ADMIN_EMAILS.has(String(accountUser.email || "").toLowerCase()));
+    if (accountUser && ADMIN_EMAILS.has(String(accountUser.email || "").toLowerCase())) {
+      return { role: "super", tenantId: null };
+    }
+    return null;
+  }
+  window.__pmGetAdminScope = getAdminScope;
+  function isAdminMode() {
+    return Boolean(getAdminScope());
   }
   function mountAdminBar() {
     let bar = document.getElementById("pm-admin-bar");
@@ -461,7 +480,10 @@
     bar.id = "pm-admin-bar";
     bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;padding:10px 12px;border:1px solid #ebc78388;border-radius:14px;background:rgba(16,62,53,0.92);color:#f5e1b6;font-size:12px;";
     const label = document.createElement("strong");
-    label.textContent = "🛠️ Admin / מנהלת:";
+    const scope = getAdminScope();
+    label.textContent = scope && scope.role === "tenant" && scope.tenantId
+      ? `🛠️ Admin (${scope.tenantId}):`
+      : "🛠️ Admin / מנהלת:";
     label.style.marginInlineEnd = "4px";
     bar.appendChild(label);
     const screens = [
@@ -763,10 +785,25 @@
           : "הזינו קוד מנהלת (Admin Code):";
       const code = window.prompt(msg, "");
       if (code === null) return;
-      if (code.trim() === ADMIN_CODE) {
-        try { sessionStorage.setItem("parallelme_admin", "1"); } catch (_) {}
+      const entered = code.trim();
+      const codes = getTenantCodes();
+      const matchedEntry = Object.entries(codes).find(([, c]) => String(c) === entered);
+      if (entered === ADMIN_CODE || matchedEntry) {
+        try {
+          sessionStorage.setItem("parallelme_admin", "1");
+          if (entered === ADMIN_CODE) {
+            sessionStorage.setItem("parallelme_admin_role", "super");
+            sessionStorage.removeItem("parallelme_admin_tenant");
+          } else {
+            sessionStorage.setItem("parallelme_admin_role", "tenant");
+            sessionStorage.setItem("parallelme_admin_tenant", matchedEntry[0]);
+            const u = new URL(window.location.href);
+            u.searchParams.set("org", matchedEntry[0]);
+            window.history.replaceState({}, "", u.toString());
+          }
+        } catch (_) {}
         accountState = "signed";
-        accountName = "Admin";
+        accountName = matchedEntry ? `Admin (${matchedEntry[0]})` : "Admin";
         accountOpen = false;
         accountMessage = "";
         restoreState(readGuest());
