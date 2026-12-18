@@ -335,15 +335,16 @@
   function injectConsultationButtons() {
     ["compare", "explore"].forEach((id) => {
       const sec = document.getElementById(id);
-      if (!sec || sec.querySelector(".pm-lead-cta-btn")) return;
+      if (!sec) return;
+      const actions = sec.querySelector(".actions");
+      if (!actions || actions.querySelector(".pm-lead-cta-btn")) return;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "pm-lead-cta-btn";
-      btn.style.cssText = "margin:12px auto 4px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(235,199,131,0.55);background:rgba(235,199,131,0.14);color:#ebc783;font-weight:700;font-size:0.92rem;cursor:pointer;";
+      btn.className = "button pm-lead-cta-btn";
+      btn.style.cssText = "border-color:rgba(235,199,131,0.55);color:#ebc783;";
       const lang = getLang();
-      btn.textContent = lang === "ar" ? "📩 اطلب استشارة أكاديمية" : lang === "en" ? "📩 Request Academic Consultation" : "📩 לתיאום ייעוץ אקדמי";
+      btn.textContent = lang === "ar" ? "📩 اطلب استشارة أكاديمية" : lang === "en" ? "📩 Request Consultation" : "📩 לתיאום ייעוץ אקדמי";
       btn.onclick = openLeadModal;
-      const actions = sec.querySelector(".actions, .cta-row, footer") || sec;
       actions.appendChild(btn);
     });
   }
@@ -543,6 +544,7 @@
       recordEvent("session");
       injectConsultationButtons();
     });
+    window.addEventListener("parallelme:compare-rendered", injectConsultationButtons);
     window.addEventListener("hashchange", () => {
       setTimeout(trackCurrentSelection, 250);
       setTimeout(injectConsultationButtons, 250);
