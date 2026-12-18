@@ -547,6 +547,15 @@
       if (typeof window.pmOpenB2bDashboard === "function") window.pmOpenB2bDashboard();
     };
     bar.appendChild(b2bBtn);
+    const admBtn = document.createElement("button");
+    admBtn.type = "button";
+    admBtn.className = "mini";
+    admBtn.textContent = "🎯 קבלה ומלגות";
+    admBtn.onclick = () => {
+      ensureSampleSelection();
+      if (typeof window.pmOpenAdmissionCalculator === "function") window.pmOpenAdmissionCalculator();
+    };
+    bar.appendChild(admBtn);
     const exitBtn = document.createElement("button");
     exitBtn.type = "button";
     exitBtn.className = "mini";
