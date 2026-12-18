@@ -167,8 +167,14 @@
     .button.outline { background: transparent; }
     .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .actions .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .pm-search-bar { width: 100%; max-width: 420px; margin: 0 auto 16px; display: block; padding: 11px 16px; border-radius: 999px; border: 1px solid #6be7bd55; background: #07221d; color: #f5fff9; font: inherit; font-size: 14px; outline: none; }
+    .pm-search-bar { width: 100%; max-width: 420px; margin: 0 auto 12px; display: block; padding: 11px 16px; border-radius: 999px; border: 1px solid #6be7bd55; background: #07221d; color: #f5fff9; font: inherit; font-size: 14px; outline: none; }
     .pm-search-bar:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #ebc78322; }
+    .pm-cat-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 18px; }
+    .pm-cat-pill { padding: 7px 14px; border-radius: 999px; border: 1px solid #6be7bd44; background: #082721; color: #c9f2e3; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: .18s ease; }
+    .pm-cat-pill[aria-pressed="true"] { background: var(--gold); color: #11352b; border-color: var(--gold); font-weight: 800; }
+    @media (min-width: 721px) {
+      .choices > :nth-child(odd):last-child { grid-column: 1 / -1; max-width: 460px; width: 100%; justify-self: center; }
+    }
 
     /* Questions */
     .question-box { max-width: 820px; margin: auto; }
@@ -380,6 +386,7 @@
       <div class="panel">
         <div class="chip" id="reasons"></div>
         <input type="search" id="pm-major-search" class="pm-search-bar" placeholder="🔍 סינון מהיר מתוך 26 תחומים..." aria-label="Filter majors" />
+        <div class="pm-cat-pills" id="pm-cat-pills" role="group" aria-label="Categories"></div>
         <div id="recNotice" class="pm-rec-notice" hidden></div>
         <div class="cards" id="majorCards"></div>
         <div class="simulation-meta" id="chosenCount"></div>
@@ -947,6 +954,44 @@
     }
     window.pmGetSelection = () => ({ selected: [...selected], activeMajor, majors });
     const searchInput = el("pm-major-search");
+    const catWrap = el("pm-cat-pills");
+    const CAT_MAP = {
+      tech: new Set(["cs", "data_ai", "cyber", "ee", "me", "industrial", "civil", "architecture", "aerospace", "biotech", "info_sys"]),
+      health: new Set(["medicine", "nursing", "ot_physio", "psychology", "biology", "biomedical"]),
+      biz: new Set(["economics", "business", "accounting", "law", "marketing"]),
+      society: new Set(["education", "social_work", "communications", "design", "criminology", "political_ir", "agriculture_env"])
+    };
+    const CAT_LABELS = {
+      he: [["all", "הכל (26)"], ["tech", "💻 הייטק והנדסה"], ["health", "🩺 רפואה ובריאות"], ["biz", "📊 כלכלה וניהול"], ["society", "⚖️ חברה, חינוך ועיצוב"]],
+      ar: [["all", "الكل (26)"], ["tech", "💻 هايتك وهندسة"], ["health", "🩺 طب وصحة"], ["biz", "📊 اقتصاد وإدارة"], ["society", "⚖️ مجتمع، تعليم وتصميم"]],
+      en: [["all", "All (26)"], ["tech", "💻 Tech & Eng"], ["health", "🩺 Health & Med"], ["biz", "📊 Business & Law"], ["society", "⚖️ Society & Design"]]
+    };
+    let activeCat = "all";
+    function applyMajorFilter() {
+      const q = (searchInput?.value || "").trim().toLowerCase();
+      const cards = el("majorCards")?.children || [];
+      const allowedNames = activeCat === "all"
+        ? null
+        : new Set(majors.filter(m => CAT_MAP[activeCat]?.has(m.id)).map(m => (m.name?.[language] || "").toLowerCase()));
+      for (const card of cards) {
+        const txt = card.textContent.toLowerCase();
+        const matchSearch = !q || txt.includes(q);
+        const matchCat = !allowedNames || [...allowedNames].some(n => n && txt.includes(n));
+        card.style.display = matchSearch && matchCat ? "" : "none";
+      }
+    }
+    function renderCatPills() {
+      if (!catWrap) return;
+      const list = CAT_LABELS[language] || CAT_LABELS.he;
+      catWrap.innerHTML = list.map(([id, label]) => `<button type="button" class="pm-cat-pill" data-cat="${id}" aria-pressed="${id === activeCat}">${label}</button>`).join("");
+      catWrap.querySelectorAll(".pm-cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderCatPills();
+          applyMajorFilter();
+        });
+      });
+    }
     if (searchInput) {
       const updateSearchPh = () => {
         searchInput.placeholder = language === "ar"
@@ -954,16 +999,11 @@
           : language === "en"
             ? "🔍 Quick filter across 26 majors..."
             : "🔍 סינון מהיר מתוך 26 תחומים...";
+        renderCatPills();
       };
       updateSearchPh();
       ["ar", "he", "en"].forEach(code => el(code).addEventListener("click", updateSearchPh));
-      searchInput.addEventListener("input", () => {
-        const q = searchInput.value.trim().toLowerCase();
-        const cards = el("majorCards")?.children || [];
-        for (const card of cards) {
-          card.style.display = !q || card.textContent.toLowerCase().includes(q) ? "" : "none";
-        }
-      });
+      searchInput.addEventListener("input", applyMajorFilter);
     }
   </script>
   <script src="video-simulator.js?v=2"></script>
