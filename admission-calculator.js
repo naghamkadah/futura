@@ -255,19 +255,21 @@
 
     ["explore", "compare"].forEach((id) => {
       const sec = document.getElementById(id);
-      if (!sec || sec.querySelector(".pm-adm-cta-btn")) return;
+      if (!sec) return;
+      const actions = sec.querySelector(".actions");
+      if (!actions || actions.querySelector(".pm-adm-cta-btn")) return;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "pm-adm-cta-btn";
-      btn.style.cssText = "margin:10px 6px 4px;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(107,231,189,0.55);background:rgba(107,231,189,0.14);color:#6be7bd;font-weight:700;font-size:0.9rem;cursor:pointer;";
+      btn.className = "button pm-adm-cta-btn";
+      btn.style.cssText = "border-color:rgba(107,231,189,0.55);color:#6be7bd;";
       btn.textContent = label;
       btn.onclick = openAdmissionCalculator;
-      const actions = sec.querySelector(".actions, .cta-row, footer") || sec;
       actions.appendChild(btn);
     });
   }
 
   window.pmOpenAdmissionCalculator = openAdmissionCalculator;
   window.addEventListener("DOMContentLoaded", injectCalculatorButtons);
+  window.addEventListener("parallelme:compare-rendered", injectCalculatorButtons);
   window.addEventListener("hashchange", () => setTimeout(injectCalculatorButtons, 250));
 })();
