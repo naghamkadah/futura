@@ -1632,10 +1632,11 @@
       font-weight: 700;
     }
     .pmf-school-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; padding-top: 8px; border-top: 1px solid #6be7bd24; font-size: 13px; }
-    .pmf-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
-    #pm-allmajors label { display: flex; flex-direction: column; gap: 5px; color: #d4eadc; font-size: 13px; }
+    .pmf-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; align-items: end; }
+    #pm-allmajors label { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 6px; color: #d4eadc; font-size: 13px; }
     #pm-allmajors input, #pm-allmajors select {
       width: 100%;
+      min-height: 42px;
       border: 1px solid #8cceac;
       border-radius: 10px;
       background: #082923;
@@ -1702,6 +1703,8 @@
     @media (max-width: 780px) {
       #pm-allmajors .pmf-grid, .pmf-pros-cons, .pmf-fields, .pmf-breakdown, .pm-cmp-row { grid-template-columns: 1fr; }
       #pm-allmajors .pmf-wide { grid-column: auto; }
+      .pm-cmp-row.head { display: none; }
+      .pm-cmp-cell[data-label]::before { content: attr(data-label); display: block; font-weight: 800; color: #f5d896; margin-bottom: 4px; font-size: 13px; }
     }
   `;
   const style = document.createElement("style");
@@ -1969,10 +1972,12 @@
     const durDiff = Math.abs((mA.years || 3) - (mB.years || 3));
     const costDiff = Math.abs(cA.net - cB.net);
     const cheaper = cA.net <= cB.net ? mA.name[lang] : mB.name[lang];
+    const durLabelHe = durDiff === 0 ? "זהה (0 שנים)" : durDiff === 1 ? "שנה אחת" : `${durDiff} שנים`;
+    const durLabelAr = durDiff === 0 ? "متطابق (0 سنوات)" : durDiff === 1 ? "سنة واحدة" : `${durDiff} سنوات`;
     const summaryText = lang === "he"
-      ? `הפער המשוער בעלות הכוללת בין המסלולים (לפי הגדרות המחשבון הנוכחיות) הוא כ־${fmt(costDiff)} (${cheaper} זול יותר בהערכה זו). מבחינת משך הלימודים ההפרש הוא ${durDiff} שנים. כדאי לבחון מה חשוב לך יותר כעת: סביבת העבודה היומיומית, הקושי המתמטי/הקליני, ודרישות ההמשך או הרישוי.`
+      ? `הפער המשוער בעלות הכוללת בין המסלולים (לפי הגדרות המחשבון הנוכחיות) הוא כ־${fmt(costDiff)} (${cheaper} זול יותר בהערכה זו). מבחינת משך הלימודים ההפרש הוא ${durLabelHe}. כדאי לבחון מה חשוב לך יותר כעת: סביבת העבודה היומיומית, הקושי המתמטי/הקליני, ודרישות ההמשך או הרישוי.`
       : lang === "ar"
-        ? `الفرق التقديري في التكلفة الإجمالية حسب حاسبتك الحالية هو نحو ${fmt(costDiff)} (${cheaper} أقل كلفة حاليًا)، وفارق المدة هو ${durDiff} سنة. فكّر أيهما يناسب يومك العملي وقدرتك على الالتزام ومتطلبات الترخيص.`
+        ? `الفرق التقديري في التكلفة الإجمالية حسب حاسبتك الحالية هو نحو ${fmt(costDiff)} (${cheaper} أقل كلفة حاليًا)، وفارق المدة هو ${durLabelAr}. فكّر أيهما يناسب يومك العملي وقدرتك على الالتزام ومتطلبات الترخيص.`
         : `Estimated total cost difference based on your calculator settings is ${fmt(costDiff)} (${cheaper} is lower here), with a ${durDiff}-year duration difference. Weigh daily work style, quantitative/clinical demands, and licensing requirements.`;
 
     root.innerHTML = `
@@ -1985,8 +1990,8 @@
         ${rows.map(([axis, valA, valB]) => `
           <div class="pm-cmp-row">
             <div class="pm-cmp-axis">${E(axis)}</div>
-            <div class="pm-cmp-cell">${valA}</div>
-            <div class="pm-cmp-cell">${valB}</div>
+            <div class="pm-cmp-cell" data-label="${mA.icon} ${E(mA.name[lang])}">${valA}</div>
+            <div class="pm-cmp-cell" data-label="${mB.icon} ${E(mB.name[lang])}">${valB}</div>
           </div>
         `).join("")}
       </div>
@@ -2006,6 +2011,7 @@
     root.querySelector("#cmpExpA").addEventListener("click", () => { activeMajor = mA; go("explore"); });
     root.querySelector("#cmpExpB").addEventListener("click", () => { activeMajor = mB; go("explore"); });
     root.querySelector("#cmpBackRec").addEventListener("click", () => go("recommendations"));
+    try { window.dispatchEvent(new CustomEvent("parallelme:compare-rendered")); } catch {}
   }
   window.renderCompare = renderCompare;
 
