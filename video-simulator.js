@@ -120,20 +120,34 @@
     updateVideoPlayerUI();
   }
 
+  let speechGeneration = 0;
+  if (window.speechSynthesis) window.speechSynthesis.getVoices();
+
   function speakScene(text) {
+    const generation = ++speechGeneration;
     videoState.speechDone = false;
     if (!videoState.voiceEnabled || !window.speechSynthesis) {
       videoState.speechDone = true;
       return;
     }
+    const synth = window.speechSynthesis;
     const lang = currentLang();
-    window.speechSynthesis.cancel();
+    synth.cancel();
+    const locale = lang === "ar" ? "ar-SA" : lang === "en" ? "en-US" : "he-IL";
+    const matching = synth.getVoices().filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === lang);
+    const preferred = matching.find(v => /natural|neural|premium|enhanced/i.test(v.name)) ||
+      matching.find(v => /google|microsoft/i.test(v.name)) ||
+      matching.find(v => v.lang === locale) || matching[0];
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang === "ar" ? "ar-SA" : lang === "en" ? "en-US" : "he-IL";
-    utter.rate = 0.96;
-    utter.onend = () => { videoState.speechDone = true; };
-    utter.onerror = () => { videoState.speechDone = true; };
-    window.speechSynthesis.speak(utter);
+    utter.lang = preferred ? preferred.lang : locale;
+    if (preferred) utter.voice = preferred;
+    utter.rate = 0.90;
+    utter.pitch = 1.0;
+    utter.volume = 1.0;
+    utter.onend = utter.onerror = () => {
+      if (generation === speechGeneration) videoState.speechDone = true;
+    };
+    synth.speak(utter);
   }
 
   function getCourseAndWorkDetails(fieldName, data) {
