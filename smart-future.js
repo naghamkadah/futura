@@ -59,7 +59,7 @@ function documentFrame() {
   if (panel) return;
   panel = document.createElement('section');
   panel.id = 'sf-experience';
-  panel.setAttribute('aria-label', 'ParallelMe Future Experience');
+  panel.setAttribute('aria-label', 'FUTURA Future Experience');
   document.querySelector('.card-container').appendChild(panel);
 }
 function open(){documentFrame();document.documentElement.classList.add('sf-is-open');panel.hidden=false;page='recommendations';showRecommendations()}
@@ -67,7 +67,7 @@ function close(){if(panel)panel.hidden=true;document.documentElement.classList.r
 function backToQuestions(){close();goToStep(1);window.scrollTo({top:0,behavior:'smooth'});}
 function goNextView(){window.scrollTo({top:0,behavior:'smooth'});}
 function button(label,callback,cls='sf-btn'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',callback);return b}
-function shell(titleText,desc){panel.replaceChildren();const shell=document.createElement('div');shell.className='sf-shell';shell.innerHTML=`<div class="sf-top"><div class="sf-brand">✦ PARALLELME AI <span>· FUTURE PATHS</span></div><div class="sf-top-actions"></div></div><div class="sf-hero"><div class="sf-orbit" aria-hidden="true"></div><div class="sf-eyebrow">✦ ${escape(T('view'))} ✦</div><h2>${escape(titleText)}</h2><p>${escape(desc||'')}</p></div><main id="sf-body"></main><footer id="sf-bottom"></footer>`;panel.append(shell);let top=shell.querySelector('.sf-top-actions');top.append(button(lang()==='ar'?'الرجوع للأسئلة':lang()==='he'?'חזרה לשאלות':'Back to questions',backToQuestions,'sf-btn sf-quiet'));goNextView();return shell}
+function shell(titleText,desc){panel.replaceChildren();const shell=document.createElement('div');shell.className='sf-shell';shell.innerHTML=`<div class="sf-top"><div class="sf-brand">✦ FUTURA <span>· FUTURE PATHS</span></div><div class="sf-top-actions"></div></div><div class="sf-hero"><div class="sf-orbit" aria-hidden="true"></div><div class="sf-eyebrow">✦ ${escape(T('view'))} ✦</div><h2>${escape(titleText)}</h2><p>${escape(desc||'')}</p></div><main id="sf-body"></main><footer id="sf-bottom"></footer>`;panel.append(shell);let top=shell.querySelector('.sf-top-actions');top.append(button(lang()==='ar'?'الرجوع للأسئلة':lang()==='he'?'חזרה לשאלות':'Back to questions',backToQuestions,'sf-btn sf-quiet'));goNextView();return shell}
 function showRecommendations(){page='recommendations';active=null;const shell=shellFn(T('headline'),T('hint'));const root=shell.querySelector('#sf-body');
  const inputBar=document.createElement('section');inputBar.className='sf-profile';inputBar.innerHTML=`<label>${escape(T('name'))}<input id="sf-name" autocomplete="given-name" value="${escape(state.profile.firstName||'')}"></label><label>${escape(T('region'))}<select id="sf-region"><option value="all">${escape(T('all'))}</option><option value="north">${escape(T('north'))}</option><option value="center">${escape(T('center'))}</option><option value="south">${escape(T('south'))}</option></select></label><label>${escape(T('area'))}<input id="sf-area" value="${escape(sessionStorage.getItem('sf_area')||'')}"></label><label class="sf-wide">${escape(T('free'))}<textarea id="sf-extra" rows="2" placeholder="...">${escape(sessionStorage.getItem('sf_extra')||'')}</textarea></label>`;
  root.append(inputBar);inputBar.querySelector('#sf-region').value=sessionStorage.getItem('sf_region')||'all';

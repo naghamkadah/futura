@@ -11,7 +11,7 @@
     modal.innerHTML = `
       <div class="pm-video-card" role="dialog" aria-modal="true">
         <div class="pm-video-header">
-          <h3 id="video-modal-title">🎬 ParallelMe</h3>
+          <h3 id="video-modal-title">🎬 FUTURA</h3>
           <button type="button" id="close-video-modal" class="pm-video-close" aria-label="Close">✕</button>
         </div>
         <p id="video-status-text" class="pm-video-status"></p>
@@ -514,7 +514,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "parallelme-future.webm";
+      a.download = "futura-future.webm";
       a.click();
       URL.revokeObjectURL(url);
     };

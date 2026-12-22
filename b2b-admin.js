@@ -6,11 +6,11 @@
   const DEFAULT_TENANT = "default-org";
   let brandConfig = {
     tenantId: DEFAULT_TENANT,
-    brandName: "PARALLELME",
+    brandName: "FUTURA",
     institutionName: {
-      he: "ParallelMe — המרכז להכוונה אקדמית",
-      ar: "ParallelMe — مركز التوجيه الأكاديمي",
-      en: "ParallelMe — Academic Guidance Hub"
+      he: "FUTURA — המרכז להכוונה אקדמית",
+      ar: "FUTURA — مركز التوجيه الأكاديمي",
+      en: "FUTURA — Academic Guidance Hub"
     },
     colors: { bg: "#061b18", mint: "#6be7bd", gold: "#ebc783" },
     tuitionBaseNis: 12203
@@ -206,7 +206,7 @@
   async function initBrandConfig() {
     let base = {};
     try {
-      const res = await fetch("brand-config.json?v=2", { cache: "no-store" });
+      const res = await fetch("brand-config.json?v=3", { cache: "no-store" });
       if (res.ok) base = await res.json();
     } catch {}
     try {
@@ -370,7 +370,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `parallelme-${tenantId}-analytics.csv`;
+    a.download = `futura-${tenantId}-analytics.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -484,7 +484,7 @@
               <input id="pm-wl-tenant" type="text" value="${escapeHtml(tenantId)}" ${isTenantLocked ? "disabled" : ""} style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:${isTenantLocked ? "#041411" : "#071f1b"};color:${isTenantLocked ? "#99f6e4" : "#fff"};" />
             </label>
             <label>Brand Name
-              <input id="pm-wl-brand" type="text" value="${escapeHtml(brandConfig.brandName || "PARALLELME")}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
+              <input id="pm-wl-brand" type="text" value="${escapeHtml(brandConfig.brandName || "FUTURA")}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
             </label>
             <div style="display:flex;gap:8px;">
               <label style="flex:1;">Accent Mint <input id="pm-wl-mint" type="color" value="${escapeHtml((brandConfig.colors && brandConfig.colors.mint) || "#6be7bd")}" style="width:100%;height:34px;border:0;background:transparent;" /></label>
@@ -519,7 +519,7 @@
         : sanitizeTenant(overlay.querySelector("#pm-wl-tenant").value);
       const nextCfg = {
         tenantId: nextTenant,
-        brandName: overlay.querySelector("#pm-wl-brand").value.trim() || "PARALLELME",
+        brandName: overlay.querySelector("#pm-wl-brand").value.trim() || "FUTURA",
         colors: {
           ...brandConfig.colors,
           mint: overlay.querySelector("#pm-wl-mint").value,

@@ -49,7 +49,7 @@
     if (!frame) {
       frame = document.createElement('iframe');
       frame.id = 'pm-cinematic-frame';
-      frame.title = 'ParallelMe AI — Future Journey';
+      frame.title = 'FUTURA — Future Journey';
       const url = new URL('parallelme-journey.html', window.location.href);
       url.searchParams.set('lang', lang);
       if (screen) url.searchParams.set('screen', screen);

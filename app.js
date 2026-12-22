@@ -1338,7 +1338,7 @@ async function fetchGeminiComparison(aName, bName) {
   if (!apiKey) return null;
 
   const langLabel = state.lang === "ar" ? "Arabic" : state.lang === "en" ? "English" : "Hebrew";
-  const prompt = `You are ParallelMe AI, an objective academic advisor in Israel.
+  const prompt = `You are FUTURA, an objective academic advisor in Israel.
 Compare two fields of study: "${aName}" (fieldA) and "${bName}" (fieldB).
 User's confirmed 8-question profile:
 ${JSON.stringify(state.profile, null, 2)}
@@ -1418,7 +1418,7 @@ function renderAiDna() {
     const label=l(key);
     return `<div class="dna-metric"><span>${icon} ${escapeHtml(label)}</span><div class="dna-track" aria-label="${escapeHtml(label)}"><span style="width:${found?100:0}%"></span></div><small>${escapeHtml(l(found?'dnaMention':'dnaNotMention'))}</small></div>`;
   }).join('');
-  return `<section class="dna-card" dir="${I18N[state.lang].dir}" aria-label="AI DNA"><div class="dna-heading"><span class="dna-glyph">✦</span><div><span class="dna-kicker">PARALLELME · AI DNA</span><h3>${escapeHtml(l('dnaTitle'))}</h3><p>${escapeHtml(l('dnaDesc'))}</p></div></div><div class="dna-grid">${rows}</div></section>`;
+  return `<section class="dna-card" dir="${I18N[state.lang].dir}" aria-label="AI DNA"><div class="dna-heading"><span class="dna-glyph">✦</span><div><span class="dna-kicker">FUTURA · AI DNA</span><h3>${escapeHtml(l('dnaTitle'))}</h3><p>${escapeHtml(l('dnaDesc'))}</p></div></div><div class="dna-grid">${rows}</div></section>`;
 }
 
 function ensureAiDnaStyles() {
@@ -1509,7 +1509,7 @@ function renderCompareCard(name,d,fit,variant,fromAi=false){
   if(state.lang!=='he' && !fromAi){
     personal=[state.lang==='ar'?'المؤشر التقريبي مبني على إجاباتك عن الاهتمامات والمهارات والقيود. وهو ليس اختبار قبول أو تقييمًا نفسيًا.':'The estimated index reflects your reported interests and constraints. It is not an admission prediction or psychological assessment.'];
   }
-  return `<article class="result-card luxury-card ${variant}" dir="${I18N[state.lang].dir}"><div class="luxury-card-header"><span class="luxury-eyebrow">PARALLELME · FIELD ${variant.toUpperCase()}</span><h3>${safe(name)}</h3>${fit.ratio!=null?`<span class="luxury-fit">✦ ${safe(l('approxFit'))}: ${safe(fit.ratio)}%</span>`:''}</div>
+  return `<article class="result-card luxury-card ${variant}" dir="${I18N[state.lang].dir}"><div class="luxury-card-header"><span class="luxury-eyebrow">FUTURA · FIELD ${variant.toUpperCase()}</span><h3>${safe(name)}</h3>${fit.ratio!=null?`<span class="luxury-fit">✦ ${safe(l('approxFit'))}: ${safe(fit.ratio)}%</span>`:''}</div>
   ${sec('study','📚',line('duration',d.duration)+line('curriculum',d.curriculum)+line('workload',d.workload),true)}
   ${sec('costs','💰',line('costsLabel',d.costs))}
   ${sec('career','💼',line('careers',d.careers)+line('jobLocation',d.jobLocationNote))}
@@ -2582,7 +2582,7 @@ document.getElementById("video-download-btn").addEventListener("click", () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "parallelme-future.webm";
+    a.download = "futura-future.webm";
     a.click();
     URL.revokeObjectURL(url);
   };

@@ -5,7 +5,7 @@
   const TXT = {
     he: {
       btn: "📄 הורד / הדפס דוח PDF",
-      title: "ParallelMe — דוח הכוונה אקדמית אישי",
+      title: "FUTURA — דוח הכוונה אקדמית אישי",
       subtitle: "השוואה מותאמת אישית ללימודים בישראל",
       profile: "פרופיל ונתונים שהוזנו",
       psycho: "פסיכומטרי",
@@ -24,7 +24,7 @@
     },
     ar: {
       btn: "📄 تصدير / طباعة تقرير PDF",
-      title: "ParallelMe — تقرير التوجيه الأكاديمي الشخصي",
+      title: "FUTURA — تقرير التوجيه الأكاديمي الشخصي",
       subtitle: "مقارنة مخصّصة للدراسة الجامعية في إسرائيل",
       profile: "الملف الشخصي والمعطيات المدخلة",
       psycho: "البسيخومتري",
@@ -43,7 +43,7 @@
     },
     en: {
       btn: "📄 Export / Print PDF Report",
-      title: "ParallelMe — Personal Academic Guidance Report",
+      title: "FUTURA — Personal Academic Guidance Report",
       subtitle: "Personalized Study & Career Comparison (Israel)",
       profile: "Student Profile & Inputs",
       psycho: "Psychometric",
@@ -121,7 +121,7 @@
   <div class="no-print"><button class="print-btn" onclick="window.print()">${esc(t.printBtn)}</button></div>
   <div class="hdr">
     <div>
-      <div class="brand">PARALLEL<span>ME</span> AI</div>
+      <div class="brand">FUT<span>URA</span></div>
       <div class="sub">${esc(t.subtitle)}</div>
     </div>
     <div class="sub">${new Date().toLocaleDateString(lang === "he" ? "he-IL" : lang === "ar" ? "ar-EG" : "en-US")}</div>
@@ -154,7 +154,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "ParallelMe-Report.html";
+      a.download = "FUTURA-Report.html";
       a.click();
       URL.revokeObjectURL(url);
     }

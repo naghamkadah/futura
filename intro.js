@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const dictionary = {
-    he: { titleA: 'שני מסלולים.', titleB: 'שני עתידים.', subtitle: 'איזה מסלול לימודים מתאים לעתיד שלכם?', start: 'התחילו את המסע', skip: 'דלגו על הפתיחה', kicker: 'PARALLELME · העתיד שלכם' },
-    ar: { titleA: 'تخصصين.', titleB: 'مستقبلين.', subtitle: 'أي مسار دراسي ممكن يناسب مستقبلك؟', start: 'ابدأ رحلتك', skip: 'تخطَّ المقدمة', kicker: 'PARALLELME · مستقبلك' },
-    en: { titleA: 'Two paths.', titleB: 'Two futures.', subtitle: 'Which field of study fits the future you want?', start: 'Begin your journey', skip: 'Skip intro', kicker: 'PARALLELME · YOUR FUTURE' }
+    he: { titleA: 'שני מסלולים.', titleB: 'שני עתידים.', subtitle: 'איזה מסלול לימודים מתאים לעתיד שלכם?', start: 'התחילו את המסע', skip: 'דלגו על הפתיחה', kicker: 'FUTURA · העתיד שלכם' },
+    ar: { titleA: 'تخصصين.', titleB: 'مستقبلين.', subtitle: 'أي مسار دراسي ممكن يناسب مستقبلك؟', start: 'ابدأ رحلتك', skip: 'تخطَّ المقدمة', kicker: 'FUTURA · مستقبلك' },
+    en: { titleA: 'Two paths.', titleB: 'Two futures.', subtitle: 'Which field of study fits the future you want?', start: 'Begin your journey', skip: 'Skip intro', kicker: 'FUTURA · YOUR FUTURE' }
   };
   const labels = { he: 'עברית', ar: 'العربية', en: 'English' };
   let lang = ['he', 'ar', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'he';
@@ -14,13 +14,13 @@
     overlay.id = 'parallelme-intro';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'ParallelMe opening video');
+    overlay.setAttribute('aria-label', 'FUTURA opening video');
     overlay.innerHTML = `
       <video class="pmi-film" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
         <source src="assets/intro-futures.mp4" type="video/mp4">
       </video>
       <div class="pmi-shade"></div><div class="pmi-glow"></div>
-      <div class="pmi-header"><span class="pmi-logo">✦ Parallel<span>Me</span></span><div class="pmi-langs" role="group" aria-label="Language">
+      <div class="pmi-header"><span class="pmi-logo">✦ FUT<span>URA</span></span><div class="pmi-langs" role="group" aria-label="Language">
       ${Object.entries(labels).map(([key,label]) => `<button type="button" class="pmi-lang" data-intro-lang="${key}" aria-pressed="${key === lang}">${label}</button>`).join('')}
       </div></div>
       <div class="pmi-content"><p class="pmi-label"></p><h1 class="pmi-title"><span class="pmi-title-a"></span><br><span class="pmi-gold pmi-title-b"></span></h1><p class="pmi-subtitle"></p><button type="button" class="pmi-start"><span class="pmi-start-text"></span><span aria-hidden="true">←</span></button></div>
