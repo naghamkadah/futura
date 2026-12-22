@@ -471,7 +471,7 @@
     </section>
 
     <footer class="foot">
-      <a id="campusGuideLink" href="campus.html" style="color:#edcf8d;display:inline-block;margin:8px 12px" target="_blank" rel="noopener noreferrer">🏛️ מדריך אוניברסיטאות ומכללות</a>
+      <a id="campusGuideLink" href="campus.html" style="color:#edcf8d;display:inline-block;margin:8px 12px">🏛️ מדריך אוניברסיטאות ומכללות</a>
       <span>PARALLELME · </span><span data-t="footer"></span>
     </footer>
   </div>
@@ -762,7 +762,70 @@
     const el = id => document.getElementById(id);
     const t = a => a?.[language] || a?.he || "";
 
-    function setLang(code) {
+    function buildCampusUrl() {
+      const url = new URL("campus.html", window.location.href);
+      url.searchParams.set("lang", language);
+      url.searchParams.set("returnScreen", current);
+      if (activeMajor && activeMajor.id) url.searchParams.set("major", activeMajor.id);
+      if (Number.isInteger(qi) && qi >= 0) url.searchParams.set("q", String(qi));
+      try {
+        const curParams = new URLSearchParams(window.location.search);
+        const org = curParams.get("org");
+        if (org) url.searchParams.set("org", org);
+        if (sessionStorage.getItem("parallelme_guest_unlocked") === "1" || curParams.get("guest") === "1") {
+          url.searchParams.set("guest", "1");
+        }
+      } catch (_) {}
+      return url.pathname.split("/").pop() + url.search;
+    }
+
+    function updateCampusLink() {
+      const campusLink = el("campusGuideLink");
+      if (!campusLink) return;
+      campusLink.href = buildCampusUrl();
+      campusLink.textContent = language === "ar"
+        ? "🏛️ دليل الجامعات والكليات"
+        : language === "en"
+          ? "🏛️ Universities & Colleges Guide"
+          : "🏛️ מדריך אוניברסיטאות ומכללות";
+    }
+    window.__pmUpdateCampusLink = updateCampusLink;
+
+    function syncUrlHistory(push) {
+      if (!window.__pmReadyForHistory || window.__pmSuppressHistory) return;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("skipIntro", "1");
+        url.searchParams.set("lang", language);
+        url.searchParams.set("screen", current);
+        if (activeMajor && activeMajor.id && (current === "explore" || current === "simulation")) {
+          url.searchParams.set("major", activeMajor.id);
+        } else {
+          url.searchParams.delete("major");
+        }
+        if (current === "questions" && Number.isInteger(qi) && qi >= 0) {
+          url.searchParams.set("q", String(qi));
+        } else {
+          url.searchParams.delete("q");
+        }
+        const nextUrl = url.pathname + url.search + url.hash;
+        const curUrl = window.location.pathname + window.location.search + window.location.hash;
+        if (nextUrl === curUrl) return;
+        const stateObj = {
+          pmJourney: true,
+          screen: current,
+          lang: language,
+          qi,
+          scene,
+          activeMajorId: activeMajor ? activeMajor.id : null
+        };
+        if (push) window.history.pushState(stateObj, "", nextUrl);
+        else window.history.replaceState(stateObj, "", nextUrl);
+      } catch (_) {}
+    }
+    window.__pmSyncUrlHistory = syncUrlHistory;
+
+    function setLang(code, opts) {
       if (!["he", "ar", "en"].includes(code)) return;
       language = code;
       document.documentElement.lang = code;
@@ -772,15 +835,7 @@
         const val = dict[code]?.[x.dataset.t];
         if (val) x.textContent = val;
       });
-      const campusLink = el("campusGuideLink");
-      if (campusLink) {
-        campusLink.href = `campus.html?lang=${encodeURIComponent(code)}&returnScreen=${encodeURIComponent(current)}`;
-        campusLink.textContent = code === "ar"
-          ? "🏛️ دليل الجامعات والكليات"
-          : code === "en"
-            ? "🏛️ Universities & Colleges Guide"
-            : "🏛️ מדריך אוניברסיטאות ומכללות";
-      }
+      updateCampusLink();
       const replayBtn = el("replayIntroBtn");
       if (replayBtn) {
         replayBtn.textContent = code === "ar" ? "🎬 المقدمة" : code === "en" ? "🎬 Intro" : "🎬 סרטון פתיחה";
@@ -790,15 +845,16 @@
         resetBtn.textContent = code === "ar" ? "↺ ابدأ من جديد" : code === "en" ? "↺ Reset" : "↺ איפוס";
       }
       renderAll();
+      if (!(opts && opts.silentUrl)) syncUrlHistory(false);
       try {
         if (window.parent && window.parent !== window) {
           window.parent.postMessage({ type: "parallelme:lang", lang: code }, "*");
         }
       } catch (_) {}
-      if (typeof window.__pmSaveState === "function") window.__pmSaveState();
+      if (!(opts && opts.skipSave) && typeof window.__pmSaveState === "function") window.__pmSaveState();
     }
 
-    function go(id) {
+    function go(id, opts) {
       if (!ORDER.includes(id)) id = "questions";
       if (id === "doors" && selected.length !== 2) return;
       if (id === "compare" && selected.length !== 2) return;
@@ -806,9 +862,13 @@
         if (selected.length) activeMajor = majors.find(x => x.id === selected[0]) || majors[0];
         else return;
       }
+      const prevScreen = current;
       current = id;
       if (id === "summary" && typeof window.renderSummary === "function") window.renderSummary();
-      if (id === "recommendations") buildRecommendations();
+      if (id === "recommendations") {
+        buildRecommendations();
+        if (typeof window.__pmReapplyMajorFilter === "function") window.__pmReapplyMajorFilter();
+      }
       if (id === "doors") buildDoors();
       if (id === "explore") buildExplore();
       if (id === "compare" && typeof window.renderCompare === "function") window.renderCompare();
@@ -816,13 +876,17 @@
 
       document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
       progress();
+      updateCampusLink();
+      if (!(opts && opts.fromHistory) && !(opts && opts.silentUrl)) {
+        syncUrlHistory(prevScreen !== id);
+      }
       try {
         if (window.parent && window.parent !== window) {
           window.parent.postMessage({ type: "parallelme:screen", screen: id }, "*");
         }
       } catch (_) {}
-      if (typeof window.__pmSaveState === "function") window.__pmSaveState();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!(opts && opts.skipSave) && typeof window.__pmSaveState === "function") window.__pmSaveState();
+      if (!(opts && opts.noScroll)) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function progress() {
@@ -1005,10 +1069,96 @@
       ["ar", "he", "en"].forEach(code => el(code).addEventListener("click", updateSearchPh));
       searchInput.addEventListener("input", applyMajorFilter);
     }
+
+    window.__pmReapplyMajorFilter = () => {
+      renderCatPills();
+      applyMajorFilter();
+    };
+    window.__pmGetUiFilters = () => ({
+      activeCat,
+      search: searchInput ? searchInput.value : ""
+    });
+    window.__pmApplyUiFilters = (filters) => {
+      if (!filters || typeof filters !== "object") return;
+      if (typeof filters.activeCat === "string" && (filters.activeCat === "all" || CAT_MAP[filters.activeCat])) {
+        activeCat = filters.activeCat;
+      }
+      if (searchInput && typeof filters.search === "string") {
+        searchInput.value = filters.search;
+      }
+      renderCatPills();
+      applyMajorFilter();
+    };
+
+    const campusGuideLinkEl = el("campusGuideLink");
+    if (campusGuideLinkEl) {
+      let navigatingCampus = false;
+      campusGuideLinkEl.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          if (typeof window.__pmPrepareCampusNav === "function") window.__pmPrepareCampusNav();
+          updateCampusLink();
+          return;
+        }
+        if (navigatingCampus) return;
+        const targetHref = buildCampusUrl();
+        campusGuideLinkEl.href = targetHref;
+        syncUrlHistory(false);
+        const maybePromise = typeof window.__pmPrepareCampusNav === "function"
+          ? window.__pmPrepareCampusNav()
+          : null;
+        if (maybePromise && typeof maybePromise.then === "function") {
+          event.preventDefault();
+          navigatingCampus = true;
+          Promise.race([maybePromise, new Promise(resolve => setTimeout(resolve, 400))])
+            .finally(() => {
+              navigatingCampus = false;
+              window.location.href = targetHref;
+            });
+        }
+      });
+    }
+
+    window.addEventListener("popstate", (event) => {
+      if (!window.__pmReadyForHistory) return;
+      const st = event.state && event.state.pmJourney ? event.state : null;
+      const params = new URLSearchParams(window.location.search);
+      const nextScreen = (st && st.screen) || (params.get("screen") || "").toLowerCase();
+      const nextLang = (st && st.lang) || params.get("lang");
+      const nextQ = st && Number.isInteger(st.qi) ? st.qi : parseInt(params.get("q") || "", 10);
+      const nextMajorId = (st && st.activeMajorId) || params.get("major");
+      const nextScene = st && [0, 1, 2].includes(st.scene) ? st.scene : null;
+      if (typeof window.__pmSyncBeforeNav === "function") window.__pmSyncBeforeNav();
+      window.__pmSuppressHistory = true;
+      try {
+        if (Number.isInteger(nextQ) && nextQ >= 0 && nextQ < Q.length) qi = nextQ;
+        if (nextScene !== null) scene = nextScene;
+        if (nextMajorId) {
+          const found = majors.find(m => m.id === nextMajorId);
+          if (found) activeMajor = found;
+        }
+        if (["he", "ar", "en"].includes(nextLang) && nextLang !== language) {
+          setLang(nextLang, { silentUrl: true });
+        }
+        let target = ORDER.includes(nextScreen) ? nextScreen : current;
+        if ((target === "doors" || target === "compare") && selected.length !== 2) target = "recommendations";
+        if ((target === "explore" || target === "simulation") && !activeMajor) target = selected.length === 2 ? "doors" : "questions";
+        go(target, { fromHistory: true, silentUrl: true, noScroll: true });
+        if (target === "questions") drawQuestion();
+      } finally {
+        window.__pmSuppressHistory = false;
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      if (typeof window.__pmHandleCampusPageshow === "function") {
+        window.__pmHandleCampusPageshow();
+      }
+      updateCampusLink();
+    });
   </script>
   <script src="video-simulator.js?v=2"></script>
   <script src="parallelme-all-majors.js?v=5"></script>
-  <script src="parallelme-smart-questions.js?v=12"></script>
+  <script src="parallelme-smart-questions.js?v=13"></script>
   <script src="report-pdf.js?v=5"></script>
   <script src="b2b-admin.js?v=5"></script>
   <script src="admission-calculator.js?v=2"></script>

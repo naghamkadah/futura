@@ -403,12 +403,82 @@
   let transition = 0, actionBusy = false, syncState = "saving", accountMessage = "";
   let saveTimer = null, writing = null, lastSaved = "", pendingSignup = null;
   let localFailed = false, accountNodes = null;
+  const CAMPUS_RETURN_KEY = "parallelme_campus_return";
+  const userStorageKey = (uid) => "parallelme_journey_user_" + uid;
+  function stateCoreObject() {
+    return {
+      v: 2,
+      language,
+      current,
+      qi,
+      answers,
+      notesByKey,
+      profile,
+      selected,
+      activeMajorId: activeMajor ? activeMajor.id : null,
+      scene,
+      returnToSummary: Boolean(returnToSummary),
+      uiFilters: typeof window.__pmGetUiFilters === "function" ? window.__pmGetUiFilters() : null
+    };
+  }
   function stateJSON() {
-    return JSON.stringify({ v:2, language, current, qi, answers, notesByKey, profile, selected,
-      activeMajorId:activeMajor ? activeMajor.id : null, scene });
+    return JSON.stringify(stateCoreObject());
+  }
+  function stateSnapshotJSON() {
+    return JSON.stringify({ ...stateCoreObject(), savedAt: Date.now() });
   }
   function readGuest() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (_) { return null; }
+  }
+  function readUserCache(uid) {
+    if (!uid) return null;
+    try { return JSON.parse(localStorage.getItem(userStorageKey(uid)) || "null"); } catch (_) { return null; }
+  }
+  function writeUserCache(uid, json) {
+    if (!uid) return;
+    try { localStorage.setItem(userStorageKey(uid), json || stateSnapshotJSON()); localFailed = false; }
+    catch (_) { localFailed = true; }
+  }
+  function readCampusReturn() {
+    try {
+      const raw = sessionStorage.getItem(CAMPUS_RETURN_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (_) { return null; }
+  }
+  function clearCampusReturn() {
+    try { sessionStorage.removeItem(CAMPUS_RETURN_KEY); } catch (_) {}
+  }
+  function campusReturnMatchesOwner(ret, uid) {
+    if (!ret) return false;
+    if (!ret.owner) return true;
+    return uid ? ret.owner === uid : ret.owner === "guest";
+  }
+  function applyCampusReturn(ret, allowUrl) {
+    const params = new URLSearchParams(window.location.search);
+    if (allowUrl) {
+      const l = params.get("lang"), s = params.get("screen"), m = params.get("major"), qStr = params.get("q");
+      if (["ar", "he", "en"].includes(l)) language = l;
+      if (ORDER.includes(s)) current = s;
+      if (m) activeMajor = majors.find(x => x.id === m) || activeMajor;
+      if (qStr !== null && qStr !== "") {
+        const qNum = parseInt(qStr, 10);
+        if (Number.isInteger(qNum) && qNum >= 0 && qNum < Q.length) qi = qNum;
+      }
+    }
+    if (ret) {
+      if (ret.langChanged && ["ar", "he", "en"].includes(ret.language)) language = ret.language;
+      else if (!allowUrl && ["ar", "he", "en"].includes(ret.language)) language = ret.language;
+      if (ORDER.includes(ret.screen)) current = ret.screen;
+      if (Number.isInteger(ret.qi) && ret.qi >= 0 && ret.qi < Q.length) qi = ret.qi;
+      if ([0, 1, 2].includes(ret.scene)) scene = ret.scene;
+      if (ret.activeMajorId) activeMajor = majors.find(x => x.id === ret.activeMajorId) || activeMajor;
+      if (typeof ret.returnToSummary === "boolean") returnToSummary = ret.returnToSummary;
+      if (ret.uiFilters && typeof window.__pmApplyUiFilters === "function") {
+        window.__pmApplyUiFilters(ret.uiFilters);
+      }
+    }
   }
   function restoreState(st) {
     stopListening();
@@ -432,18 +502,19 @@
     activeMajor = majors.find(m => m.id === st.activeMajorId) || null;
     if (ORDER.includes(st.current)) current = st.current;
     if ([0,1,2].includes(st.scene)) scene = st.scene;
-  }
-  function renderRestored(useURL) {
-    const params = new URLSearchParams(window.location.search);
-    if (useURL) {
-      const l = params.get("lang"), s = params.get("screen"), m = params.get("major");
-      if (["ar","he","en"].includes(l)) language = l;
-      if (ORDER.includes(s)) current = s;
-      if (m) activeMajor = majors.find(x => x.id === m) || activeMajor;
+    if (typeof st.returnToSummary === "boolean") returnToSummary = st.returnToSummary;
+    if (st.uiFilters && typeof window.__pmApplyUiFilters === "function") {
+      window.__pmApplyUiFilters(st.uiFilters);
     }
+  }
+  function renderRestored(useURL, campusRet, opts) {
+    applyCampusReturn(campusRet, useURL);
     if (["doors","compare"].includes(current) && selected.length !== 2) current = "recommendations";
     if (["explore","simulation"].includes(current) && !activeMajor) current = selected.length === 2 ? "doors" : "questions";
-    setLang(language); go(current);
+    const skipSave = Boolean(opts && opts.skipSave);
+    const silentUrl = Boolean(opts && opts.silentUrl);
+    setLang(language, { skipSave, silentUrl });
+    go(current, { skipSave, silentUrl, fromHistory: Boolean(opts && opts.fromHistory), noScroll: Boolean(opts && opts.noScroll) });
   }
   const ADMIN_EMAILS = new Set(["nnaghamqqdah@gmail.com"]);
   const ADMIN_CODE = "parallelme2026";
@@ -589,9 +660,10 @@
   }
   function saveState() {
     if (accountState === "guest" || accountState === "offline") {
-      try { localStorage.setItem(STORAGE_KEY,stateJSON()); localFailed = false; }
+      try { localStorage.setItem(STORAGE_KEY, stateSnapshotJSON()); localFailed = false; }
       catch (_) { localFailed = true; }
     } else if (accountState === "signed" && accountUser) {
+      writeUserCache(accountUser.uid, stateSnapshotJSON());
       if (stateJSON() !== lastSaved) {
         syncState = "saving";
         clearTimeout(saveTimer);
@@ -601,18 +673,59 @@
     paintAccount();
   }
   window.__pmSaveState = saveState;
+  window.__pmPrepareCampusNav = () => {
+    syncCurrentInputs();
+    const isSigned = accountState === "signed" && Boolean(accountUser);
+    const owner = isSigned ? accountUser.uid : "guest";
+    const guestUnlocked = !isSigned && isGuestUnlocked();
+    const retPayload = {
+      owner,
+      screen: current,
+      language,
+      qi,
+      scene,
+      activeMajorId: activeMajor ? activeMajor.id : null,
+      returnToSummary: Boolean(returnToSummary),
+      isGuestUnlocked: guestUnlocked,
+      uiFilters: typeof window.__pmGetUiFilters === "function" ? window.__pmGetUiFilters() : null,
+      langChanged: false,
+      savedAt: Date.now()
+    };
+    try { sessionStorage.setItem(CAMPUS_RETURN_KEY, JSON.stringify(retPayload)); } catch (_) {}
+    if (isSigned) {
+      writeUserCache(accountUser.uid, stateSnapshotJSON());
+      return flushAccount();
+    }
+    return null;
+  };
+  window.__pmHandleCampusPageshow = () => {
+    const ret = readCampusReturn();
+    if (!ret) return;
+    const uid = accountState === "signed" && accountUser ? accountUser.uid : null;
+    if (!campusReturnMatchesOwner(ret, uid)) return;
+    if (accountState === "loading") return;
+    clearCampusReturn();
+    if (ret.langChanged && ["he", "ar", "en"].includes(ret.language) && ret.language !== language) {
+      setLang(ret.language);
+    }
+    if (ret.uiFilters && typeof window.__pmApplyUiFilters === "function") {
+      window.__pmApplyUiFilters(ret.uiFilters);
+    }
+  };
   async function flushAccount() {
     clearTimeout(saveTimer);
     if (accountState !== "signed" || !accountUser || auth.currentUser?.uid !== accountUser.uid) return false;
     const user = accountUser, epoch = transition;
     while (writing) { await writing; if (transition !== epoch) return false; }
     const json = stateJSON();
+    const snapJson = stateSnapshotJSON();
+    writeUserCache(user.uid, snapJson);
     if (json === lastSaved) { syncState = "saved"; paintAccount(); return true; }
     syncState = "saving"; paintAccount();
     const task = (async () => {
       try {
         await FS.setDoc(FS.doc(db,"users",user.uid), {
-          journeyJson: json, fullName: accountName, updatedAt: FS.serverTimestamp()
+          journeyJson: snapJson, fullName: accountName, updatedAt: FS.serverTimestamp()
         }, {merge:true});
         if (transition === epoch && accountUser?.uid === user.uid) {
           lastSaved = json;
@@ -635,34 +748,83 @@
     const epoch = ++transition;
     clearTimeout(saveTimer);
     writing = null; lastSaved = ""; accountUser = user;
-    accountState = "loading"; accountMessage = ""; lockJourney(true); paintAccount();
+    accountState = "loading"; accountMessage = "";
+    window.__pmReadyForHistory = false;
+    lockJourney(true); paintAccount();
+    const rawCampusRet = readCampusReturn();
     if (!user) {
       accountName = "";
+      const campusRet = campusReturnMatchesOwner(rawCampusRet, null) ? rawCampusRet : null;
+      if (campusRet && campusRet.isGuestUnlocked) {
+        try { sessionStorage.setItem("parallelme_guest_unlocked", "1"); } catch (_) {}
+      }
       restoreState(readGuest());
-      renderRestored(initial);
-      accountState = "guest"; accountOpen = true; lockJourney(true); saveState();
+      const unlocked = isGuestUnlocked();
+      accountState = "guest";
+      accountOpen = !unlocked;
+      renderRestored(initial || Boolean(campusRet), campusRet, { skipSave: true, silentUrl: true, noScroll: Boolean(campusRet) });
+      if (campusRet) clearCampusReturn();
+      window.__pmReadyForHistory = true;
+      if (typeof window.__pmSyncUrlHistory === "function") window.__pmSyncUrlHistory(false);
+      if (typeof window.__pmUpdateCampusLink === "function") window.__pmUpdateCampusLink();
+      lockJourney(true);
+      saveState();
       return;
     }
     // Never display an earlier user's journey while fetching the next account.
-    restoreState(null); renderRestored(false);
+    window.__pmSuppressHistory = true;
+    try {
+      restoreState(null); renderRestored(false, null, { skipSave: true, silentUrl: true, noScroll: true });
+    } finally {
+      window.__pmSuppressHistory = false;
+    }
+    const localUserCache = readUserCache(user.uid);
+    const campusRet = campusReturnMatchesOwner(rawCampusRet, user.uid) ? rawCampusRet : null;
+    const applyLoadedUser = (loadedData, name, serverCoreJson, needsFlush) => {
+      accountName = name;
+      restoreState(loadedData);
+      lastSaved = serverCoreJson || "";
+      pendingSignup = null;
+      accountState = "signed"; accountOpen = false;
+      renderRestored(initial || Boolean(campusRet), campusRet, { skipSave: true, silentUrl: true, noScroll: Boolean(campusRet) });
+      if (campusRet) clearCampusReturn();
+      window.__pmReadyForHistory = true;
+      if (typeof window.__pmSyncUrlHistory === "function") window.__pmSyncUrlHistory(false);
+      if (typeof window.__pmUpdateCampusLink === "function") window.__pmUpdateCampusLink();
+      const curCore = stateJSON();
+      const dirty = needsFlush || curCore !== lastSaved;
+      syncState = dirty ? "saving" : "saved";
+      lockJourney(false); paintAccount();
+      writeUserCache(user.uid, stateSnapshotJSON());
+      if (dirty) saveState();
+    };
     try {
       const snap = await FS.getDocFromServer(FS.doc(db,"users",user.uid));
       if (transition !== epoch) return;
       const data = snap.exists() ? snap.data() : {};
       const seed = pendingSignup?.email === user.email?.toLowerCase() ? pendingSignup : null;
-      accountName = typeof data.fullName === "string" && data.fullName ? data.fullName : (seed?.name || user.displayName || "");
-      let loaded = null;
-      if (typeof data.journeyJson === "string") loaded = JSON.parse(data.journeyJson);
-      else if (!snap.exists() && seed?.guest) loaded = seed.guest;
-      restoreState(loaded);
-      renderRestored(false);
-      lastSaved = typeof data.journeyJson === "string" ? stateJSON() : "";
-      pendingSignup = null;
-      accountState = "signed"; accountOpen = false; syncState = lastSaved ? "saved" : "saving";
-      lockJourney(false); paintAccount();
-      if (!lastSaved) saveState();
+      const resolvedName = typeof data.fullName === "string" && data.fullName ? data.fullName : (seed?.name || user.displayName || "");
+      let serverObj = null;
+      let serverCore = "";
+      let serverSavedAt = 0;
+      if (typeof data.journeyJson === "string") {
+        serverObj = JSON.parse(data.journeyJson);
+        serverSavedAt = Number(serverObj?.savedAt) || (data.updatedAt && typeof data.updatedAt.toMillis === "function" ? data.updatedAt.toMillis() : 0);
+        const savedCopy = { ...serverObj };
+        delete savedCopy.savedAt;
+        serverCore = JSON.stringify(savedCopy);
+      } else if (!snap.exists() && seed?.guest) {
+        serverObj = seed.guest;
+      }
+      const localSavedAt = Number(localUserCache?.savedAt) || 0;
+      const useLocal = Boolean(localUserCache && localSavedAt > serverSavedAt && localSavedAt > 0);
+      const chosen = useLocal ? localUserCache : serverObj;
+      applyLoadedUser(chosen, resolvedName, serverCore, useLocal || !serverCore);
     } catch (_) {
-      if (transition === epoch) {
+      if (transition !== epoch) return;
+      if (localUserCache) {
+        applyLoadedUser(localUserCache, user.displayName || "", "", true);
+      } else {
         accountState = "loadError"; accountName = user.displayName || ""; paintAccount();
       }
     }
@@ -896,13 +1058,20 @@
     mountAccount();
     if (isAdminMode()) {
       accountState = "signed"; accountName = "Admin";
-      restoreState(readGuest()); renderRestored(true);
+      const rawCampusRet = readCampusReturn();
+      const campusRet = campusReturnMatchesOwner(rawCampusRet, null) ? rawCampusRet : null;
+      restoreState(readGuest());
+      renderRestored(true, campusRet, { skipSave: true, silentUrl: true, noScroll: Boolean(campusRet) });
+      if (campusRet) clearCampusReturn();
+      window.__pmReadyForHistory = true;
+      if (typeof window.__pmSyncUrlHistory === "function") window.__pmSyncUrlHistory(false);
+      if (typeof window.__pmUpdateCampusLink === "function") window.__pmUpdateCampusLink();
       lockJourney(false); paintAccount();
       return;
     }
     lockJourney(true);
     const startLang = params.get("lang");
-    if (["he","ar","en"].includes(startLang)) setLang(startLang);
+    if (["he","ar","en"].includes(startLang)) setLang(startLang, { skipSave: true, silentUrl: true });
     try {
       const sdk = "https://www.gstatic.com/firebasejs/13.5.0/";
       const [APP,authModule,storeModule] = await Promise.all([
@@ -925,14 +1094,48 @@
       try { window.dispatchEvent(new CustomEvent("parallelme:firebase-ready")); } catch {}
       let first = true;
       FA.onAuthStateChanged(auth,user => { const initial = first; first = false; void loadAccount(user,initial); }, () => {
-        accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(true); paintAccount();
+        const rawCampusRet = readCampusReturn();
+        const campusRet = campusReturnMatchesOwner(rawCampusRet, null) ? rawCampusRet : null;
+        if (campusRet && campusRet.isGuestUnlocked) {
+          try { sessionStorage.setItem("parallelme_guest_unlocked", "1"); } catch (_) {}
+        }
+        accountState="offline"; restoreState(readGuest());
+        renderRestored(true, campusRet, { skipSave: true, silentUrl: true, noScroll: Boolean(campusRet) });
+        if (campusRet) clearCampusReturn();
+        window.__pmReadyForHistory = true;
+        if (typeof window.__pmSyncUrlHistory === "function") window.__pmSyncUrlHistory(false);
+        if (typeof window.__pmUpdateCampusLink === "function") window.__pmUpdateCampusLink();
+        lockJourney(true); paintAccount();
       });
       window.addEventListener("online",() => { if (accountState==="signed" && stateJSON()!==lastSaved) void flushAccount(); });
+      window.addEventListener("pagehide",() => {
+        if (accountState==="signed" && accountUser) {
+          syncCurrentInputs();
+          writeUserCache(accountUser.uid, stateSnapshotJSON());
+          void flushAccount();
+        } else if (accountState==="guest" || accountState==="offline") {
+          syncCurrentInputs();
+        }
+      });
       document.addEventListener("visibilitychange",() => {
-        if (document.visibilityState==="hidden" && accountState==="signed") void flushAccount();
+        if (document.visibilityState==="hidden" && accountState==="signed") {
+          syncCurrentInputs();
+          void flushAccount();
+        }
       });
     } catch (_) {
-      accountState="offline"; restoreState(readGuest()); renderRestored(true); lockJourney(true); paintAccount();
+      const rawCampusRet = readCampusReturn();
+      const campusRet = campusReturnMatchesOwner(rawCampusRet, null) ? rawCampusRet : null;
+      if (campusRet && campusRet.isGuestUnlocked) {
+        try { sessionStorage.setItem("parallelme_guest_unlocked", "1"); } catch (_) {}
+      }
+      accountState="offline"; restoreState(readGuest());
+      renderRestored(true, campusRet, { skipSave: true, silentUrl: true, noScroll: Boolean(campusRet) });
+      if (campusRet) clearCampusReturn();
+      window.__pmReadyForHistory = true;
+      if (typeof window.__pmSyncUrlHistory === "function") window.__pmSyncUrlHistory(false);
+      if (typeof window.__pmUpdateCampusLink === "function") window.__pmUpdateCampusLink();
+      lockJourney(true); paintAccount();
     }
   }
 
@@ -1303,6 +1506,8 @@
     };
 
     el("qnext").textContent = qi === Q.length - 1 ? T("toSummary") : T("next");
+    if (typeof window.__pmUpdateCampusLink === "function") window.__pmUpdateCampusLink();
+    if (typeof window.__pmSyncUrlHistory === "function" && current === "questions") window.__pmSyncUrlHistory(false);
   }
 
   function previous() {
