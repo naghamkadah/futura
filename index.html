@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ParallelMe — יועץ AI אישי לבחירה בין תחומי לימוד</title>
-  <link rel="stylesheet" href="intro.css?v=2" />
+  <link rel="stylesheet" href="intro.css?v=3" />
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
@@ -38,7 +38,7 @@
   </style>
 </head>
 <body>
-  <script src="intro.js?v=3"></script>
+  <script src="intro.js?v=5"></script>
   <script>
     (function () {
       function goJourney(detail) {
@@ -53,7 +53,7 @@
       window.addEventListener("parallelme:intro-closing", function (e) { goJourney(e.detail); });
       window.addEventListener("parallelme:intro-complete", function (e) { goJourney(e.detail); });
       document.addEventListener("click", function (e) {
-        if (e.target.closest(".pmi-start, .pmi-skip")) {
+        if (e.target.closest(".pmi-start")) {
           setTimeout(function () { goJourney(); }, 180);
         }
       }, true);
