@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from server import ValidationError, compare_tracks, validate_ai_output  # noqa: E402
+from server import ExternalServiceError, ValidationError, _classify_gemini_exception, compare_tracks, validate_ai_output  # noqa: E402
 
 
 VALID_SAMPLE = {
@@ -77,6 +77,23 @@ def run_tests() -> None:
     assert "api_key" not in inj_res["data"]
     assert set(inj_res["data"].keys()) == set(VALID_SAMPLE.keys())
     print("[PASS] 4. Prompt-injection input returned normal validated contract without leaking any key")
+
+    # 5. Step D forced 429 retry test (1 initial + 2 retries = 3 attempts, using 0s test backoff)
+    os.environ["AI_FORCE_ERROR"] = "429"
+    try:
+        compare_tracks("test", retry_delays=(0, 0))
+        raise AssertionError("Expected ExternalServiceError for AI_FORCE_ERROR=429")
+    except ExternalServiceError as exc:
+        assert getattr(exc, "attempts", 0) == 3, f"Expected 3 attempts, got {getattr(exc, 'attempts', 0)}"
+        print(f"[PASS] 5. AI_FORCE_ERROR=429 performed 3 attempts (1 + 2 retries) and failed cleanly: {exc}")
+    finally:
+        os.environ.pop("AI_FORCE_ERROR", None)
+
+    # 6. Step D non-retryable errors (400, 403, daily quota 429)
+    assert _classify_gemini_exception(Exception("400 INVALID_ARGUMENT")).retryable is False
+    assert _classify_gemini_exception(Exception("403 PERMISSION_DENIED")).retryable is False
+    assert _classify_gemini_exception(Exception("429 Quota exceeded for the day")).retryable is False
+    print("[PASS] 6. 400, 403, and daily-quota 429 are non-retryable (0 retries)")
 
 
 if __name__ == "__main__":
