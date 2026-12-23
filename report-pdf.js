@@ -121,7 +121,7 @@
   <div class="no-print"><button class="print-btn" onclick="window.print()">${esc(t.printBtn)}</button></div>
   <div class="hdr">
     <div>
-      <div class="brand">FUT<span>URA</span></div>
+      <div class="brand">PARALLEL<span>ME</span> AI</div>
       <div class="sub">${esc(t.subtitle)}</div>
     </div>
     <div class="sub">${new Date().toLocaleDateString(lang === "he" ? "he-IL" : lang === "ar" ? "ar-EG" : "en-US")}</div>
@@ -154,7 +154,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "FUTURA-Report.html";
+      a.download = "Futura-Report.html";
       a.click();
       URL.revokeObjectURL(url);
     }
