@@ -5,7 +5,7 @@ html.intro-is-visible, body.intro-is-visible { overflow: hidden; }
 #parallelme-intro .pmi-film { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-3; }
 #parallelme-intro .pmi-shade { position:absolute; inset:0; z-index:-2; background:linear-gradient(180deg, rgba(9,24,21,.38) 0%, rgba(9,24,21,.10) 36%, rgba(9,24,21,.68) 75%, rgba(8,28,25,.89) 100%); }
 #parallelme-intro .pmi-glow {position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 50% 58%, transparent 10%, rgba(0,0,0,.12) 80%);}
-#parallelme-intro .pmi-header {position:absolute; top:clamp(16px,3vw,34px); left:clamp(16px,4vw,62px); right:clamp(16px,4vw,62px); display:flex; align-items:center; justify-content:space-between; gap:18px; direction:ltr;}
+#parallelme-intro .pmi-header {position:absolute; top:0; left:0; right:0; padding:clamp(16px,3vw,30px) clamp(16px,4vw,62px) 22px; background:linear-gradient(180deg, rgba(6,27,24,.92) 0%, rgba(6,27,24,.58) 68%, transparent 100%); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:space-between; gap:18px; direction:ltr;}
 #parallelme-intro .pmi-logo {font-size:clamp(1rem,2vw,1.4rem); font-weight:800; letter-spacing:-.04em; color:#FFF9EA; text-shadow:0 2px 12px rgba(0,0,0,.45); white-space:nowrap;}
 #parallelme-intro .pmi-logo span {color:#EDCB82;}
 #parallelme-intro .pmi-langs {display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
