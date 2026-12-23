@@ -111,12 +111,13 @@
       const eventsSnap = await FS.getDocs(FS.collection(db, "tenants", tenantId, "events"));
       const leadsSnap = await FS.getDocs(FS.collection(db, "tenants", tenantId, "leads"));
 
-      const agg = { sessions: 0, pdfExports: 0, videoPlays: 0, majorViews: {}, leads: [] };
+      const agg = { sessions: 0, pdfExports: 0, videoPlays: 0, admissionCalcs: 0, majorViews: {}, leads: [] };
       eventsSnap.forEach((doc) => {
         const d = doc.data() || {};
         if (d.type === "session") agg.sessions += 1;
         else if (d.type === "pdf_export") agg.pdfExports += 1;
         else if (d.type === "video_play") agg.videoPlays += 1;
+        else if (d.type === "admission_calc") agg.admissionCalcs += 1;
         else if (d.type === "major_view" && d.major) {
           agg.majorViews[d.major] = (agg.majorViews[d.major] || 0) + 1;
         }
@@ -150,6 +151,7 @@
     if (type === "session") data.sessions += 1;
     else if (type === "pdf_export") data.pdfExports += 1;
     else if (type === "video_play") data.videoPlays += 1;
+    else if (type === "admission_calc") data.admissionCalcs = (data.admissionCalcs || 0) + 1;
     else if (type === "major_view" && extra.major) {
       data.majorViews[extra.major] = (data.majorViews[extra.major] || 0) + 1;
     }
@@ -412,9 +414,10 @@
       sessions: Math.max(cloudData.sessions, localData.sessions),
       pdfExports: Math.max(cloudData.pdfExports, localData.pdfExports),
       videoPlays: Math.max(cloudData.videoPlays, localData.videoPlays),
+      admissionCalcs: Math.max(cloudData.admissionCalcs || 0, localData.admissionCalcs || 0),
       majorViews: Object.keys(cloudData.majorViews).length ? cloudData.majorViews : localData.majorViews,
       leads: cloudData.leads.length ? cloudData.leads : localData.leads
-    } : localData;
+    } : { ...localData, admissionCalcs: localData.admissionCalcs || 0 };
 
     const syncBadge = overlay.querySelector("#pm-b2b-sync-badge");
     if (cloudStatus === "synced") {
@@ -425,13 +428,14 @@
 
     overlay.querySelector("#pm-b2b-csv").onclick = () => exportTenantCsv(tenantId, merged);
 
-    const scope = window.__pmGetAdminScope && window.__pmGetAdminScope();
-    const isTenantLocked = Boolean(scope && scope.role === "tenant" && scope.tenantId);
-
     const topMajors = Object.entries(merged.majorViews || {})
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8);
     const maxViews = topMajors[0] ? topMajors[0][1] : 1;
+    const leadsCount = (merged.leads || []).length;
+    const conversionPct = merged.sessions > 0 ? Math.round((leadsCount / merged.sessions) * 100) : 0;
+    const totalMajorViews = Object.values(merged.majorViews || {}).reduce((s, v) => s + Number(v || 0), 0);
+    const studentUrl = `${window.location.origin}${window.location.pathname}?skipIntro=1&guest=1&org=${encodeURIComponent(tenantId)}`;
 
     const leadsRows = (merged.leads || []).slice(0, 20).map((l) => `
       <tr style="border-bottom:1px solid rgba(107,231,189,0.12);">
@@ -447,55 +451,48 @@
         <div style="background:rgba(107,231,189,0.08);border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:14px;">
           <div style="font-size:0.8rem;color:#99f6e4;">Student Sessions</div>
           <div style="font-size:1.6rem;font-weight:800;color:#6be7bd;">${merged.sessions}</div>
+          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">${totalMajorViews} major explorations</div>
         </div>
         <div style="background:rgba(235,199,131,0.08);border:1px solid rgba(235,199,131,0.25);border-radius:14px;padding:14px;">
           <div style="font-size:0.8rem;color:#fde68a;">Consultation Leads</div>
-          <div style="font-size:1.6rem;font-weight:800;color:#ebc783;">${(merged.leads || []).length}</div>
+          <div style="font-size:1.6rem;font-weight:800;color:#ebc783;">${leadsCount}</div>
+          <div style="font-size:0.74rem;color:#fde68a;margin-top:2px;">${conversionPct}% lead conversion</div>
         </div>
         <div style="background:rgba(107,231,189,0.08);border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:14px;">
           <div style="font-size:0.8rem;color:#99f6e4;">PDF Reports</div>
           <div style="font-size:1.6rem;font-weight:800;color:#fff;">${merged.pdfExports}</div>
+          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">${merged.admissionCalcs} admission checks</div>
         </div>
         <div style="background:rgba(107,231,189,0.08);border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:14px;">
-          <div style="font-size:0.8rem;color:#99f6e4;">3D Video Plays</div>
+          <div style="font-size:0.8rem;color:#99f6e4;">Future Video Plays</div>
           <div style="font-size:1.6rem;font-weight:800;color:#fff;">${merged.videoPlays}</div>
+          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">Tenant: ${escapeHtml(tenantId)}</div>
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
-        <div style="background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;">
-          <h3 style="margin:0 0 12px;font-size:1rem;color:#ebc783;">🎓 Top Majors (${escapeHtml(tenantId)})</h3>
-          ${topMajors.length ? topMajors.map(([m, c]) => `
-            <div style="margin-bottom:8px;">
-              <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:3px;">
-                <span>${escapeHtml(m)}</span><span style="color:#6be7bd;">${c}</span>
+      <div style="background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;margin-bottom:16px;">
+        <h3 style="margin:0 0 12px;font-size:1rem;color:#ebc783;">🎓 Top Chosen Majors (${escapeHtml(tenantId)})</h3>
+        ${topMajors.length ? topMajors.map(([m, c]) => {
+          const share = totalMajorViews > 0 ? Math.round((c / totalMajorViews) * 100) : 0;
+          return `
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;">
+                <span>${escapeHtml(m)}</span><span style="color:#6be7bd;">${c} (${share}%)</span>
               </div>
-              <div style="height:6px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
+              <div style="height:7px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
                 <div style="width:${Math.round((c / maxViews) * 100)}%;height:100%;background:linear-gradient(90deg,#6be7bd,#ebc783);"></div>
               </div>
             </div>
-          `).join("") : `<div style="color:#99f6e4;font-size:0.85rem;">No major views recorded for this institution yet.</div>`}
-        </div>
-
-        <div style="background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;">
-          <h3 style="margin:0 0 12px;font-size:1rem;color:#ebc783;">🎨 White-Label & Tenant Link</h3>
-          <div style="display:grid;gap:8px;font-size:0.85rem;">
-            <label>Institution Tenant ID ${isTenantLocked ? `<span style="color:#fde68a;">(🔒 Locked to your institution)</span>` : `(for ?org= link)`}
-              <input id="pm-wl-tenant" type="text" value="${escapeHtml(tenantId)}" ${isTenantLocked ? "disabled" : ""} style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:${isTenantLocked ? "#041411" : "#071f1b"};color:${isTenantLocked ? "#99f6e4" : "#fff"};" />
-            </label>
-            <label>Brand Name
-              <input id="pm-wl-brand" type="text" value="${escapeHtml(brandConfig.brandName || "FUTURA")}" style="width:100%;margin-top:4px;padding:7px 10px;border-radius:8px;border:1px solid rgba(107,231,189,0.3);background:#071f1b;color:#fff;" />
-            </label>
-            <div style="display:flex;gap:8px;">
-              <label style="flex:1;">Accent Mint <input id="pm-wl-mint" type="color" value="${escapeHtml((brandConfig.colors && brandConfig.colors.mint) || "#6be7bd")}" style="width:100%;height:34px;border:0;background:transparent;" /></label>
-              <label style="flex:1;">Accent Gold <input id="pm-wl-gold" type="color" value="${escapeHtml((brandConfig.colors && brandConfig.colors.gold) || "#ebc783")}" style="width:100%;height:34px;border:0;background:transparent;" /></label>
-            </div>
-            <button id="pm-wl-save" type="button" style="padding:8px 12px;border-radius:8px;border:0;background:#ebc783;color:#052e26;font-weight:700;cursor:pointer;">Save & Apply White-Label</button>
-          </div>
-        </div>
+          `;
+        }).join("") : `<div style="color:#99f6e4;font-size:0.85rem;">No major views recorded for this institution yet.</div>`}
       </div>
 
-      <div style="margin-top:16px;background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;overflow-x:auto;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:rgba(107,231,189,0.06);border:1px solid rgba(107,231,189,0.18);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:0.82rem;">
+        <span style="color:#99f6e4;overflow-wrap:anywhere;">🔗 Student Link: <strong style="color:#ecfdf5;">${escapeHtml(studentUrl)}</strong></span>
+        <button id="pm-copy-org-url" type="button" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(107,231,189,0.4);background:rgba(107,231,189,0.14);color:#6be7bd;font-weight:700;cursor:pointer;">📋 Copy Link</button>
+      </div>
+
+      <div style="background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;overflow-x:auto;">
         <h3 style="margin:0 0 10px;font-size:1rem;color:#ebc783;">📩 Student Consultation Leads (${escapeHtml(tenantId)})</h3>
         ${leadsRows ? `
           <table style="width:100%;border-collapse:collapse;font-size:0.86rem;text-align:start;">
@@ -513,26 +510,12 @@
       </div>
     `;
 
-    overlay.querySelector("#pm-wl-save").onclick = () => {
-      const nextTenant = isTenantLocked
-        ? tenantId
-        : sanitizeTenant(overlay.querySelector("#pm-wl-tenant").value);
-      const nextCfg = {
-        tenantId: nextTenant,
-        brandName: overlay.querySelector("#pm-wl-brand").value.trim() || "FUTURA",
-        colors: {
-          ...brandConfig.colors,
-          mint: overlay.querySelector("#pm-wl-mint").value,
-          gold: overlay.querySelector("#pm-wl-gold").value
-        }
-      };
-      try { localStorage.setItem(BRAND_KEY, JSON.stringify(nextCfg)); } catch {}
-      applyBrand(nextCfg);
-      const url = new URL(window.location.href);
-      url.searchParams.set("org", nextTenant);
-      window.history.replaceState({}, "", url.toString());
-      openB2bDashboard();
-    };
+    overlay.querySelector("#pm-copy-org-url")?.addEventListener("click", (e) => {
+      navigator.clipboard?.writeText(studentUrl).then(() => {
+        e.currentTarget.textContent = "✓ Copied!";
+        setTimeout(() => { e.currentTarget.textContent = "📋 Copy Link"; }, 1400);
+      }).catch(() => {});
+    });
   }
 
   window.pmOpenB2bDashboard = openB2bDashboard;
