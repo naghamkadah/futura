@@ -388,21 +388,21 @@
     overlay.id = "pm-b2b-modal";
     overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(3,12,10,0.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;";
     overlay.innerHTML = `
-      <div style="width:100%;max-width:860px;max-height:92vh;overflow-y:auto;background:#071f1b;border:1px solid rgba(107,231,189,0.35);border-radius:20px;padding:24px;color:#ecfdf5;box-shadow:0 24px 80px rgba(0,0,0,0.6);">
+      <div dir="rtl" style="width:100%;max-width:860px;max-height:92vh;overflow-y:auto;background:#071f1b;border:1px solid rgba(107,231,189,0.35);border-radius:20px;padding:24px;color:#ecfdf5;box-shadow:0 24px 80px rgba(0,0,0,0.6);">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(107,231,189,0.18);padding-bottom:14px;">
           <div>
-            <h2 style="margin:0;color:#ebc783;font-size:1.3rem;">📊 B2B Institution Dashboard</h2>
+            <h2 style="margin:0;color:#ebc783;font-size:1.3rem;">📊 לוח בקרה ונתונים למוסד (B2B)</h2>
             <div style="margin-top:4px;font-size:0.85rem;color:#99f6e4;">
-              Tenant Scope: <strong style="color:#6be7bd;">${escapeHtml(tenantId)}</strong> ·
-              <span id="pm-b2b-sync-badge">⏳ Checking Firestore sync...</span>
+              מזהה מוסד: <strong style="color:#6be7bd;">${escapeHtml(tenantId)}</strong> ·
+              <span id="pm-b2b-sync-badge">⏳ בודק סנכרון ענן...</span>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="pm-b2b-csv" type="button" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(107,231,189,0.4);background:rgba(107,231,189,0.14);color:#6be7bd;font-weight:700;cursor:pointer;">⬇️ Export CSV</button>
-            <button id="pm-b2b-close" type="button" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;cursor:pointer;">✕ Close</button>
+            <button id="pm-b2b-csv" type="button" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(107,231,189,0.4);background:rgba(107,231,189,0.14);color:#6be7bd;font-weight:700;cursor:pointer;">⬇️ ייצוא CSV</button>
+            <button id="pm-b2b-close" type="button" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;cursor:pointer;">✕ סגירה</button>
           </div>
         </div>
-        <div id="pm-b2b-body" style="margin-top:16px;">Loading analytics for <strong>${escapeHtml(tenantId)}</strong>...</div>
+        <div id="pm-b2b-body" style="margin-top:16px;">טוען נתונים עבור <strong>${escapeHtml(tenantId)}</strong>...</div>
       </div>
     `;
     document.body.appendChild(overlay);
@@ -421,9 +421,9 @@
 
     const syncBadge = overlay.querySelector("#pm-b2b-sync-badge");
     if (cloudStatus === "synced") {
-      syncBadge.innerHTML = `<span style="color:#6be7bd;">☁️ Firestore Cloud Synced (Isolated to ${escapeHtml(tenantId)})</span>`;
+      syncBadge.innerHTML = `<span style="color:#6be7bd;">☁️ מסונכרן לענן (מבודד ל-${escapeHtml(tenantId)})</span>`;
     } else {
-      syncBadge.innerHTML = `<span style="color:#fde68a;">💾 Local Cache Active (Enable Firestore /tenants/{tenantId}/* rules for multi-device sync)</span>`;
+      syncBadge.innerHTML = `<span style="color:#fde68a;">💾 שמירה מקומית פעילה (לסנכרון בין מכשירים יש להפעיל חוקי Firestore)</span>`;
     }
 
     overlay.querySelector("#pm-b2b-csv").onclick = () => exportTenantCsv(tenantId, merged);
@@ -449,29 +449,29 @@
     overlay.querySelector("#pm-b2b-body").innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;">
         <div style="background:rgba(107,231,189,0.08);border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:14px;">
-          <div style="font-size:0.8rem;color:#99f6e4;">Student Sessions</div>
+          <div style="font-size:0.8rem;color:#99f6e4;">סשנים של סטודנטים</div>
           <div style="font-size:1.6rem;font-weight:800;color:#6be7bd;">${merged.sessions}</div>
-          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">${totalMajorViews} major explorations</div>
+          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">${totalMajorViews} צפיות במסלולים</div>
         </div>
         <div style="background:rgba(235,199,131,0.08);border:1px solid rgba(235,199,131,0.25);border-radius:14px;padding:14px;">
-          <div style="font-size:0.8rem;color:#fde68a;">Consultation Leads</div>
+          <div style="font-size:0.8rem;color:#fde68a;">פניות לייעוץ</div>
           <div style="font-size:1.6rem;font-weight:800;color:#ebc783;">${leadsCount}</div>
-          <div style="font-size:0.74rem;color:#fde68a;margin-top:2px;">${conversionPct}% lead conversion</div>
+          <div style="font-size:0.74rem;color:#fde68a;margin-top:2px;">${conversionPct}% שיעור המרה</div>
         </div>
         <div style="background:rgba(107,231,189,0.08);border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:14px;">
-          <div style="font-size:0.8rem;color:#99f6e4;">PDF Reports</div>
+          <div style="font-size:0.8rem;color:#99f6e4;">דוחות PDF שהופקו</div>
           <div style="font-size:1.6rem;font-weight:800;color:#fff;">${merged.pdfExports}</div>
-          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">${merged.admissionCalcs} admission checks</div>
+          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">${merged.admissionCalcs} בדיקות קבלה</div>
         </div>
         <div style="background:rgba(107,231,189,0.08);border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:14px;">
-          <div style="font-size:0.8rem;color:#99f6e4;">Future Video Plays</div>
+          <div style="font-size:0.8rem;color:#99f6e4;">צפיות בסרטון העתיד</div>
           <div style="font-size:1.6rem;font-weight:800;color:#fff;">${merged.videoPlays}</div>
-          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">Tenant: ${escapeHtml(tenantId)}</div>
+          <div style="font-size:0.74rem;color:#99f6e4;margin-top:2px;">מוסד: ${escapeHtml(tenantId)}</div>
         </div>
       </div>
 
       <div style="background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;margin-bottom:16px;">
-        <h3 style="margin:0 0 12px;font-size:1rem;color:#ebc783;">🎓 Top Chosen Majors (${escapeHtml(tenantId)})</h3>
+        <h3 style="margin:0 0 12px;font-size:1rem;color:#ebc783;">🎓 התחומים המבוקשים ביותר (${escapeHtml(tenantId)})</h3>
         ${topMajors.length ? topMajors.map(([m, c]) => {
           const share = totalMajorViews > 0 ? Math.round((c / totalMajorViews) * 100) : 0;
           return `
@@ -484,36 +484,36 @@
               </div>
             </div>
           `;
-        }).join("") : `<div style="color:#99f6e4;font-size:0.85rem;">No major views recorded for this institution yet.</div>`}
+        }).join("") : `<div style="color:#99f6e4;font-size:0.85rem;">טרם נרשמו צפיות בתחומי לימוד עבור מוסד זה.</div>`}
       </div>
 
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:rgba(107,231,189,0.06);border:1px solid rgba(107,231,189,0.18);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:0.82rem;">
-        <span style="color:#99f6e4;overflow-wrap:anywhere;">🔗 Student Link: <strong style="color:#ecfdf5;">${escapeHtml(studentUrl)}</strong></span>
-        <button id="pm-copy-org-url" type="button" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(107,231,189,0.4);background:rgba(107,231,189,0.14);color:#6be7bd;font-weight:700;cursor:pointer;">📋 Copy Link</button>
+        <span style="color:#99f6e4;overflow-wrap:anywhere;">🔗 קישור לסטודנטים: <strong dir="ltr" style="color:#ecfdf5;">${escapeHtml(studentUrl)}</strong></span>
+        <button id="pm-copy-org-url" type="button" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(107,231,189,0.4);background:rgba(107,231,189,0.14);color:#6be7bd;font-weight:700;cursor:pointer;">📋 העתקת קישור</button>
       </div>
 
       <div style="background:#051512;border:1px solid rgba(107,231,189,0.2);border-radius:14px;padding:16px;overflow-x:auto;">
-        <h3 style="margin:0 0 10px;font-size:1rem;color:#ebc783;">📩 Student Consultation Leads (${escapeHtml(tenantId)})</h3>
+        <h3 style="margin:0 0 10px;font-size:1rem;color:#ebc783;">📩 בקשות ייעוץ מסטודנטים (${escapeHtml(tenantId)})</h3>
         ${leadsRows ? `
           <table style="width:100%;border-collapse:collapse;font-size:0.86rem;text-align:start;">
             <thead>
               <tr style="border-bottom:1px solid rgba(107,231,189,0.25);color:#99f6e4;">
-                <th style="padding:6px;">Student</th>
-                <th style="padding:6px;">Contact</th>
-                <th style="padding:6px;">Majors</th>
-                <th style="padding:6px;">Date</th>
+                <th style="padding:6px;">שם הסטודנט/ית</th>
+                <th style="padding:6px;">פרטי התקשרות</th>
+                <th style="padding:6px;">תחומים נבחרים</th>
+                <th style="padding:6px;">תאריך</th>
               </tr>
             </thead>
             <tbody>${leadsRows}</tbody>
           </table>
-        ` : `<div style="color:#99f6e4;font-size:0.85rem;">No student consultation requests for ${escapeHtml(tenantId)} yet.</div>`}
+        ` : `<div style="color:#99f6e4;font-size:0.85rem;">אין עדיין בקשות ייעוץ עבור ${escapeHtml(tenantId)}.</div>`}
       </div>
     `;
 
     overlay.querySelector("#pm-copy-org-url")?.addEventListener("click", (e) => {
       navigator.clipboard?.writeText(studentUrl).then(() => {
-        e.currentTarget.textContent = "✓ Copied!";
-        setTimeout(() => { e.currentTarget.textContent = "📋 Copy Link"; }, 1400);
+        e.currentTarget.textContent = "✓ הועתק!";
+        setTimeout(() => { e.currentTarget.textContent = "📋 העתקת קישור"; }, 1400);
       }).catch(() => {});
     });
   }
