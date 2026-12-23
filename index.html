@@ -41,7 +41,10 @@
   <script src="intro.js?v=6"></script>
   <script>
     (function () {
+      let navigating = false;
       function goJourney(detail) {
+        if (navigating) return;
+        navigating = true;
         var url = new URL("parallelme-journey.html", window.location.href);
         var cur = new URLSearchParams(window.location.search);
         cur.forEach(function (v, k) {
