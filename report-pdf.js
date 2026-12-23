@@ -121,7 +121,7 @@
   <div class="no-print"><button class="print-btn" onclick="window.print()">${esc(t.printBtn)}</button></div>
   <div class="hdr">
     <div>
-      <div class="brand">PARALLEL<span>ME</span> AI</div>
+      <div class="brand">✦ <span>FUTURA</span></div>
       <div class="sub">${esc(t.subtitle)}</div>
     </div>
     <div class="sub">${new Date().toLocaleDateString(lang === "he" ? "he-IL" : lang === "ar" ? "ar-EG" : "en-US")}</div>
