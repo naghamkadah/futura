@@ -14,13 +14,13 @@
     overlay.id = 'parallelme-intro';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'ParallelMe opening video');
+    overlay.setAttribute('aria-label', 'FUTURA opening video');
     overlay.innerHTML = `
       <video class="pmi-film" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
         <source src="assets/intro-futures.mp4" type="video/mp4">
       </video>
       <div class="pmi-shade"></div><div class="pmi-glow"></div>
-      <div class="pmi-header"><span class="pmi-logo">✦ Parallel<span>Me</span></span><div class="pmi-langs" role="group" aria-label="Language">
+      <div class="pmi-header"><span class="pmi-logo">✦ FUTURA</span><div class="pmi-langs" role="group" aria-label="Language">
       ${Object.entries(labels).map(([key,label]) => `<button type="button" class="pmi-lang" data-intro-lang="${key}" aria-pressed="${key === lang}">${label}</button>`).join('')}
       </div></div>
       <div class="pmi-content"><p class="pmi-label"></p><h1 class="pmi-title"><span class="pmi-title-a"></span><br><span class="pmi-gold pmi-title-b"></span></h1><p class="pmi-subtitle"></p><button type="button" class="pmi-start"><span class="pmi-start-text"></span><span aria-hidden="true">←</span></button></div>
@@ -49,13 +49,19 @@
     }));
     const close = () => {
       video.pause();
-      video.removeAttribute('autoplay');
       document.documentElement.classList.remove('intro-is-visible');
       document.body.classList.remove('intro-is-visible');
-      overlay.hidden = true;
-      const firstQuestion = document.getElementById('question-text');
-      if (firstQuestion) { firstQuestion.setAttribute('tabindex', '-1'); firstQuestion.focus({preventScroll: true}); }
+      window.dispatchEvent(new CustomEvent('parallelme:intro-complete', { detail: { lang } }));
     };
+    window.addEventListener('pageshow', () => {
+      overlay.hidden = false;
+      document.documentElement.classList.add('intro-is-visible');
+      document.body.classList.add('intro-is-visible');
+      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    });
     overlay.querySelector('.pmi-start').addEventListener('click', close);
     overlay.querySelector('.pmi-mute').addEventListener('click', e => {
       video.muted = !video.muted;
