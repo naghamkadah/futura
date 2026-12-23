@@ -206,7 +206,7 @@
   async function initBrandConfig() {
     let base = {};
     try {
-      const res = await fetch("brand-config.json?v=3", { cache: "no-store" });
+      const res = await fetch("brand-config.json?v=2", { cache: "no-store" });
       if (res.ok) base = await res.json();
     } catch {}
     try {
@@ -370,7 +370,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `futura-${tenantId}-analytics.csv`;
+    a.download = `parallelme-${tenantId}-analytics.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
