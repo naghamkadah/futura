@@ -71,7 +71,7 @@
     return l === "ar" || l === "en" ? l : "he";
   }
 
-  async function loadSceneImages() {
+  async function loadSceneImages(neededThemes) {
     const map = {
       wakeup: "assets/scene-wakeup.jpg?v=14",
       dorm_cooking: "assets/scene-dorm-cooking.jpg?v=14",
@@ -87,13 +87,20 @@
       campus: "assets/scene-campus.jpg?v=14",
       work: "assets/scene-work.jpg?v=14"
     };
-    await Promise.all(Object.entries(map).map(([k, src]) => new Promise((resolve) => {
+    const entries = Array.isArray(neededThemes) && neededThemes.length
+      ? neededThemes.filter((k) => map[k]).map((k) => [k, map[k]])
+      : Object.entries(map);
+    const loadOne = ([k, src]) => new Promise((resolve) => {
       if (videoState.sceneImages[k]) return resolve();
       const img = new Image();
       img.onload = () => { videoState.sceneImages[k] = img; resolve(); };
       img.onerror = resolve;
       img.src = src;
-    })));
+    });
+    if (entries.length) {
+      await loadOne(entries[0]); // Start playback immediately once Scene 1 is ready
+      entries.slice(1).forEach((entry) => { void loadOne(entry); });
+    }
   }
 
   function updateVideoPlayerUI() {
@@ -586,7 +593,7 @@
     if (videoSeekBar) videoSeekBar.value = 0;
     videoModal.hidden = false;
 
-    await loadSceneImages();
+    await loadSceneImages(videoState.scenes.map((s) => s.theme));
     videoState.scenes = buildScenes(fieldName, data);
     videoStatusText.textContent = lang === "ar" ? "الفيديو جاهز — يمكنك الإيقاف، التقديم، أو التكبير." : lang === "en" ? "Ready — click video to pause, scrub timeline, or expand." : "הסרטון מוכן — אפשר לעצור, לדלג על ציר הזמן ולהגדיל למסך מלא.";
     videoState.sceneIndex = 0;
