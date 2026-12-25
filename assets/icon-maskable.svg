@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#195c49"/>
+      <stop offset="55%" stop-color="#0b3128"/>
+      <stop offset="100%" stop-color="#041512"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c4"/>
+      <stop offset="48%" stop-color="#ebc783"/>
+      <stop offset="100%" stop-color="#c39247"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8ffdf"/>
+      <stop offset="100%" stop-color="#3cd2a2"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed safe background for Android maskable icons -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(0.76) translate(-256 -256)">
+    <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gold)" stroke-width="6" stroke-opacity="0.6"/>
+    <circle cx="256" cy="256" r="168" fill="none" stroke="url(#mint)" stroke-width="3" stroke-opacity="0.4"/>
+    <path d="M174 344 V230 A42 42 0 0 1 258 230 V344" fill="none" stroke="url(#mint)" stroke-width="11" stroke-linecap="round" stroke-opacity="0.9"/>
+    <path d="M254 344 V230 A42 42 0 0 1 338 230 V344" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round" stroke-opacity="0.96"/>
+    <path d="M256 96 L266 132 L302 142 L266 152 L256 188 L246 152 L210 142 L246 132 Z" fill="url(#gold)"/>
+    <text x="256" y="398" text-anchor="middle" fill="url(#gold)" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="7">FUTURA</text>
+  </g>
+</svg>
