@@ -441,8 +441,9 @@
       if (ORDER.includes(s)) current = s;
       if (m) activeMajor = majors.find(x => x.id === m) || activeMajor;
     }
+    if (current === "simulation") current = selected.length === 2 ? "compare" : (activeMajor ? "explore" : "recommendations");
     if (["doors","compare"].includes(current) && selected.length !== 2) current = "recommendations";
-    if (["explore","simulation"].includes(current) && !activeMajor) current = selected.length === 2 ? "doors" : "questions";
+    if (current === "explore" && !activeMajor) current = selected.length === 2 ? "doors" : "questions";
     setLang(language); go(current);
   }
   let adminScope = null;
@@ -486,8 +487,7 @@
       ["recommendations", "המלצות"],
       ["doors", "שערים"],
       ["explore", "חקירה"],
-      ["compare", "השוואה"],
-      ["simulation", "הדמיה"]
+      ["compare", "השוואה"]
     ];
     const ensureSampleSelection = () => {
       if (selected.length !== 2 && Array.isArray(majors) && majors.length >= 2) {

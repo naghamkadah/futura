@@ -569,8 +569,7 @@
         <div id="pm-allmajors"></div>
         <div class="actions" style="margin-top: 28px">
           <button type="button" class="button outline" data-t="backDoors" onclick="go('doors')">← חזרה לשערים</button>
-          <button type="button" class="button" data-t="toCompare" onclick="go('compare')">⚖️ השוואה בין שני המסלולים</button>
-          <button type="button" class="button primary" data-t="toSim" onclick="startSimulation()">🎬 צפייה בהדמיית העתיד</button>
+          <button type="button" class="button primary" data-t="toCompare" onclick="go('compare')">⚖️ השוואה בין שני המסלולים</button>
         </div>
         <p class="small" data-t="disclaimer"></p>
       </div>
@@ -584,8 +583,8 @@
       <div class="panel" id="compareContainer"></div>
     </section>
 
-    <!-- 7. SIMULATION -->
-    <section class="screen" id="simulation">
+    <!-- 7. SIMULATION (hidden — removed from journey navigation) -->
+    <section class="screen" id="simulation" hidden>
       <div class="eyebrow" data-t="eyebrowSim">✦ יום בעתיד האפשרי שלך ✦</div>
       <h2 class="title" id="simTitle"></h2>
       <p class="subtitle" data-t="simSub">הדמיה של יום בחיי סטודנט ויום עבודה אפשרי במסלול שבחרתם.</p>
@@ -728,11 +727,11 @@
       }
     };
 
-    const ORDER = ["questions", "summary", "recommendations", "doors", "explore", "compare", "simulation"];
+    const ORDER = ["questions", "summary", "recommendations", "doors", "explore", "compare"];
     const NAV_LABELS = {
-      he: { questions: "שאלון", summary: "סיכום", recommendations: "המלצות", doors: "דלתות", explore: "המסלול", compare: "השוואה", simulation: "הדמיה" },
-      ar: { questions: "الأسئلة", summary: "الملخص", recommendations: "التوصيات", doors: "البوّابات", explore: "التخصص", compare: "المقارنة", simulation: "المحاكاة" },
-      en: { questions: "Questions", summary: "Summary", recommendations: "Matches", doors: "Doors", explore: "Explore", compare: "Compare", simulation: "Simulate" }
+      he: { questions: "שאלון", summary: "סיכום", recommendations: "המלצות", doors: "דלתות", explore: "המסלול", compare: "השוואה" },
+      ar: { questions: "الأسئلة", summary: "الملخص", recommendations: "التوصيات", doors: "البوّابات", explore: "التخصص", compare: "المقارنة" },
+      en: { questions: "Questions", summary: "Summary", recommendations: "Matches", doors: "Doors", explore: "Explore", compare: "Compare" }
     };
 
     let language = "he";
@@ -947,6 +946,7 @@
     }
 
     function go(id, fromPopState) {
+      if (id === "simulation") id = selected.length === 2 ? "compare" : (activeMajor ? "explore" : "recommendations");
       if (!ORDER.includes(id)) id = "questions";
       if (id === "doors" && selected.length !== 2) return;
       if (id === "compare" && selected.length !== 2) return;
@@ -1325,7 +1325,7 @@
   </script>
   <script src="video-simulator.js?v=7"></script>
   <script src="parallelme-all-majors.js?v=8"></script>
-  <script src="parallelme-smart-questions.js?v=22"></script>
+  <script src="parallelme-smart-questions.js?v=23"></script>
   <script src="report-pdf.js?v=7"></script>
   <script src="b2b-admin.js?v=9"></script>
   <script src="admission-calculator.js?v=2"></script>
