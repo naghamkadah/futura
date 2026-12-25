@@ -448,6 +448,7 @@
   let adminScope = null;
   let adminDenied = false;
   const localAdmin = ["localhost","127.0.0.1"].includes(location.hostname);
+  const codeLogin = localAdmin || Boolean(window.futuraCompareUrl);
   const codeLabels = {
     he:["קוד מנהלת","הזיני את הסיסמה שבחרת לחשבון הניהול.","הקוד שגוי. נסי שוב."],
     ar:["كود المديرة","أدخلي كلمة السر التي اخترتِها لحساب المديرة.","الكود غير صحيح. حاولي مرة أخرى."],
@@ -697,7 +698,7 @@
     n.copyWrap.hidden = accountMode !== "signup" || !readGuest()?.answers?.length; n.copyLabel.textContent = AT("copy");
     n.submit.textContent = accountMode === "signup" ? AT("submitSignup") : AT("submitLogin");
     n.forgot.textContent = AT("forgot"); n.forgot.hidden = accountMode !== "login";
-    const codeOnly = localAdmin && accountMode === "admin";
+    const codeOnly = codeLogin && accountMode === "admin";
     n.email.closest("label").hidden = codeOnly;
     n.email.disabled = codeOnly;
     n.privacy.hidden = codeOnly;
@@ -792,7 +793,7 @@
       accountMessage = "";
       paintAccount();
       n.password.value = "";
-      (localAdmin ? n.password : n.email).focus();
+      (codeLogin ? n.password : n.email).focus();
     };
     n.form.onsubmit = async e => {
       e.preventDefault();
@@ -813,6 +814,15 @@
             const response = await fetch("./admin.local.json", {cache:"no-store", redirect:"error"});
             if (!response.ok) throw new Error("Admin configuration missing");
             loginEmail = (await response.json()).email;
+          } else if (accountMode === "admin" && codeLogin) {
+            const result = await fetch(window.futuraCompareUrl, {
+              method:"POST", redirect:"error", credentials:"omit", cache:"no-store",
+              headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({action:"admin-login", password}), signal:AbortSignal.timeout(15000)
+            });
+            if (result.status === 401) throw {code:"auth/invalid-credential"};
+            if (!result.ok) throw new Error("Admin service unavailable");
+            loginEmail = (await result.json()).email;
           }
           await FA.signInWithEmailAndPassword(auth,loginEmail,password);
         }

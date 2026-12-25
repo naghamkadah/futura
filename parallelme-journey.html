@@ -1019,12 +1019,18 @@
       searchInput.addEventListener("input", applyMajorFilter);
     }
   </script>
+  <!-- Set this to the verified HTTPS production origin when the API is provisioned. -->
+  <script>
+    const hostedApi = "https://futura-api-one.vercel.app";
+    window.futuraCompareUrl = location.hostname === "naghamkadah.github.io"
+      ? (hostedApi ? hostedApi + "/api/compare" : null) : "/api/compare";
+  </script>
   <script src="video-simulator.js?v=7"></script>
   <script src="parallelme-all-majors.js?v=7"></script>
-  <script src="parallelme-smart-questions.js?v=19"></script>
+  <script src="parallelme-smart-questions.js?v=20"></script>
   <script src="report-pdf.js?v=7"></script>
   <script src="b2b-admin.js?v=9"></script>
   <script src="admission-calculator.js?v=2"></script>
-  <script src="ai-compare-client.js?v=2"></script>
+  <script src="ai-compare-client.js?v=3"></script>
 </body>
 </html>

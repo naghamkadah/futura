@@ -62,8 +62,19 @@
 
       try {
         const input = comparison(lang);
-        const res = await fetch("/api/compare", {
-          method: "POST", headers: {"Content-Type":"application/json"},
+        const endpoint = window.futuraCompareUrl;
+        if (!endpoint) {
+          resultBox.textContent = msg[1];
+          return;
+        }
+        const headers = {"Content-Type":"application/json"};
+        if (!["localhost","127.0.0.1"].includes(location.hostname)) {
+          const user = window.__pmFirebase?.getAuth()?.currentUser;
+          if (!user) throw Error("Sign in required");
+          headers.Authorization = "Bearer " + await user.getIdToken();
+        }
+        const res = await fetch(endpoint, {
+          method: "POST", headers, credentials:"omit", redirect:"error",
           body: JSON.stringify(input), signal: AbortSignal.timeout(60000)
         });
         if (!res.ok) throw Error("Service unavailable");
