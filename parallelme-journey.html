@@ -1233,11 +1233,20 @@
       society: new Set(["education", "social_work", "communications", "design", "criminology", "political_ir", "agriculture_env"])
     };
     const TOP_MATCH_LIMIT = 6;
-    const CAT_LABELS = {
-      he: [["top", "⭐ המתאימים ביותר (6)"], ["all", "הכל (26)"], ["tech", "💻 הייטק והנדסה"], ["health", "🩺 רפואה ובריאות"], ["biz", "📊 כלכלה וניהול"], ["society", "⚖️ חברה, חינוך ועיצוב"]],
-      ar: [["top", "⭐ الأكثر ملاءمة (6)"], ["all", "الكل (26)"], ["tech", "💻 هايتك وهندسة"], ["health", "🩺 طب وصحة"], ["biz", "📊 اقتصاد وإدارة"], ["society", "⚖️ مجتمع، تعليم وتصميم"]],
-      en: [["top", "⭐ Top Matches (6)"], ["all", "All (26)"], ["tech", "💻 Tech & Eng"], ["health", "🩺 Health & Med"], ["biz", "📊 Business & Law"], ["society", "⚖️ Society & Design"]]
-    };
+    function getEffectiveTopLimit() {
+      const n = Number(window.__pmTopMatchCount);
+      return Number.isInteger(n) && n >= 2 && n <= TOP_MATCH_LIMIT ? n : TOP_MATCH_LIMIT;
+    }
+    function getCatLabels(langCode) {
+      const topN = getEffectiveTopLimit();
+      const total = Array.isArray(majors) ? majors.length : 26;
+      const map = {
+        he: [["top", `⭐ המתאימים ביותר (${topN})`], ["all", `הכל (${total})`], ["tech", "💻 הייטק והנדסה"], ["health", "🩺 רפואה ובריאות"], ["biz", "📊 כלכלה וניהול"], ["society", "⚖️ חברה, חינוך ועיצוב"]],
+        ar: [["top", `⭐ الأكثر ملاءمة (${topN})`], ["all", `الكل (${total})`], ["tech", "💻 هايتك وهندسة"], ["health", "🩺 طب وصحة"], ["biz", "📊 اقتصاد وإدارة"], ["society", "⚖️ مجتمع، تعليم وتصميم"]],
+        en: [["top", `⭐ Top Matches (${topN})`], ["all", `All (${total})`], ["tech", "💻 Tech & Eng"], ["health", "🩺 Health & Med"], ["biz", "📊 Business & Law"], ["society", "⚖️ Society & Design"]]
+      };
+      return map[langCode] || map.he;
+    }
     let activeCat = "top";
     let showAllBtn = document.getElementById("pm-toggle-all-recs");
     function ensureToggleAllBtn() {
@@ -1262,6 +1271,7 @@
       const q = (searchInput?.value || "").trim().toLowerCase();
       const cards = el("majorCards")?.children || [];
       const total = cards.length;
+      const topLimit = getEffectiveTopLimit();
       const isTopOnly = !q && activeCat === "top";
       const allowedNames = (activeCat === "all" || activeCat === "top")
         ? null
@@ -1273,25 +1283,26 @@
         const txt = card.textContent.toLowerCase();
         const matchSearch = !q || txt.includes(q);
         const matchCat = !allowedNames || [...allowedNames].some(n => n && txt.includes(n));
-        const matchTop = !isTopOnly || rank < TOP_MATCH_LIMIT || isSel;
+        const matchTop = !isTopOnly || rank < topLimit || isSel;
         card.style.display = matchSearch && matchCat && matchTop ? "" : "none";
         idx++;
       }
+      renderCatPills();
       const toggleBtn = ensureToggleAllBtn();
       if (toggleBtn) {
-        const showToggle = !q && (activeCat === "top" || activeCat === "all") && total > TOP_MATCH_LIMIT;
+        const showToggle = !q && (activeCat === "top" || activeCat === "all") && total > topLimit;
         toggleBtn.hidden = !showToggle;
         if (showToggle) {
           toggleBtn.textContent = activeCat === "top"
             ? (language === "ar" ? `عرض جميع التخصصات (${total}) ↓` : language === "en" ? `Show all majors (${total}) ↓` : `הצגת כל התחומים (${total}) ↓`)
-            : (language === "ar" ? `عرض الأكثر ملاءمة فقط (${TOP_MATCH_LIMIT}) ↑` : language === "en" ? `Show top matches only (${TOP_MATCH_LIMIT}) ↑` : `הצגת המתאימים ביותר בלבד (${TOP_MATCH_LIMIT}) ↑`);
+            : (language === "ar" ? `عرض الأكثر ملاءمة فقط (${topLimit}) ↑` : language === "en" ? `Show top matches only (${topLimit}) ↑` : `הצגת המתאימים ביותר בלבד (${topLimit}) ↑`);
         }
       }
     }
     window.__pmApplyMajorFilter = applyMajorFilter;
     function renderCatPills() {
       if (!catWrap) return;
-      const list = CAT_LABELS[language] || CAT_LABELS.he;
+      const list = getCatLabels(language);
       catWrap.innerHTML = list.map(([id, label]) => `<button type="button" class="pm-cat-pill" data-cat="${id}" aria-pressed="${id === activeCat}">${label}</button>`).join("");
       catWrap.querySelectorAll(".pm-cat-pill").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1325,7 +1336,7 @@
   </script>
   <script src="video-simulator.js?v=7"></script>
   <script src="parallelme-all-majors.js?v=8"></script>
-  <script src="parallelme-smart-questions.js?v=23"></script>
+  <script src="parallelme-smart-questions.js?v=24"></script>
   <script src="report-pdf.js?v=7"></script>
   <script src="b2b-admin.js?v=9"></script>
   <script src="admission-calculator.js?v=2"></script>

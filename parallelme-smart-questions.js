@@ -341,6 +341,48 @@
       margin-bottom: 16px;
       line-height: 1.6;
     }
+    .pm-rec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .pm-rec-rank {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ebc783;
+      background: rgba(235, 199, 131, 0.14);
+      border: 1px solid rgba(235, 199, 131, 0.45);
+      border-radius: 999px;
+      padding: 2px 9px;
+      direction: ltr;
+    }
+    .pm-rec-meter {
+      margin: 6px 0 8px;
+    }
+    .pm-rec-meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #b7ded0;
+      margin-bottom: 4px;
+    }
+    .pm-rec-meter-head b { color: #93f7d2; direction: ltr; }
+    .pm-rec-meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(6, 27, 24, 0.85);
+      overflow: hidden;
+      border: 1px solid rgba(107, 231, 189, 0.18);
+    }
+    .pm-rec-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6be7bd, #ebc783);
+    }
     .pm-rec-badge {
       display: inline-block;
       font-size: 12px;
@@ -1788,6 +1830,17 @@
   function buildRecs() {
     const list = smartRank();
     const enoughData = list[0].totalSignals >= 2;
+    const topScore = Math.max(1, list[0].score || 1);
+    const secondScore = list[1]?.score ?? 0;
+    const qualifiedCount = enoughData
+      ? list.filter(m => m.score >= 3).length
+      : 0;
+    // Show genuinely strong/good matches (score >= 3), bounded to [2, 6]
+    const dynamicTopLimit = enoughData
+      ? Math.min(6, Math.max(2, qualifiedCount))
+      : 6;
+    window.__pmTopMatchCount = dynamicTopLimit;
+
     el("reasons").textContent = enoughData ? T("recBannerEnough") : T("recBannerLow");
     const notice = el("recNotice");
     if (notice) {
@@ -1795,6 +1848,7 @@
       if (!enoughData) notice.textContent = T("recBannerLow");
     }
 
+    const fitLabel = language === "he" ? "מדד התאמה משוער" : language === "en" ? "Indicative fit" : "مؤشر توافق إرشادي";
     const root = el("majorCards");
     root.replaceChildren();
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1805,23 +1859,42 @@
       b.type = "button";
       b.className = "major" + (isSel ? " selected" : "");
       b.dataset.rank = String(i);
+      b.dataset.score = String(m.score);
       b.dataset.majorId = m.id;
       b.dataset.selected = isSel ? "1" : "0";
+      b.dataset.fitQualified = (enoughData && m.score >= 3) ? "1" : "0";
+
       let badgeCls = "explore", badgeText = T("fitExplore");
       if (!enoughData) {
         badgeCls = "explore";
         badgeText = T("fitInsufficient");
-      } else if (i < 2 && m.score >= 5) {
+      } else if (m.score >= 5 && (i < 2 || m.score >= secondScore)) {
         badgeCls = "strong";
         badgeText = T("fitStrong");
       } else if (m.score >= 3) {
         badgeCls = "good";
         badgeText = T("fitGood");
       }
+
+      const showMeter = enoughData && m.score > 0;
+      const meterPct = showMeter
+        ? Math.round(Math.max(15, Math.min(96, (m.score / topScore) * 95)))
+        : 0;
+      const meterHtml = showMeter
+        ? `<div class="pm-rec-meter">
+            <div class="pm-rec-meter-head"><span>${esc(fitLabel)}</span><b>${meterPct}%</b></div>
+            <div class="pm-rec-meter-track"><div class="pm-rec-meter-fill" style="width:${meterPct}%"></div></div>
+          </div>`
+        : "";
+
       const influences = smartReason(m);
       b.innerHTML = `
-        <span class="pm-rec-badge ${badgeCls}">${esc(badgeText)}</span>
+        <div class="pm-rec-top">
+          <span class="pm-rec-badge ${badgeCls}">${esc(badgeText)}</span>
+          <span class="pm-rec-rank">#${i + 1}</span>
+        </div>
         <h3>${m.icon} ${esc(t(m.name))}</h3>
+        ${meterHtml}
         <div class="pm-rec-block">
           <strong>${esc(T("whyLabel"))}</strong> ${esc(t(m.study))}
           <strong>${esc(T("influencesLabel"))}</strong> ${esc(influences)}
