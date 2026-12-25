@@ -1232,25 +1232,63 @@
       biz: new Set(["economics", "business", "accounting", "law", "marketing"]),
       society: new Set(["education", "social_work", "communications", "design", "criminology", "political_ir", "agriculture_env"])
     };
+    const TOP_MATCH_LIMIT = 6;
     const CAT_LABELS = {
-      he: [["all", "הכל (26)"], ["tech", "💻 הייטק והנדסה"], ["health", "🩺 רפואה ובריאות"], ["biz", "📊 כלכלה וניהול"], ["society", "⚖️ חברה, חינוך ועיצוב"]],
-      ar: [["all", "الكل (26)"], ["tech", "💻 هايتك وهندسة"], ["health", "🩺 طب وصحة"], ["biz", "📊 اقتصاد وإدارة"], ["society", "⚖️ مجتمع، تعليم وتصميم"]],
-      en: [["all", "All (26)"], ["tech", "💻 Tech & Eng"], ["health", "🩺 Health & Med"], ["biz", "📊 Business & Law"], ["society", "⚖️ Society & Design"]]
+      he: [["top", "⭐ המתאימים ביותר (6)"], ["all", "הכל (26)"], ["tech", "💻 הייטק והנדסה"], ["health", "🩺 רפואה ובריאות"], ["biz", "📊 כלכלה וניהול"], ["society", "⚖️ חברה, חינוך ועיצוב"]],
+      ar: [["top", "⭐ الأكثر ملاءمة (6)"], ["all", "الكل (26)"], ["tech", "💻 هايتك وهندسة"], ["health", "🩺 طب وصحة"], ["biz", "📊 اقتصاد وإدارة"], ["society", "⚖️ مجتمع، تعليم وتصميم"]],
+      en: [["top", "⭐ Top Matches (6)"], ["all", "All (26)"], ["tech", "💻 Tech & Eng"], ["health", "🩺 Health & Med"], ["biz", "📊 Business & Law"], ["society", "⚖️ Society & Design"]]
     };
-    let activeCat = "all";
+    let activeCat = "top";
+    let showAllBtn = document.getElementById("pm-toggle-all-recs");
+    function ensureToggleAllBtn() {
+      const root = el("majorCards");
+      if (!root) return null;
+      if (!showAllBtn) {
+        showAllBtn = document.createElement("button");
+        showAllBtn.type = "button";
+        showAllBtn.id = "pm-toggle-all-recs";
+        showAllBtn.className = "button outline";
+        showAllBtn.style.cssText = "display:block;margin:16px auto 4px;font-size:13.5px;min-height:42px;";
+        showAllBtn.addEventListener("click", () => {
+          activeCat = activeCat === "all" ? "top" : "all";
+          renderCatPills();
+          applyMajorFilter();
+        });
+        root.after(showAllBtn);
+      }
+      return showAllBtn;
+    }
     function applyMajorFilter() {
       const q = (searchInput?.value || "").trim().toLowerCase();
       const cards = el("majorCards")?.children || [];
-      const allowedNames = activeCat === "all"
+      const total = cards.length;
+      const isTopOnly = !q && activeCat === "top";
+      const allowedNames = (activeCat === "all" || activeCat === "top")
         ? null
         : new Set(majors.filter(m => CAT_MAP[activeCat]?.has(m.id)).map(m => (m.name?.[language] || "").toLowerCase()));
+      let idx = 0;
       for (const card of cards) {
+        const rank = card.dataset && card.dataset.rank !== undefined ? Number(card.dataset.rank) : idx;
+        const isSel = card.dataset && card.dataset.selected === "1";
         const txt = card.textContent.toLowerCase();
         const matchSearch = !q || txt.includes(q);
         const matchCat = !allowedNames || [...allowedNames].some(n => n && txt.includes(n));
-        card.style.display = matchSearch && matchCat ? "" : "none";
+        const matchTop = !isTopOnly || rank < TOP_MATCH_LIMIT || isSel;
+        card.style.display = matchSearch && matchCat && matchTop ? "" : "none";
+        idx++;
+      }
+      const toggleBtn = ensureToggleAllBtn();
+      if (toggleBtn) {
+        const showToggle = !q && (activeCat === "top" || activeCat === "all") && total > TOP_MATCH_LIMIT;
+        toggleBtn.hidden = !showToggle;
+        if (showToggle) {
+          toggleBtn.textContent = activeCat === "top"
+            ? (language === "ar" ? `عرض جميع التخصصات (${total}) ↓` : language === "en" ? `Show all majors (${total}) ↓` : `הצגת כל התחומים (${total}) ↓`)
+            : (language === "ar" ? `عرض الأكثر ملاءمة فقط (${TOP_MATCH_LIMIT}) ↑` : language === "en" ? `Show top matches only (${TOP_MATCH_LIMIT}) ↑` : `הצגת המתאימים ביותר בלבד (${TOP_MATCH_LIMIT}) ↑`);
+        }
       }
     }
+    window.__pmApplyMajorFilter = applyMajorFilter;
     function renderCatPills() {
       if (!catWrap) return;
       const list = CAT_LABELS[language] || CAT_LABELS.he;
@@ -1271,8 +1309,10 @@
             ? "🔍 Quick filter across 26 majors..."
             : "🔍 סינון מהיר מתוך 26 תחומים...";
         renderCatPills();
+        applyMajorFilter();
       };
       updateSearchPh();
+      new MutationObserver(updateSearchPh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       ["ar", "he", "en"].forEach(code => el(code).addEventListener("click", updateSearchPh));
       searchInput.addEventListener("input", applyMajorFilter);
     }
@@ -1285,7 +1325,7 @@
   </script>
   <script src="video-simulator.js?v=7"></script>
   <script src="parallelme-all-majors.js?v=8"></script>
-  <script src="parallelme-smart-questions.js?v=21"></script>
+  <script src="parallelme-smart-questions.js?v=22"></script>
   <script src="report-pdf.js?v=7"></script>
   <script src="b2b-admin.js?v=9"></script>
   <script src="admission-calculator.js?v=2"></script>
