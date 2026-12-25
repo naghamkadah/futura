@@ -435,9 +435,9 @@
 
   // Account integration: guest data remains local; authenticated data belongs to /users/{uid}.
   const accountText = {
-    ar: { account:"حسابي الشخصي", guest:"سجّل الدخول للمتابعة وحفظ رحلتك الشخصية", loading:"جارٍ تحميل حسابك…", login:"تسجيل الدخول", signup:"إنشاء حساب جديد", name:"الاسم الكامل", email:"البريد الإلكتروني", pass:"كلمة المرور", forgot:"نسيت كلمة المرور؟", submitLogin:"دخول", submitSignup:"إنشاء الحساب", logout:"تسجيل الخروج", save:"حفظ الآن", saved:"✓ محفوظ بحسابك", saving:"جارٍ الحفظ…", unsaved:"لم يتم الحفظ بعد — حاول مرة أخرى", loadError:"تعذّر تحميل بيانات الحساب. حاول مجددًا قبل المتابعة.", retry:"إعادة المحاولة", offline:"تعذّر الاتصال بنظام الحسابات. تحقّق من اتصالك وأعد المحاولة.", resetSent:"إذا كان البريد مسجّلًا، سيصلك رابط تعيين كلمة مرور جديدة.", invalid:"تحقّق من البريد وكلمة المرور.", exists:"لا يمكن إنشاء الحساب بهذا البريد. جرّب تسجيل الدخول.", weak:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.", generic:"تعذّر إتمام العملية. تأكّد من الاتصال وحاول مجددًا.", copy:"احفظ إجاباتي الحالية من وضع الضيف في حسابي الجديد", privacy:"إجاباتك وتقدّمك يُحفظان في حسابك الشخصي.", close:"إغلاق", confirmExit:"لم يكتمل حفظ التغييرات. هل تريد الخروج دون حفظها؟", connected:"مرحبًا", enterEmail:"اكتب بريدك الإلكتروني أولًا.", localError:"تعذّر الحفظ على هذا الجهاز." },
-    he: { account:"החשבון שלי", guest:"התחברו כדי להמשיך ולשמור את המסע האישי שלכם", loading:"טוענים את החשבון…", login:"התחברות", signup:"יצירת חשבון", name:"שם מלא", email:"כתובת דוא״ל", pass:"סיסמה", forgot:"שכחת סיסמה?", submitLogin:"כניסה", submitSignup:"יצירת חשבון", logout:"התנתקות", save:"שמירה עכשיו", saved:"✓ נשמר בחשבון שלך", saving:"שומרים…", unsaved:"טרם נשמר — נסו שוב", loadError:"לא הצלחנו לטעון את נתוני החשבון. נסו שוב לפני המשך.", retry:"ניסיון חוזר", offline:"לא ניתן להתחבר למערכת החשבונות. בדקו את החיבור ונסו שוב.", resetSent:"אם הדוא״ל רשום, יישלח קישור לאיפוס הסיסמה.", invalid:"בדקו את כתובת הדוא״ל והסיסמה.", exists:"לא ניתן ליצור חשבון עם דוא״ל זה. נסו להתחבר.", weak:"הסיסמה חייבת לכלול לפחות 6 תווים.", generic:"הפעולה נכשלה. בדקו את החיבור ונסו שוב.", copy:"שמירת התשובות הנוכחיות מהאורח בחשבון החדש", privacy:"התשובות וההתקדמות שלך יישמרו בחשבון האישי.", close:"סגירה", confirmExit:"השינויים טרם נשמרו. להתנתק ללא שמירה?", connected:"שלום", enterEmail:"הזינו תחילה כתובת דוא״ל.", localError:"לא הצלחנו לשמור במכשיר זה." },
-    en: { account:"My account", guest:"Sign in to continue and save your personal journey", loading:"Loading your account…", login:"Log in", signup:"Create account", name:"Full name", email:"Email address", pass:"Password", forgot:"Forgot password?", submitLogin:"Log in", submitSignup:"Create account", logout:"Log out", save:"Save now", saved:"✓ Saved to your account", saving:"Saving…", unsaved:"Not saved yet — please retry", loadError:"Could not load your account data. Retry before continuing.", retry:"Retry", offline:"Could not connect to accounts. Check your connection and try again.", resetSent:"If this email is registered, a password reset link will be sent.", invalid:"Check your email and password.", exists:"Unable to create an account with that email. Try logging in.", weak:"Password must contain at least 6 characters.", generic:"Something went wrong. Check your connection and try again.", copy:"Save my current guest answers to my new account", privacy:"Your answers and progress are saved to your personal account.", close:"Close", confirmExit:"Changes have not been saved. Log out without saving?", connected:"Welcome", enterEmail:"Enter your email address first.", localError:"Could not save on this device." }
+    ar: { account:"حسابي الشخصي", guest:"أول مرة بتستخدم FUTURA؟ اختار «إنشاء حساب جديد» قبل تسجيل الدخول.", newUser:"أول مرة؟", returning:"عندك حساب؟", signupHint:"أدخل اسمك وإيميلك واختَر كلمة سر خاصة بحساب FUTURA.", loading:"جارٍ تحميل حسابك…", login:"تسجيل الدخول", signup:"إنشاء حساب جديد", name:"الاسم الكامل", email:"البريد الإلكتروني", pass:"كلمة المرور", forgot:"نسيت كلمة المرور؟", submitLogin:"دخول", submitSignup:"إنشاء الحساب", logout:"تسجيل الخروج", save:"حفظ الآن", saved:"✓ محفوظ بحسابك", saving:"جارٍ الحفظ…", unsaved:"لم يتم الحفظ بعد — حاول مرة أخرى", loadError:"تعذّر تحميل بيانات الحساب. حاول مجددًا قبل المتابعة.", retry:"إعادة المحاولة", offline:"تعذّر الاتصال بنظام الحسابات. تحقّق من اتصالك وأعد المحاولة.", resetSent:"إذا كان البريد مسجّلًا، سيصلك رابط تعيين كلمة مرور جديدة.", invalid:"تحقّق من البريد وكلمة المرور.", exists:"لا يمكن إنشاء الحساب بهذا البريد. جرّب تسجيل الدخول.", weak:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.", generic:"تعذّر إتمام العملية. تأكّد من الاتصال وحاول مجددًا.", copy:"احفظ إجاباتي الحالية من وضع الضيف في حسابي الجديد", privacy:"إجاباتك وتقدّمك يُحفظان في حسابك الشخصي.", close:"إغلاق", confirmExit:"لم يكتمل حفظ التغييرات. هل تريد الخروج دون حفظها؟", connected:"مرحبًا", enterEmail:"اكتب بريدك الإلكتروني أولًا.", localError:"تعذّر الحفظ على هذا الجهاز." },
+    he: { account:"החשבון שלי", guest:"פעם ראשונה ב־FUTURA? בחרו ביצירת חשבון לפני ההתחברות.", newUser:"פעם ראשונה?", returning:"כבר יש לכם חשבון?", signupHint:"הזינו שם וכתובת אימייל ובחרו סיסמה לחשבון FUTURA.", loading:"טוענים את החשבון…", login:"התחברות", signup:"יצירת חשבון", name:"שם מלא", email:"כתובת דוא״ל", pass:"סיסמה", forgot:"שכחת סיסמה?", submitLogin:"כניסה", submitSignup:"יצירת חשבון", logout:"התנתקות", save:"שמירה עכשיו", saved:"✓ נשמר בחשבון שלך", saving:"שומרים…", unsaved:"טרם נשמר — נסו שוב", loadError:"לא הצלחנו לטעון את נתוני החשבון. נסו שוב לפני המשך.", retry:"ניסיון חוזר", offline:"לא ניתן להתחבר למערכת החשבונות. בדקו את החיבור ונסו שוב.", resetSent:"אם הדוא״ל רשום, יישלח קישור לאיפוס הסיסמה.", invalid:"בדקו את כתובת הדוא״ל והסיסמה.", exists:"לא ניתן ליצור חשבון עם דוא״ל זה. נסו להתחבר.", weak:"הסיסמה חייבת לכלול לפחות 6 תווים.", generic:"הפעולה נכשלה. בדקו את החיבור ונסו שוב.", copy:"שמירת התשובות הנוכחיות מהאורח בחשבון החדש", privacy:"התשובות וההתקדמות שלך יישמרו בחשבון האישי.", close:"סגירה", confirmExit:"השינויים טרם נשמרו. להתנתק ללא שמירה?", connected:"שלום", enterEmail:"הזינו תחילה כתובת דוא״ל.", localError:"לא הצלחנו לשמור במכשיר זה." },
+    en: { account:"My account", guest:"New to FUTURA? Create an account before logging in.", newUser:"First visit?", returning:"Already registered?", signupHint:"Enter your name and email, then choose a password for FUTURA.", loading:"Loading your account…", login:"Log in", signup:"Create account", name:"Full name", email:"Email address", pass:"Password", forgot:"Forgot password?", submitLogin:"Log in", submitSignup:"Create account", logout:"Log out", save:"Save now", saved:"✓ Saved to your account", saving:"Saving…", unsaved:"Not saved yet — please retry", loadError:"Could not load your account data. Retry before continuing.", retry:"Retry", offline:"Could not connect to accounts. Check your connection and try again.", resetSent:"If this email is registered, a password reset link will be sent.", invalid:"Check your email and password.", exists:"Unable to create an account with that email. Try logging in.", weak:"Password must contain at least 6 characters.", generic:"Something went wrong. Check your connection and try again.", copy:"Save my current guest answers to my new account", privacy:"Your answers and progress are saved to your personal account.", close:"Close", confirmExit:"Changes have not been saved. Log out without saving?", connected:"Welcome", enterEmail:"Enter your email address first.", localError:"Could not save on this device." }
   };
   const AT = k => (accountText[language] || accountText.he)[k];
   let accountState = "loading", accountMode = "login", accountOpen = false;
@@ -717,7 +717,7 @@
     n.status.textContent = accountState === "loading" ? AT("loading") :
       accountState === "loadError" ? AT("loadError") : accountState === "offline" ? AT("offline") :
       signed ? (AT("connected") + " " + (accountName || accountUser.email || "") + " · " + AT(syncState)) :
-      (localFailed ? AT("localError") : AT("guest"));
+      (localFailed ? AT("localError") : AT(accountMode === "signup" ? "signupHint" : "guest"));
     n.status.setAttribute("role","status");
     n.toggle.textContent = accountOpen ? AT("close") : AT("login") + " / " + AT("signup");
     n.toggle.hidden = true;
@@ -731,7 +731,10 @@
     admin.disabled = actionBusy;
     admin.hidden = accountMode === "admin";
     if (guest && accountMode === "admin") n.heading.textContent = adminTitle;
-    n.login.textContent = AT("login"); n.signup.textContent = AT("signup");
+    for (const [button, hint, label] of [[n.signup,"newUser","signup"], [n.login,"returning","login"]]) {
+      button.querySelector("small").textContent = AT(hint);
+      button.querySelector("strong").textContent = AT(label);
+    }
     n.login.setAttribute("aria-pressed",String(accountMode==="login"));
     n.signup.setAttribute("aria-pressed",String(accountMode==="signup"));
     n.nameWrap.hidden = accountMode !== "signup"; n.name.required = accountMode === "signup";
@@ -780,6 +783,9 @@
       #pm-account .pm-account-status {flex:1 1 200px;min-width:0;font-size:13px;overflow-wrap:break-word;line-height:1.45}
       #pm-account button {border:1px solid #ddc78a99;border-radius:11px;background:#174f40;color:#f5e1b6;padding:9px 13px;font:inherit;cursor:pointer}
       #pm-account button[aria-pressed="true"] {background:#daca94;color:#123e32}
+      #pm-account :is(#pm-account-login,#pm-account-signup) {min-width:0;padding:9px 4px;white-space:normal;line-height:1.35}
+      #pm-account button small {display:block;font-size:13px;margin-bottom:3px}
+      #pm-account button strong {display:block;font-size:15px}
       #pm-account button:disabled {opacity:.6;cursor:wait}
       #pm-account form {display:grid;gap:10px;max-width:460px;margin-top:14px}
       #pm-account label {display:grid;gap:5px;font-size:13px}
@@ -800,7 +806,7 @@
       #pm-account.pm-account-gate form > .pm-account-row:first-child {display:grid;grid-template-columns:1fr 1fr;gap:8px}
       #pm-account.pm-account-gate form > .pm-account-row:last-child {display:grid;gap:9px}
       #pm-account.pm-account-gate form label:not(.pm-account-check) {font-size:14px}
-      #pm-account.pm-account-gate input:not([type="checkbox"]) {min-height:46px}
+      #pm-account.pm-account-gate input:not([type="checkbox"]) {min-height:46px;font-size:16px}
       #pm-account.pm-account-gate #pm-account-submit {background:linear-gradient(135deg,#e6c979,#f2dda0);border:0;color:#143d2d;font-weight:800;min-height:45px}
       #pm-account.pm-account-gate #pm-account-forgot {background:transparent;border-color:transparent}
       #pm-account.pm-account-gate #pm-account-msg {text-align:center}
@@ -811,7 +817,7 @@
     panel.id = "pm-account";
     panel.innerHTML = `<div class="pm-account-row"><strong class="pm-account-title" id="pm-account-heading"></strong><span class="pm-account-status" id="pm-account-status" aria-live="polite"></span><button type="button" id="pm-account-toggle"></button><button type="button" id="pm-account-save" hidden></button><button type="button" id="pm-account-retry" hidden></button><button type="button" id="pm-account-logout" hidden></button></div>
       <form id="pm-account-form" hidden>
-        <div class="pm-account-row"><button type="button" id="pm-account-login"></button><button type="button" id="pm-account-signup"></button></div>
+        <div class="pm-account-row"><button type="button" id="pm-account-signup"><small></small><strong></strong></button><button type="button" id="pm-account-login"><small></small><strong></strong></button></div>
         <label id="pm-account-name-wrap"><span id="pm-account-name-label"></span><input id="pm-account-name" autocomplete="name" maxlength="100"></label>
         <label><span id="pm-account-email-label"></span><input id="pm-account-email" type="email" autocomplete="email" required dir="ltr"></label>
         <label><span id="pm-account-pass-label"></span><input id="pm-account-password" type="password" minlength="6" required dir="ltr"></label>
@@ -1038,6 +1044,24 @@
     }
   }
 
+  function micHelp(status, reason) {
+    if (!status) return;
+    const [label, ios, android, other, capture] = ({
+      ar: ["إعدادات الميكروفون", "على iPhone افتح الموقع في Safari، ثم قائمة الصفحة بجانب العنوان ← إعدادات الموقع ← الميكروفون ← سماح.", "في Chrome على أندرويد اضغط رمز إعدادات الموقع بجانب العنوان ← الأذونات ← الميكروفون ← سماح.", "من إعدادات الموقع بجانب العنوان، اسمح للميكروفون. تأكد أيضًا أن المتصفح يملك إذن الميكروفون في إعدادات الجهاز، ثم جرّب مجددًا.", "تعذّر تشغيل الميكروفون. تأكّد من توصيله وأغلق أي تطبيق يستخدمه، ثم أعد المحاولة."],
+      he: ["הגדרות המיקרופון", "ב־iPhone פתחו את האתר ב־Safari. בתפריט הדף ליד הכתובת בחרו בהגדרות האתר, במיקרופון ואז באישור.", "ב־Chrome באנדרואיד לחצו על סמל הגדרות האתר ליד הכתובת, בחרו בהרשאות ואפשרו גישה למיקרופון.", "אפשרו גישה למיקרופון בהגדרות האתר ליד הכתובת. בדקו גם שלדפדפן יש הרשאה בהגדרות המכשיר ונסו שוב.", "המיקרופון לא זמין. בדקו את החיבור וסגרו יישומים שמשתמשים בו לפני ניסיון נוסף."],
+      en: ["Microphone settings", "On iPhone or iPad, open this page in Safari. Open the page menu beside the address, then Website Settings → Microphone → Allow.", "In Chrome on Android, tap the site controls next to the address, then Permissions → Microphone → Allow.", "Allow microphone access in the site settings beside the address. Check that the browser also has microphone permission in device settings, then try again.", "The microphone is unavailable. Check its connection and close other apps using it, then try again."]
+    })[language] || [];
+    status.textContent = reason === "denied" ? T("micDenied") : reason === "capture" ? capture : T("micError");
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "⚙️ " + label;
+    summary.style.cssText = "cursor:pointer;padding:12px 0;font-weight:700;color:#f2d79a";
+    const ua = navigator.userAgent;
+    const apple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    details.append(summary, apple ? ios : /Android/.test(ua) ? android : other);
+    status.append(details);
+  }
+
   function voiceClick() {
     const status = document.getElementById("pm-voice-status");
     if (listening) {
@@ -1073,7 +1097,8 @@
     rec.onerror = (event) => {
       if (status) {
         const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
-        status.textContent = denied ? T("micDenied") : T("micError");
+        if (denied || event.error === "audio-capture") micHelp(status, denied ? "denied" : "capture");
+        else status.textContent = T("micError");
       }
       stopListening();
     };
@@ -1086,9 +1111,9 @@
         btn.setAttribute("aria-pressed", "true");
         btn.textContent = T("micListening");
       }
-      if (status) status.textContent = T("micTranscriptReady");
-    } catch (_) {
-      if (status) status.textContent = T("micError");
+      if (status) status.textContent = "";
+    } catch (err) {
+      micHelp(status, ["NotAllowedError","SecurityError"].includes(err.name) ? "denied" : "error");
       stopListening();
     }
   }
@@ -1277,7 +1302,7 @@
 
     toolbar.append(mic, saveInd);
 
-    const status = document.createElement("p");
+    const status = document.createElement("div");
     status.id = "pm-voice-status";
     status.className = "pm-status";
     status.setAttribute("role", "status");
