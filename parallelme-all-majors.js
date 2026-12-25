@@ -1729,7 +1729,7 @@
   window.pmSimulationData = (id, lang) => {
     const track = DATA[id]?.[lang];
     if (!track) return null;
-    return {courses:track.subjects.slice(0, 3), job:track.careers[0], workday:track.workday};
+    return {courses:track.subjects.slice(0, 3), job:track.careers[0], studentDay:track.studentDay, workday:track.workday};
   };
   function defaultCalc(major) {
     return {

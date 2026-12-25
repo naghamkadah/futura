@@ -296,22 +296,159 @@
     .simstage {
       position: relative;
       overflow: hidden;
-      height: 400px;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      max-height: 520px;
+      width: 100%;
       border: 1px solid #93dab073;
       border-radius: 22px;
-      background: linear-gradient(180deg, #0a2b26 0%, #195347 58%, #08201b 59%, #0c2822 100%);
-      display: grid;
-      place-items: center;
+      background: #061b18;
+      box-shadow: 0 18px 48px #00000066;
     }
-    .sun { position: absolute; border-radius: 50%; width: 150px; height: 150px; top: 45px; left: 25%; background: radial-gradient(circle, #f3d58f 10%, #c2ae6a80 35%, transparent 75%); filter: blur(5px); animation: float 7s ease-in-out alternate infinite; }
-    .building { position: absolute; bottom: 20%; left: 10%; width: 80%; height: 46%; background: repeating-linear-gradient(90deg, #0a2926 0 47px, #528b7760 48px 67px, #0a2926 68px 92px); border: 2px solid #a2ddbc62; border-radius: 12px 12px 0 0; box-shadow: 0 0 35px #79cf9a17; }
-    .sim-person { position: absolute; bottom: 17%; font-size: 96px; filter: drop-shadow(0 0 30px #95f0ba5c); animation: walk 3s ease-in-out infinite alternate; }
-    @keyframes walk { to { transform: translateX(-18px); } }
-    .simcaption { position: absolute; right: 14px; left: 14px; bottom: 14px; background: #051f1ad9; border: 1px solid #e7cc8666; border-radius: 13px; padding: 13px; text-align: center; color: #fff1cc; }
-    .simulation-meta { color: #b8ddcb; text-align: center; margin: 14px 0; line-height: 1.7; }
-    .scene-dots { display: flex; justify-content: center; gap: 8px; margin-top: 13px; }
-    .scene-dots i { height: 7px; width: 28px; background: #537e69; border-radius: 8px; }
-    .scene-dots i.on { background: var(--gold); }
+    .sim-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      opacity: 1;
+      transition: opacity .45s ease;
+      animation: simKenBurns 12s ease-in-out infinite alternate;
+      filter: saturate(1.04) contrast(1.04);
+    }
+    .sim-bg.swapping { opacity: .2; }
+    @keyframes simKenBurns {
+      from { transform: scale(1.0) translate3d(0, 0, 0); }
+      to { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); }
+    }
+    .sim-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6,27,24,.62) 0%, rgba(6,27,24,.10) 35%, rgba(6,27,24,.28) 58%, rgba(4,18,16,.93) 100%);
+      pointer-events: none;
+    }
+    .sim-hud {
+      position: absolute;
+      top: 14px;
+      inset-inline: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+    .sim-time-pill, .sim-phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 750;
+      backdrop-filter: blur(8px);
+    }
+    .sim-time-pill {
+      background: rgba(6,27,24,.78);
+      border: 1px solid rgba(235,199,131,.75);
+      color: var(--gold);
+      direction: ltr;
+    }
+    .sim-phase-pill {
+      background: rgba(6,27,24,.76);
+      border: 1px solid rgba(107,231,189,.55);
+      color: #d7fff0;
+    }
+    .simcaption {
+      position: absolute;
+      inset-inline: 16px;
+      bottom: 16px;
+      z-index: 2;
+      background: rgba(5,28,24,.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(231,204,134,.55);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: start;
+      color: #fff6dc;
+      line-height: 1.65;
+    }
+    .simcaption strong {
+      display: block;
+      color: var(--gold);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .simcaption p {
+      margin: 0;
+      color: #e8f8f0;
+      font-size: 14.5px;
+    }
+    .sim-progress-track {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255,255,255,.16);
+      z-index: 3;
+    }
+    .sim-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--gold));
+      transition: width .35s ease;
+    }
+    .sim-timeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .sim-step-btn {
+      border: 1px solid rgba(107,231,189,.28);
+      background: rgba(8,36,31,.82);
+      color: #bddcd0;
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-size: 11.5px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: .2s;
+    }
+    .sim-step-btn b { color: #e8f8f0; font-size: 12px; direction: ltr; }
+    .sim-step-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .sim-step-btn:hover { border-color: var(--mint); color: #fff; }
+    .sim-step-btn.on {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #1a5445, #0f362d);
+      color: #fff6d9;
+      box-shadow: 0 0 18px rgba(235,199,131,.22);
+    }
+    .sim-step-btn.on b { color: var(--gold); }
+    .sim-controls-inline {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .simulation-meta { color: #b8ddcb; text-align: center; margin: 10px 0 0; line-height: 1.7; font-size: 13.5px; }
+    .scene-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+    .scene-dots i { height: 6px; width: 22px; background: #537e69; border-radius: 8px; transition: .25s; }
+    .scene-dots i.on { background: var(--gold); width: 34px; }
+    @media (max-width: 720px) {
+      .simstage { aspect-ratio: 4 / 3; min-height: 300px; }
+      .sim-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .simcaption { padding: 11px 13px; bottom: 10px; inset-inline: 10px; }
+      .simcaption strong { font-size: 14.5px; }
+      .simcaption p { font-size: 13px; }
+    }
     .small { font-size: 13px; color: #adccbc; text-align: center; }
     .foot { text-align: center; color: #8cb5a0; font-size: 12px; margin-top: 30px; }
     .chip { display: inline-block; color: var(--gold); padding: 7px 14px; border: 1px solid #baad7766; border-radius: 100px; font-size: 13px; margin-bottom: 14px; background: #0b2d26; }
@@ -454,10 +591,20 @@
       <p class="subtitle" data-t="simSub">הדמיה של יום בחיי סטודנט ויום עבודה אפשרי במסלול שבחרתם.</p>
       <div class="panel">
         <div class="simstage">
-          <div class="sun"></div>
-          <div class="building"></div>
-          <div class="sim-person" id="simPerson">🧑‍🎓</div>
+          <img id="simBg" class="sim-bg" src="assets/scene-wakeup.jpg" alt="" />
+          <div class="sim-overlay"></div>
+          <div class="sim-hud">
+            <span id="simTimePill" class="sim-time-pill">07:30</span>
+            <span id="simPhasePill" class="sim-phase-pill"></span>
+          </div>
           <div class="simcaption" id="simCaption"></div>
+          <div class="sim-progress-track"><div id="simProgressFill" class="sim-progress-fill"></div></div>
+        </div>
+        <div class="sim-timeline" id="simTimeline"></div>
+        <div class="sim-controls-inline">
+          <button type="button" class="mini" id="simPrevBtn" onclick="prevScene()">◀</button>
+          <button type="button" class="mini active" id="simAutoBtn" onclick="toggleSimAuto()">▶</button>
+          <button type="button" class="mini" id="simNextBtn" onclick="nextScene()">▶</button>
         </div>
         <div class="scene-dots" id="sceneDots"></div>
         <div class="simulation-meta" id="simMeta"></div>
@@ -903,22 +1050,133 @@
           : "إليك صورة حقيقية ومفصّلة عمّا ستدرسه، يومك المتوقع، المؤسسات في إسرائيل وحاسبة التكاليف.";
     }
 
-    function startSimulation() { scene = 0; go("simulation"); }
-    const scenes = [
-      { icon: "🧑‍🎓", ar: "الصباح: تصل إلى الحرم الجامعي وتبدأ المحاضرة الأولى.", he: "בוקר: מגיעים לקמפוס ומתחילים הרצאה ותרגול.", en: "Morning: you arrive on campus for your core lecture." },
-      { icon: "🧑‍💻", ar: "الظهر: تطبيق عملي ومشروع مع فريق التخصص.", he: "צהריים: תרגול מעשי או מעבדה יחד עם צוות מהמחלקה.", en: "Afternoon: hands-on lab or team project in your field." },
-      { icon: "🧑‍💼", ar: "بعد التخرج: مشهد من يوم عمل حقيقي في المجال.", he: "אחרי התואר: הצצה ליום עבודה אמיתי בתחום.", en: "After graduation: a snapshot of a real workday in the field." }
-    ];
+    let simAutoTimer = null;
+    function stopSimAuto() {
+      if (simAutoTimer) { clearInterval(simAutoTimer); simAutoTimer = null; }
+      const b = el("simAutoBtn");
+      if (b) b.textContent = language === "ar" ? "▶ تشغيل تلقائي" : language === "en" ? "▶ Auto-play" : "▶ הפעלה אוטומטית";
+    }
+    function toggleSimAuto() {
+      if (simAutoTimer) { stopSimAuto(); return; }
+      const b = el("simAutoBtn");
+      if (b) b.textContent = language === "ar" ? "⏸ إيقاف مؤقت" : language === "en" ? "⏸ Pause" : "⏸ השהה";
+      simAutoTimer = setInterval(() => {
+        if (current !== "simulation") { stopSimAuto(); return; }
+        nextScene(true);
+      }, 4500);
+    }
+    function startSimulation() { stopSimAuto(); scene = 0; go("simulation"); }
+    function getSimScenes(m) {
+      const isHealth = ["medicine", "nursing", "physio", "pharmacy", "speech", "biotech"].includes(m?.id);
+      const sd = window.pmSimulationData ? window.pmSimulationData(m?.id, language) : null;
+      const courses = sd?.courses?.length ? sd.courses.join(" · ") : t(m?.study);
+      const job = sd?.job || t(m?.work);
+      const studentDay = sd?.studentDay || t(m?.study);
+      const workday = sd?.workday || t(m?.work);
+      const L = (ar, he, en) => language === "ar" ? ar : language === "en" ? en : he;
+      return [
+        {
+          time: "07:30",
+          img: "assets/scene-wakeup.jpg",
+          phase: L("بداية اليوم", "פתיחת היום", "Morning Start"),
+          title: L("صباحك كطالب/ة " + t(m?.name), "בוקר כסטודנט/ית ל" + t(m?.name), "Morning as a " + t(m?.name) + " Student"),
+          desc: L("تستعدّ ليوم دراسي متوازن وتراجع خطتك لهذا اليوم في " + t(m?.name) + ".", "מתארגנים ליום לימודים ממוקד ועוברים על סדר היום ב" + t(m?.name) + ".", "You gear up for a focused day in your " + t(m?.name) + " program.")
+        },
+        {
+          time: "09:00",
+          img: "assets/scene-campus.jpg",
+          phase: L("الحرم الجامعي", "בקמפוס", "On Campus"),
+          title: L("المحاضرات الأساسية", "הרצאות הליבה", "Core Lectures"),
+          desc: L("مساقات رئيسية ستقابلك: ", "קורסי ליבה שתפגשו: ", "Core courses you will take: ") + courses
+        },
+        {
+          time: "12:00",
+          img: isHealth ? "assets/scene-study-med.jpg" : "assets/scene-study.jpg",
+          phase: L("تطبيق عملي", "תרגול מעשי", "Hands-On Practice"),
+          title: L("مختبر، مشروع أو تدريب", "מעבדה, פרויקט או התנסות", "Lab, Studio or Practicum"),
+          desc: studentDay
+        },
+        {
+          time: "14:30",
+          img: "assets/scene-friends-coffee.jpg",
+          phase: L("استراحة الطلاب", "הפסקת קפה", "Campus Break"),
+          title: L("وقتك مع زملاء التخصص", "מפגש עם חברים מהמסלול", "Community & Recharge"),
+          desc: L("فرصة لبناء علاقات، مشاركة ملخصات والحديث عن مشاريع وفرص عمل قادمة.", "הזדמנות ליצור קשרים, לשתף סיכומים ולדבר על התמחויות והזדמנויות.", "Connect with classmates, share study notes and recharge before the afternoon.")
+        },
+        {
+          time: "17:30",
+          img: isHealth ? "assets/scene-work-med.jpg" : "assets/scene-work.jpg",
+          phase: L("بعد التخرج", "אחרי התואר", "Career Reality"),
+          title: job,
+          desc: workday
+        },
+        {
+          time: "21:00",
+          img: "assets/scene-evening.jpg",
+          phase: L("نظرة للمستقبل", "מבט לעתיד", "Evening Reflection"),
+          title: L("هل ترى نفسك هنا؟", "האם אתם רואים את עצמכם כאן?", "Can You Picture Yourself Here?"),
+          desc: L("قارن هذا اليوم مع البوابة الثانية واكتشف أي أسلوب حياة يناسبك أكثر.", "השוו את היום הזה לשער השני וגלו איזה אורח חיים מתאים לכם יותר.", "Compare this day with the other portal to see which lifestyle fits you best.")
+        }
+      ];
+    }
     function buildSimulation() {
       if (!activeMajor) return;
+      const list = getSimScenes(activeMajor);
+      if (scene < 0 || scene >= list.length) scene = 0;
+      const s = list[scene];
       el("simTitle").textContent = `${activeMajor.icon} ${t(activeMajor.name)}`;
-      const s = scenes[scene];
-      el("simPerson").textContent = s.icon;
-      el("simCaption").textContent = t(s) + " " + (scene === 1 ? t(activeMajor.study) : scene === 2 ? t(activeMajor.work) : "");
-      el("simMeta").textContent = (language === "he" ? "סצנה " : language === "en" ? "Scene " : "المشهد ") + (scene + 1) + " / 3";
-      el("sceneDots").innerHTML = scenes.map((_, i) => `<i class="${i === scene ? "on" : ""}"></i>`).join("");
+      const bg = el("simBg");
+      if (bg && bg.getAttribute("src") !== s.img) {
+        bg.classList.add("swapping");
+        bg.setAttribute("src", s.img);
+        bg.alt = s.title;
+        setTimeout(() => bg.classList.remove("swapping"), 60);
+      }
+      if (el("simTimePill")) el("simTimePill").textContent = "🕒 " + s.time;
+      if (el("simPhasePill")) el("simPhasePill").textContent = s.phase;
+      const cap = el("simCaption");
+      if (cap) {
+        cap.replaceChildren();
+        const st = document.createElement("strong");
+        st.textContent = s.title;
+        const p = document.createElement("p");
+        p.textContent = s.desc;
+        cap.append(st, p);
+      }
+      const fill = el("simProgressFill");
+      if (fill) fill.style.width = (((scene + 1) * 100) / list.length) + "%";
+      const tl = el("simTimeline");
+      if (tl) {
+        tl.replaceChildren();
+        list.forEach((item, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sim-step-btn" + (i === scene ? " on" : "");
+          btn.innerHTML = `<b>${item.time}</b><span></span>`;
+          btn.querySelector("span").textContent = item.phase;
+          btn.addEventListener("click", () => { stopSimAuto(); scene = i; buildSimulation(); });
+          tl.appendChild(btn);
+        });
+      }
+      const prevB = el("simPrevBtn"), nextB = el("simNextBtn"), autoB = el("simAutoBtn");
+      if (prevB) prevB.textContent = language === "ar" ? "→ السابق" : language === "en" ? "← Prev" : "→ הקודם";
+      if (nextB) nextB.textContent = language === "ar" ? "التالي ←" : language === "en" ? "Next →" : "הבא ←";
+      if (autoB && !simAutoTimer) autoB.textContent = language === "ar" ? "▶ تشغيل تلقائي" : language === "en" ? "▶ Auto-play" : "▶ הפעלה אוטומטית";
+      el("simMeta").textContent = (language === "he" ? "סצנה " : language === "en" ? "Scene " : "المشهد ") + (scene + 1) + " / " + list.length;
+      el("sceneDots").innerHTML = list.map((_, i) => `<i class="${i === scene ? "on" : ""}"></i>`).join("");
     }
-    function nextScene() { scene = (scene + 1) % scenes.length; buildSimulation(); }
+    function prevScene() {
+      stopSimAuto();
+      const len = getSimScenes(activeMajor).length || 6;
+      scene = (scene - 1 + len) % len;
+      buildSimulation();
+    }
+    function nextScene(fromAuto) {
+      if (!fromAuto) stopSimAuto();
+      const len = getSimScenes(activeMajor).length || 6;
+      scene = (scene + 1) % len;
+      buildSimulation();
+    }
 
     function renderAll() {
       drawQuestion();
@@ -1026,11 +1284,11 @@
       ? (hostedApi ? hostedApi + "/api/compare" : null) : "/api/compare";
   </script>
   <script src="video-simulator.js?v=7"></script>
-  <script src="parallelme-all-majors.js?v=7"></script>
-  <script src="parallelme-smart-questions.js?v=20"></script>
+  <script src="parallelme-all-majors.js?v=8"></script>
+  <script src="parallelme-smart-questions.js?v=21"></script>
   <script src="report-pdf.js?v=7"></script>
   <script src="b2b-admin.js?v=9"></script>
   <script src="admission-calculator.js?v=2"></script>
-  <script src="ai-compare-client.js?v=3"></script>
+  <script src="ai-compare-client.js?v=4"></script>
 </body>
 </html>

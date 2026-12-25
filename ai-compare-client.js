@@ -87,13 +87,59 @@
         const d = payload.data;
         if (payload.source !== "gemini" || d.tracks.length !== 2 ||
             d.tracks.some((t,i) => t.name !== input.tracks[i])) throw Error("Unexpected tracks");
-        const lines = ["Gemini · " + d.student_goal];
+        resultBox.style.whiteSpace = "normal";
+        resultBox.replaceChildren();
+        const hdr = document.createElement("div");
+        hdr.style.cssText = "padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(107,231,189,.25);";
+        const badge = document.createElement("span");
+        badge.style.cssText = "display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(235,199,131,.15);border:1px solid rgba(235,199,131,.55);color:#ebc783;font-size:11.5px;font-weight:750;margin-bottom:6px;";
+        badge.textContent = "✨ Gemini · " + msg[6];
+        const goal = document.createElement("p");
+        goal.style.cssText = "margin:0;color:#e9f8ef;line-height:1.65;font-size:14px;";
+        goal.textContent = d.student_goal;
+        hdr.append(badge, goal);
+        resultBox.appendChild(hdr);
+
+        const grid = document.createElement("div");
+        grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;";
         for (const track of d.tracks) {
-          lines.push("", track.name + " (" + track.fit_score + "/100)",
-            msg[3] + ": " + track.pros.join(" · "), msg[4] + ": " + track.challenges.join(" · "));
+          const card = document.createElement("div");
+          card.style.cssText = "background:rgba(12,50,42,.8);border:1px solid rgba(107,231,189,.3);border-radius:14px;padding:13px 15px;";
+          const top = document.createElement("div");
+          top.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;";
+          const nameEl = document.createElement("strong");
+          nameEl.style.cssText = "color:#f4d594;font-size:15.5px;";
+          nameEl.textContent = track.name;
+          const scoreEl = document.createElement("span");
+          scoreEl.style.cssText = "padding:3px 10px;border-radius:999px;background:#1a5a48;border:1px solid #6be7bd;color:#93f7d2;font-size:12px;font-weight:800;direction:ltr;white-space:nowrap;";
+          scoreEl.textContent = track.fit_score + " / 100";
+          top.append(nameEl, scoreEl);
+          card.appendChild(top);
+
+          const addList = (label, items, color) => {
+            const lbl = document.createElement("div");
+            lbl.style.cssText = `font-size:12px;font-weight:800;color:${color};margin:8px 0 4px;`;
+            lbl.textContent = label;
+            const ul = document.createElement("ul");
+            ul.style.cssText = "margin:0;padding-inline-start:18px;color:#dff3e9;font-size:13px;line-height:1.6;";
+            for (const item of items) {
+              const li = document.createElement("li");
+              li.textContent = item;
+              ul.appendChild(li);
+            }
+            card.append(lbl, ul);
+          };
+          addList("✓ " + msg[3], track.pros, "#6be7bd");
+          addList("⚠ " + msg[4], track.challenges, "#ebc783");
+          grid.appendChild(card);
         }
-        if (d.needs_clarification) lines.push("", msg[5]);
-        resultBox.textContent = lines.join("\n");
+        resultBox.appendChild(grid);
+        if (d.needs_clarification) {
+          const note = document.createElement("p");
+          note.style.cssText = "margin:10px 0 0;color:#ebc783;font-size:12.5px;";
+          note.textContent = "ℹ " + msg[5];
+          resultBox.appendChild(note);
+        }
       } catch {
         resultBox.style.borderColor = "rgba(252,165,165,0.55)";
         resultBox.textContent = msg[2];

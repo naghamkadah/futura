@@ -751,10 +751,10 @@
         background:linear-gradient(155deg,#164a3b,#092b25);
         box-shadow:0 20px 75px #0005,0 0 45px #a3dc9c0e;
       }
-      #pm-account.pm-account-gate > .pm-account-row {justify-content:center;flex-direction:column;gap:12px;text-align:center}
-      #pm-account.pm-account-gate .pm-account-title {font-size:clamp(23px,4vw,32px);line-height:1.3}
-      #pm-account.pm-account-gate .pm-account-status {font-size:14px}
-      #pm-account.pm-account-gate form {margin:22px auto 0;max-width:none;gap:15px}
+      #pm-account.pm-account-gate > .pm-account-row {justify-content:center;flex-direction:column;gap:8px;text-align:center}
+      #pm-account.pm-account-gate .pm-account-title {font-size:clamp(23px,4vw,32px);line-height:1.25;margin:0}
+      #pm-account.pm-account-gate .pm-account-status {flex:0 0 auto;width:100%;font-size:14px;line-height:1.5;margin:0}
+      #pm-account.pm-account-gate form {margin:18px auto 0;max-width:none;gap:14px}
       #pm-account.pm-account-gate form > .pm-account-row:first-child {display:grid;grid-template-columns:1fr 1fr;gap:8px}
       #pm-account.pm-account-gate form > .pm-account-row:last-child {display:grid;gap:9px}
       #pm-account.pm-account-gate form label:not(.pm-account-check) {font-size:14px}
