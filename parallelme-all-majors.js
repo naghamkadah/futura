@@ -1338,7 +1338,7 @@
       const [id, dHe, dAr, dEn, difHe, difAr, difEn, sHe, sAr, sEn, cHe, cAr, cEn, inst1, inst2] = row;
       DATA[id] = {
         he: {
-          about: `${sHe.join(", ")}. מסלול אקדמי מבוקש בישראל.`,
+          about: `${sHe.join(", ")}. דוגמאות לנושאי לימוד במסלול.`,
           subjects: sHe,
           duration: dHe,
           difficulty: difHe,
@@ -1346,13 +1346,13 @@
           careers: cHe,
           workday: `09:00 עבודה מרכזית ב${cHe[0]}; 13:00 שיתוף פעולה עם צוות; 16:30 סיכום משימות.`,
           continuation: "תואר שני מחקרי או יישומי, התמחויות והסמכות מקצועיות בתחום.",
-          pros: ["ביקוש ממשי בשוק העבודה בישראל", "שילוב ידע אקדמי עם כלים מעשיים"],
+          pros: ["אפשרויות תעסוקה לפי ההכשרה", "שילוב ידע אקדמי עם כלים מעשיים"],
           cons: ["דרישות קבלה או השקעה גבוהות בחלק מהמוסדות", "כדאי לבדוק דרישות רישוי/תואר שני לפי המסלול"],
           idealFor: "מי שמתחבר לתחומי הליבה של המסלול ומעוניין בבסיס מקצועי יציב.",
           skillsToBuild: "אנגלית אקדמית, חשיבה ביקורתית, משמעת עצמית ובדיקת תנאי סף מראש."
         },
         ar: {
-          about: `${sAr.join("، ")}. مسار أكاديمي مطلوب في إسرائيل.`,
+          about: `${sAr.join("، ")}. أمثلة على مواد المسار.`,
           subjects: sAr,
           duration: dAr,
           difficulty: difAr,
@@ -1360,13 +1360,13 @@
           careers: cAr,
           workday: `09:00 عمل أساسي في ${cAr[0]}؛ 13:00 تنسيق مع الفريق؛ 16:30 إنهاء المهام.`,
           continuation: "لقب ثانٍ بحثي أو تطبيقي، تخصصات مهنية وشهادات اعتماد.",
-          pros: ["طلب حقيقي في سوق العمل في إسرائيل", "دمج بين المعرفة الأكاديمية والتطبيق العملي"],
+          pros: ["مسارات عمل حسب التأهيل", "دمج بين المعرفة الأكاديمية والتطبيق العملي"],
           cons: ["متطلبات قبول أو جهد دراسي مرتفع في بعض المؤسسات", "يُنصح بفحص متطلبات الترخيص أو اللقب الثاني"],
           idealFor: "من ينجذب لمجالات التخصص الأساسية ويبحث عن مسار مهني متين.",
           skillsToBuild: "إنجليزية أكاديمية، تفكير نقدي، انضباط ذاتي وفحص شروط القبول مسبقًا."
         },
         en: {
-          about: `${sEn.join(", ")}. An established, high-demand academic path in Israel.`,
+          about: `${sEn.join(", ")}. Sample subjects in this field.`,
           subjects: sEn,
           duration: dEn,
           difficulty: difEn,
@@ -1374,7 +1374,7 @@
           careers: cEn,
           workday: `09:00 Core work as ${cEn[0]}; 13:00 team collaboration; 16:30 wrap-up.`,
           continuation: "Graduate study (M.A./M.Sc.) and specialized professional certifications.",
-          pros: ["Real labor market demand in Israel", "Strong combination of theory and applied skills"],
+          pros: ["Career paths depending on qualifications", "Strong combination of theory and applied skills"],
           cons: ["Competitive cutoffs or demanding workload at top schools", "Verify licensing or graduate requirements"],
           idealFor: "Students drawn to the core subjects seeking a solid professional foundation.",
           skillsToBuild: "Academic English, critical thinking, self-discipline, and early cutoff checks."
@@ -1726,6 +1726,11 @@
       localStorage.setItem(CALC_STORAGE_KEY, JSON.stringify(all));
     } catch (_) {}
   }
+  window.pmSimulationData = (id, lang) => {
+    const track = DATA[id]?.[lang];
+    if (!track) return null;
+    return {courses:track.subjects.slice(0, 3), job:track.careers[0], workday:track.workday};
+  };
   function defaultCalc(major) {
     return {
       mode: "funded",
@@ -1743,6 +1748,15 @@
   function getCalcState(major) {
     const saved = loadCalcMap()[major.id];
     return { ...defaultCalc(major), ...(saved || {}) };
+  }
+  function budgetGap(cost, lang) {
+    const raw = window.pmGetUserProfile?.()?.profile?.yearlyBudget;
+    if (raw == null || raw === "" || !Number.isFinite(Number(raw))) return "";
+    const gap = cost.net / cost.years - Number(raw);
+    const label = gap > 0
+      ? {ar:"فوق الميزانية السنوية",he:"מעל התקציב השנתי",en:"Above annual budget"}
+      : {ar:"المتبقي من الميزانية السنوية",he:"יתרה בתקציב השנתי",en:"Annual budget left"};
+    return "<br>" + label[lang] + " · " + Math.round(Math.abs(gap)).toLocaleString("en-US") + " ₪";
   }
   function computeCosts(v) {
     const years = Math.max(1, Math.min(8, Number(v.years) || 3));
@@ -1834,7 +1848,8 @@
         ${section("🛠️ " + l.skillsToBuild, p(d.skillsToBuild))}
         ${section("🏛️ " + l.schoolsTitle, `<p class="pmf-note">${E(l.schoolsSub)}</p><div class="pmf-schools">${schoolCards}</div>`, true)}
         ${section("💰 " + l.calcTitle, `
-          <p class="pmf-note">${E(l.calcOfficialNote)}</p>
+          <p class="pmf-note">${E(l.calcOfficialNote)}
+            <a href="https://studentsadmin.huji.ac.il/TuitionRates" target="_blank" rel="noopener noreferrer">${E({ar:"مثال من الجامعة العبرية • تحقّق من الرسوم حسب البرنامج والأهلية",he:"דוגמה מהאוניברסיטה העברית • יש לבדוק זכאות ותעריף לתוכנית",en:"Hebrew University example • Check program fees and eligibility"}[lang])}</a></p>
           <div class="pmf-fields">
             <label>
               <span>${E(l.calcMode)} <span class="pmf-badge official">${E(l.tagOfficial)}</span></span>
@@ -1895,6 +1910,23 @@
       } else {
         tuiInp.disabled = false;
       }
+      const inputs = Array.from(root.querySelectorAll('input[type="number"][id^="pmf-"]'));
+      let invalid = false;
+      for (const field of inputs) {
+        field.required = true;
+        const bad = !field.disabled && !field.validity.valid;
+        field.setAttribute("aria-invalid", String(bad));
+        if (bad) invalid = true;
+      }
+      if (invalid) {
+        root.querySelector("#pmf-breakdown").replaceChildren();
+        const box = root.querySelector("#pmf-total-box");
+        box.setAttribute("role","alert");
+        box.textContent = {ar:"تحقّق من الأرقام. المدة من سنة إلى 8 سنوات، والأشهر من 1 إلى 12. المقارنة تستخدم آخر قيم صحيحة.",
+          en:"Check values. Use 1–8 years and 1–12 months. Comparison uses the last valid amounts.",
+          he:"בדקו את הסכומים. יש להזין 1–8 שנים ו-1–12 חודשים. ההשוואה משתמשת בערכים התקינים האחרונים."}[lang];
+        return;
+      }
       const nextVals = {
         mode: modeSel.value,
         tuition: Number(tuiInp.value) || 0,
@@ -1922,7 +1954,7 @@
       `;
       root.querySelector("#pmf-total-box").innerHTML = `
         <span>${E(l.bdNet)}</span>
-        <strong>${fmt(res.net)}</strong>
+        <strong>${fmt(res.net)}</strong>${budgetGap(res,lang)}
       `;
     };
 
@@ -1962,7 +1994,7 @@
       [l.cmpCriteria[2], E(dA.difficulty), E(dB.difficulty)],
       [l.cmpCriteria[3], E(sA[0]?.admission[lang] || ""), E(sB[0]?.admission[lang] || "")],
       [l.cmpCriteria[4], instSummary(sA), instSummary(sB)],
-      [l.cmpCriteria[5], `${fmt(cA.net)} (${E(l.bdTuition)}: ${fmt(cA.totalTuition)})`, `${fmt(cB.net)} (${E(l.bdTuition)}: ${fmt(cB.totalTuition)})`],
+      [l.cmpCriteria[5], `${fmt(cA.net)} (${E(l.bdTuition)}: ${fmt(cA.totalTuition)})${budgetGap(cA,lang)}`, `${fmt(cB.net)} (${E(l.bdTuition)}: ${fmt(cB.totalTuition)})${budgetGap(cB,lang)}`],
       [l.cmpCriteria[6], `<ul>${dA.careers.map(x => `<li>${E(x)}</li>`).join("")}</ul>`, `<ul>${dB.careers.map(x => `<li>${E(x)}</li>`).join("")}</ul>`],
       [l.cmpCriteria[7], E(dA.continuation), E(dB.continuation)],
       [l.cmpCriteria[8], prosConsHtml(dA), prosConsHtml(dB)],

@@ -210,16 +210,6 @@
       const calcRaw = JSON.parse(localStorage.getItem("parallelme_cost_calc_v2") || "{}");
       const mId = matchedMajor?.id;
       if (mId && calcRaw[mId] && Number(calcRaw[mId].housing) > 0) livesInDorms = true;
-      else if (Object.values(calcRaw).some((v) => v && Number(v.housing) > 0)) livesInDorms = true;
-    } catch {}
-
-    let studentName = "";
-    try {
-      const jState = JSON.parse(localStorage.getItem("parallelme_journey_state_v2") || "{}");
-      const allNotes = Object.values(jState.notesByKey || {}).join(" ").toLowerCase();
-      if (/מעונות|معونات|סكن|dorm/.test(allNotes)) livesInDorms = true;
-      const prof = window.pmGetUserProfile ? window.pmGetUserProfile() : null;
-      if (prof && prof.name) studentName = String(prof.name).trim();
     } catch {}
 
     const id = matchedMajor?.id || "";
@@ -238,17 +228,23 @@
       ? (lang === "ar" ? `${exactYearsNum} سنوات` : lang === "en" ? `${exactYearsNum} years` : `${exactYearsNum} שנים`)
       : (lang === "ar" ? "3 إلى 4 سنوات" : lang === "en" ? "3 to 4 years" : "3 עד 4 שנים");
 
-    const studyText = matchedMajor?.study?.[lang] || data?.curriculum || fieldName;
+    const track = window.pmSimulationData?.(id, lang);
+    const interest = window.pmSimulationInterest?.(id);
+    const studyText = track?.courses.join(lang === "ar" ? "، " : ", ") || matchedMajor?.study?.[lang] || data?.curriculum || fieldName;
     const workText = matchedMajor?.work?.[lang] || fieldName;
 
-    return { livesInDorms, studentName, isMedical, heavyStudy, yearsLabel, studyText, workText };
+    return { livesInDorms, track, interest, isMedical, heavyStudy, yearsLabel, studyText, workText };
   }
 
   function buildScenes(fieldName, data) {
     const lang = currentLang();
     const details = getCourseAndWorkDetails(fieldName, data);
     const ctx = readStudentContext(fieldName, data);
-    const displayName = ctx.studentName || (lang === "ar" ? "أنت" : lang === "en" ? "You" : "את/ה");
+    const displayName = "את/ה";
+    if (ctx.track) details.courseList = ctx.track.courses;
+    const link = ctx.interest ? {ar:" من اختياراتك: ", he:" מהבחירות שלך: ", en:" From your answers: "}[lang] + ctx.interest : "";
+    const day = ctx.track ? {ar:"مثال ليوم عمل",he:"דוגמה ליום עבודה",en:"Sample workday"}[lang] +
+      " · " + ctx.track.job + " — " + ctx.track.workday : "";
     const studyTheme = ctx.isMedical ? "study_med" : "study";
     const workTheme = ctx.isMedical ? "work_med" : "work_coffee";
     const morningTheme = ctx.livesInDorms ? "dorm_cooking" : "wakeup";
@@ -260,44 +256,44 @@
         {
           theme: morningTheme,
           time: "07:15",
-          title: ctx.livesInDorms ? "الصباح في السكن الجامعي (מעונות)" : "الاستيقاظ صباحاً — بداية اليوم",
+          title: ctx.livesInDorms ? "الصباح في السكن الجامعي" : "الاستيقاظ صباحاً — بداية اليوم",
           narration: ctx.livesInDorms
-            ? `في السكن الجامعي (מעונות)، يستيقظ ${displayName} باكراً ويحضّر فطوره بنفسه في مطبخ السكن قبل التوجه لمحاضرات ${fieldName}.`
-            : `يرن المنبه مع شمس الصباح، فيقوم ${displayName} من السرير ويتجهز للذهاب إلى الجامعة في مسار ${fieldName}.`
+            ? `في السكن الجامعي، تستيقظ باكرًا وتحضّر فطورك في مطبخ السكن قبل التوجه لمحاضرات ${fieldName}.`
+            : `يرن المنبه مع شمس الصباح، فتنهض من السرير وتتجهّز للذهاب إلى الجامعة في مسار ${fieldName}.`
         },
         {
           theme: studyTheme,
           time: "09:30",
           title: `في الجامعة — دراسة ${fieldName}`,
           badges: details.courseList,
-          narration: `يتعلم ${displayName} في الكلية والجامعة مساقات مثل: ${ctx.studyText}.`
+          narration: `تدرس مساقات مثل ${ctx.studyText}.${link}`
         },
         {
           theme: "friends_coffee",
           time: "12:15",
           title: "استراحة القهوة مع الأصدقاء",
-          narration: `بين المحاضرات يلتقي ${displayName} مع الأصدقاء في ساحة الجامعة ليشربوا القهوة معاً ويستعيدوا نشاطهم.`
+          narration: `بين المحاضرات تلتقي بأصدقائك في ساحة الجامعة لشرب القهوة واستعادة النشاط.`
         },
         {
           theme: nightTheme,
           time: nightTime,
           title: ctx.heavyStudy ? "يوم دراسي طويل — العودة متأخراً ليلاً" : "نهاية اليوم الدراسي — العودة مساءً",
           narration: ctx.heavyStudy
-            ? `بسبب طول اليوم الدراسي وضغط التخصص، يغادر ${displayName} الجامعة متأخراً قرابة ${nightTime} عائداً إلى ${ctx.livesInDorms ? "السكن الجامعي" : "البيت"} ليرتاح.`
-            : `قرابة الساعة ${nightTime} ينهي ${displayName} محاضراته ويعود بهدوء إلى ${ctx.livesInDorms ? "السكن الجامعي" : "البيت"}.`
+            ? `بسبب طول اليوم الدراسي وضغط التخصص، تغادر الجامعة في وقت متأخر قرابة ${nightTime} وتعود إلى ${ctx.livesInDorms ? "السكن الجامعي" : "البيت"} للراحة.`
+            : `قرابة الساعة ${nightTime} تنهي محاضراتك وتعود بهدوء إلى ${ctx.livesInDorms ? "السكن الجامعي" : "البيت"}.`
         },
         {
           theme: "work_morning",
           time: "08:00",
           timeJump: `بعد ${ctx.yearsLabel}...`,
           title: `بعد ${ctx.yearsLabel} — التخرج وبداية العمل`,
-          narration: `بعد ${ctx.yearsLabel} من الدراسة والتخرج في ${fieldName}، ينطلق ${displayName} صباحاً إلى يوم عمله الجديد.`
+          narration: `بعد ${ctx.yearsLabel} من الدراسة والتخرج في ${fieldName}، تنطلق صباحًا إلى عملك الجديد.`
         },
         {
           theme: workTheme,
           time: "09:30",
           title: "يومك في العمل المستقبلي",
-          narration: `مع قهوة الصباح في مكان العمل، يباشر ${displayName} مهامه في ${ctx.workText}.`
+          narration: day || `مع قهوة الصباح في مكان العمل، تبدأ مهامك في ${ctx.workText}.`
         }
       ];
     }
@@ -308,42 +304,42 @@
           time: "07:15",
           title: ctx.livesInDorms ? "Morning in University Dorms" : "Waking Up — Start of Student Day",
           narration: ctx.livesInDorms
-            ? `Living in the campus dorms, ${displayName} wakes up and cooks breakfast in the shared kitchen before heading to ${fieldName} classes.`
-            : `As morning light fills the room, ${displayName} gets ready for university in ${fieldName}.`
+            ? `Living in the campus dorms, you wake up and cook breakfast in the shared kitchen before heading to ${fieldName} classes.`
+            : `As morning light fills the room, you get ready for university in ${fieldName}.`
         },
         {
           theme: studyTheme,
           time: "09:30",
           title: `Studying ${fieldName}`,
           badges: details.courseList,
-          narration: `On campus, ${displayName} studies: ${ctx.studyText}.`
+          narration: `On campus, you study ${ctx.studyText}.${link}`
         },
         {
           theme: "friends_coffee",
           time: "12:15",
           title: "Coffee Break with Friends",
-          narration: `Between lectures, ${displayName} meets friends in the campus courtyard for coffee and conversation.`
+          narration: `Between lectures, you meet friends in the campus courtyard for coffee and conversation.`
         },
         {
           theme: nightTheme,
           time: nightTime,
           title: ctx.heavyStudy ? "Long Study Day — Returning Late at Night" : "End of Study Day",
           narration: ctx.heavyStudy
-            ? `Because of the intensive schedule, ${displayName} heads back late around ${nightTime} to the ${ctx.livesInDorms ? "dorms" : "apartment"}.`
-            : `Around ${nightTime}, ${displayName} wraps up classes and heads back to the ${ctx.livesInDorms ? "dorms" : "home"}.`
+            ? `Because of the intensive schedule, you head back late around ${nightTime} to the ${ctx.livesInDorms ? "dorms" : "apartment"}.`
+            : `Around ${nightTime}, you wrap up classes and head back to the ${ctx.livesInDorms ? "dorms" : "home"}.`
         },
         {
           theme: "work_morning",
           time: "08:00",
           timeJump: `After ${ctx.yearsLabel}...`,
           title: `After ${ctx.yearsLabel} — Heading to Work`,
-          narration: `After ${ctx.yearsLabel} of studying ${fieldName}, ${displayName} wakes up as a graduate and heads to work.`
+          narration: `After ${ctx.yearsLabel} of studying ${fieldName}, you wake up as a graduate and head to work.`
         },
         {
           theme: workTheme,
           time: "09:30",
           title: "Your Future Workday",
-          narration: `With morning coffee in hand, ${displayName} focuses on ${ctx.workText}.`
+          narration: day || `With morning coffee in hand, you focus on ${ctx.workText}.`
         }
       ];
     }
@@ -361,7 +357,7 @@
         time: "09:30",
         title: `באוניברסיטה — מה לומדים ב-${fieldName}`,
         badges: details.courseList,
-        narration: `במהלך הלימודים לומדים על: ${ctx.studyText}.`
+        narration: `במהלך הלימודים לומדים על: ${ctx.studyText}.${link}`
       },
       {
         theme: "friends_coffee",
@@ -388,7 +384,7 @@
         theme: workTheme,
         time: "09:30",
         title: "יום בעבודה העתידית",
-        narration: `עם כוס הקפה של הבוקר במקום העבודה, היום מתמקד ב${ctx.workText}.`
+        narration: day || `עם כוס הקפה של הבוקר במקום העבודה, היום מתמקד ב${ctx.workText}.`
       }
     ];
   }
@@ -442,7 +438,7 @@
       videoCtx.restore();
     }
 
-    if (scene.theme === "study" && Array.isArray(scene.badges)) {
+    if (["study","study_med"].includes(scene.theme) && Array.isArray(scene.badges)) {
       videoCtx.save();
       scene.badges.slice(0, 4).forEach((badge, idx) => {
         const appear = Math.max(0, Math.min(1, (elapsedSec - idx * 0.65) / 0.5));

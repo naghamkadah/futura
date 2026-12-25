@@ -6,13 +6,34 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Multi-tenant B2B analytics & student consultation leads (/tenants/{tenantId}/...)
-    match /tenants/{tenantId}/events/{eventId} {
-      allow read, create: if true;
+    function manages(org) {
+      return request.auth != null && (
+        request.auth.token.futuraRole == 'super' ||
+        (request.auth.token.futuraRole == 'tenant' && request.auth.token.futuraTenant == org));
     }
-
+    function validSubmission(org) {
+      return org.matches('[a-z0-9_-]{1,64}') && request.resource.data.tenantId == org
+        && request.resource.data.createdAt is string && request.resource.data.createdAt.size() <= 32;
+    }
+    function textWithin(value, limit) {
+      return value is string && value.size() <= limit;
+    }
+    match /tenants/{tenantId}/events/{eventId} {
+      allow read: if manages(tenantId);
+      allow create: if validSubmission(tenantId)
+        && request.resource.data.keys().hasOnly(['tenantId','createdAt','type','major'])
+        && request.resource.data.type in ['session','major_view','pdf_export','video_play','admission_calc']
+        && textWithin(request.resource.data.get('major',''), 150);
+    }
     match /tenants/{tenantId}/leads/{leadId} {
-      allow read, create: if true;
+      allow read: if manages(tenantId);
+      allow create: if validSubmission(tenantId)
+        && request.resource.data.keys().hasOnly(['tenantId','createdAt','name','contact','notes','major1','major2','lang'])
+        && request.resource.data.lang in ['ar','he','en']
+        && textWithin(request.resource.data.name,100) && request.resource.data.name.size() > 0
+        && textWithin(request.resource.data.contact,200) && request.resource.data.contact.size() > 0
+        && textWithin(request.resource.data.notes,2000)
+        && textWithin(request.resource.data.major1,150) && textWithin(request.resource.data.major2,150);
     }
   }
 }

@@ -445,40 +445,23 @@
     if (["explore","simulation"].includes(current) && !activeMajor) current = selected.length === 2 ? "doors" : "questions";
     setLang(language); go(current);
   }
-  const ADMIN_EMAILS = new Set(["nnaghamqqdah@gmail.com"]);
-  const ADMIN_CODE = "parallelme2026";
-  const DEFAULT_TENANT_CODES = {
-    "demo-college": "demo2026",
-    "technion-prep": "tech2026"
+  let adminScope = null;
+  let adminDenied = false;
+  const localAdmin = ["localhost","127.0.0.1"].includes(location.hostname);
+  const codeLabels = {
+    he:["קוד מנהלת","הזיני את הסיסמה שבחרת לחשבון הניהול.","הקוד שגוי. נסי שוב."],
+    ar:["كود المديرة","أدخلي كلمة السر التي اخترتِها لحساب المديرة.","الكود غير صحيح. حاولي مرة أخرى."],
+    en:["Admin code","Enter your FUTURA administrator password.","Incorrect code. Try again."]
   };
-  function getTenantCodes() {
-    const fromCfg = (window.__pmBrandConfig && window.__pmBrandConfig.tenantCodes) || {};
-    return { ...DEFAULT_TENANT_CODES, ...fromCfg };
-  }
+  const adminLabels = {
+    he:["🛠️ כניסה כמנהלת","הזיני את פרטי חשבון הניהול שלך.","לחשבון זה אין הרשאת ניהול."],
+    ar:["🛠️ دخول كمديرة","أدخلي بريد حساب الإدارة وكلمة المرور.","هذا الحساب لا يملك صلاحية الإدارة."],
+    en:["🛠️ Admin login","Enter your administrator email and password.","This account has no admin access."]
+  };
   function getAdminScope() {
-    try {
-      const role = sessionStorage.getItem("parallelme_admin_role");
-      const tenant = sessionStorage.getItem("parallelme_admin_tenant");
-      if (sessionStorage.getItem("parallelme_admin") === "1") {
-        return { role: role || "super", tenantId: tenant || null };
-      }
-    } catch (_) {}
-    if (accountUser && ADMIN_EMAILS.has(String(accountUser.email || "").toLowerCase())) {
-      return { role: "super", tenantId: null };
-    }
-    return null;
+    return accountState === "signed" && accountUser?.uid === auth?.currentUser?.uid ? adminScope : null;
   }
   window.__pmGetAdminScope = getAdminScope;
-  function isGuestUnlocked() {
-    try {
-      if (sessionStorage.getItem("parallelme_guest_unlocked") === "1") return true;
-      if (new URLSearchParams(window.location.search).get("guest") === "1") {
-        sessionStorage.setItem("parallelme_guest_unlocked", "1");
-        return true;
-      }
-    } catch (_) {}
-    return false;
-  }
   function isAdminMode() {
     return Boolean(getAdminScope());
   }
@@ -570,17 +553,12 @@
     exitBtn.type = "button";
     exitBtn.className = "mini";
     exitBtn.textContent = "🚪 יציאת מנהלת";
-    exitBtn.onclick = async () => {
-      try { sessionStorage.removeItem("parallelme_admin"); } catch (_) {}
-      if (auth && accountUser) { try { await FA.signOut(auth); } catch (_) {} }
-      accountUser = null; accountState = "guest"; accountOpen = true;
-      lockJourney(true); paintAccount(); mountAdminBar();
-    };
+    exitBtn.onclick = () => accountNodes?.logout?.click();
     bar.appendChild(exitBtn);
     document.getElementById("pm-account")?.after(bar);
   }
   function lockJourney(lock) {
-    const unlocked = !lock || isAdminMode() || isGuestUnlocked();
+    const unlocked = !lock && accountState === "signed" && !!accountUser && auth?.currentUser?.uid === accountUser.uid;
     document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked && accountState !== "signed");
     document.querySelectorAll(".screen, #progress, #resetJourneyBtn, #replayIntroBtn").forEach(n => {
       n.inert = !unlocked; n.classList.toggle("pm-account-locked", !unlocked);
@@ -588,10 +566,7 @@
     if (unlocked) mountAdminBar();
   }
   function saveState() {
-    if (accountState === "guest" || accountState === "offline") {
-      try { localStorage.setItem(STORAGE_KEY,stateJSON()); localFailed = false; }
-      catch (_) { localFailed = true; }
-    } else if (accountState === "signed" && accountUser) {
+    if (accountState === "signed" && accountUser) {
       if (stateJSON() !== lastSaved) {
         syncState = "saving";
         clearTimeout(saveTimer);
@@ -633,19 +608,35 @@
   }
   async function loadAccount(user, initial = false) {
     const epoch = ++transition;
+    adminScope = null;
+    document.getElementById("pm-admin-bar")?.remove();
+    document.getElementById("pm-b2b-modal")?.remove();
     clearTimeout(saveTimer);
     writing = null; lastSaved = ""; accountUser = user;
     accountState = "loading"; accountMessage = ""; lockJourney(true); paintAccount();
     if (!user) {
       accountName = "";
+      if (adminDenied) { accountMessage = "adminDenied"; adminDenied = false; }
       restoreState(readGuest());
       renderRestored(initial);
-      accountState = "guest"; accountOpen = true; lockJourney(true); saveState();
+      accountState = "guest"; accountOpen = true; lockJourney(true); paintAccount();
       return;
     }
     // Never display an earlier user's journey while fetching the next account.
     restoreState(null); renderRestored(false);
     try {
+      const requestedAdmin = accountMode === "admin";
+      const {claims} = await user.getIdTokenResult(requestedAdmin);
+      if (transition !== epoch) return;
+      if (claims.futuraRole === "super") adminScope = {role:"super"};
+      else if (claims.futuraRole === "tenant" && typeof claims.futuraTenant === "string" && /^[a-z0-9_-]{1,64}$/.test(claims.futuraTenant)) {
+        adminScope = {role:"tenant", tenantId:claims.futuraTenant};
+      }
+      if (requestedAdmin && !adminScope) {
+        adminDenied = true;
+        await FA.signOut(auth);
+        return;
+      }
       const snap = await FS.getDocFromServer(FS.doc(db,"users",user.uid));
       if (transition !== epoch) return;
       const data = snap.exists() ? snap.data() : {};
@@ -661,6 +652,10 @@
       accountState = "signed"; accountOpen = false; syncState = lastSaved ? "saved" : "saving";
       lockJourney(false); paintAccount();
       if (!lastSaved) saveState();
+      if (requestedAdmin && getAdminScope()) {
+        accountMode = "login";
+        void window.pmOpenB2bDashboard?.();
+      }
     } catch (_) {
       if (transition === epoch) {
         accountState = "loadError"; accountName = user.displayName || ""; paintAccount();
@@ -673,57 +668,53 @@
     const signed = accountState === "signed";
     const authed = signed || accountState === "loadError";
     const guest = accountState === "guest";
-    const unlocked = signed || isAdminMode() || isGuestUnlocked();
-    if (unlocked && !signed && accountOpen === true && !n.form.dataset.userOpened) {
-      accountOpen = false;
-    }
-    n.heading.textContent = unlocked && guest
-      ? (language === "ar" ? "وضع الضيف" : language === "en" ? "Guest Mode" : "מצב אורח")
-      : guest ? AT(accountMode === "signup" ? "signup" : "login") : AT("account");
+    const unlocked = signed;
+    n.heading.textContent = guest ? AT(accountMode === "signup" ? "signup" : "login") : AT("account");
     document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked);
-    const guestActiveText = language === "ar"
-      ? "تصفح حر — يتم حفظ تقدمك على هذا الجهاز"
-      : language === "en"
-        ? "Browsing as guest — progress saved on this device"
-        : "גלישה כאורח — ההתקדמות נשמרת במכשיר זה";
     n.status.textContent = accountState === "loading" ? AT("loading") :
       accountState === "loadError" ? AT("loadError") : accountState === "offline" ? AT("offline") :
       signed ? (AT("connected") + " " + (accountName || accountUser.email || "") + " · " + AT(syncState)) :
-      (localFailed ? AT("localError") : (unlocked ? guestActiveText : AT("guest")));
+      (localFailed ? AT("localError") : AT("guest"));
     n.status.setAttribute("role","status");
     n.toggle.textContent = accountOpen ? AT("close") : AT("login") + " / " + AT("signup");
-    n.toggle.hidden = !unlocked || signed;
+    n.toggle.hidden = true;
     n.logout.hidden = !authed; n.logout.textContent = AT("logout");
     n.save.hidden = !signed; n.save.textContent = AT("save");
     n.retry.hidden = !["loadError","offline"].includes(accountState); n.retry.textContent = AT("retry");
-    n.form.hidden = !guest || (unlocked && !accountOpen);
-    const guestBtn = document.getElementById("pm-guest-continue-btn");
-    if (guestBtn) {
-      guestBtn.textContent = language === "ar"
-        ? "👤 المتابعة كضيف"
-        : language === "en"
-          ? "👤 Continue as Guest"
-          : "👤 המשך כאורח";
-    }
-    const adminBtn = document.getElementById("pm-admin-login-btn");
-    if (adminBtn) {
-      adminBtn.textContent = language === "ar"
-        ? "🛠️ دخول كمديرة"
-        : language === "en"
-          ? "🛠️ Admin Login"
-          : "🛠️ כניסה כמנהלת";
-    }
+    n.form.hidden = !guest;
+    const [adminTitle, adminHint, denied] = adminLabels[language] || adminLabels.he;
+    const admin = document.getElementById("pm-admin-login-btn");
+    admin.textContent = adminTitle;
+    admin.disabled = actionBusy;
+    admin.hidden = accountMode === "admin";
+    if (guest && accountMode === "admin") n.heading.textContent = adminTitle;
     n.login.textContent = AT("login"); n.signup.textContent = AT("signup");
     n.login.setAttribute("aria-pressed",String(accountMode==="login"));
     n.signup.setAttribute("aria-pressed",String(accountMode==="signup"));
     n.nameWrap.hidden = accountMode !== "signup"; n.name.required = accountMode === "signup";
     n.nameLabel.textContent = AT("name"); n.emailLabel.textContent = AT("email"); n.passLabel.textContent = AT("pass");
     n.password.autocomplete = accountMode === "signup" ? "new-password" : "current-password";
-    n.copyWrap.hidden = accountMode !== "signup" || !readGuest(); n.copyLabel.textContent = AT("copy");
+    n.copyWrap.hidden = accountMode !== "signup" || !readGuest()?.answers?.length; n.copyLabel.textContent = AT("copy");
     n.submit.textContent = accountMode === "signup" ? AT("submitSignup") : AT("submitLogin");
     n.forgot.textContent = AT("forgot"); n.forgot.hidden = accountMode !== "login";
+    const codeOnly = localAdmin && accountMode === "admin";
+    n.email.closest("label").hidden = codeOnly;
+    n.email.disabled = codeOnly;
+    n.privacy.hidden = codeOnly;
     n.privacy.textContent = AT("privacy");
-    n.msg.textContent = accountMessage ? AT(accountMessage) : "";
+    if (accountMode === "admin") {
+      n.submit.textContent = adminTitle;
+      n.forgot.hidden = codeOnly;
+      if (codeOnly) {
+        n.passLabel.textContent = codeLabels[language][0];
+        if (guest) n.status.textContent = codeLabels[language][1];
+      }
+    }
+    n.msg.textContent = accountMessage === "adminDenied" ? denied :
+      accountMessage ? AT(accountMessage) : guest && accountMode === "admin" ? adminHint : "";
+    if (codeOnly && guest && (!accountMessage || accountMessage === "invalid")) {
+      n.msg.textContent = accountMessage ? codeLabels[language][2] : "";
+    }
     for (const control of [n.submit,n.forgot,n.login,n.signup,n.logout,n.save,n.retry]) control.disabled = actionBusy;
     const badge = document.getElementById("pm-save-indicator");
     if (badge) badge.textContent = signed ? AT(syncState) : localFailed ? AT("localError") :
@@ -784,8 +775,7 @@
         <label class="pm-account-check" id="pm-account-copy-wrap"><input type="checkbox" id="pm-account-copy"><span id="pm-account-copy-label"></span></label>
         <p class="pm-account-note" id="pm-account-privacy"></p>
         <div class="pm-account-row"><button type="submit" id="pm-account-submit"></button><button type="button" id="pm-account-forgot"></button></div>
-        <div class="pm-account-row"><button type="button" id="pm-guest-continue-btn" style="width:100%;margin-top:4px;background:rgba(107,231,189,0.16);border:1px solid rgba(107,231,189,0.5);color:#6be7bd;font-weight:700;">👤 המשך כאורח / متابعة كضيف (Guest)</button></div>
-        <div class="pm-account-row"><button type="button" id="pm-admin-login-btn" style="width:100%;margin-top:4px;background:rgba(20,75,60,0.85);border-style:dashed;">🛠️ כניסה כמנהלת / دخول كمديرة (Admin)</button></div>
+        <div class="pm-account-row"><button type="button" id="pm-admin-login-btn" style="width:100%;margin-top:4px;background:rgba(20,75,60,0.85);border-style:dashed;">🛠️ כניסה כמנהלת</button></div>
       </form><p id="pm-account-msg" role="status" class="pm-account-note"></p>`;
     el("progress").before(panel);
     const find = suffix => panel.querySelector("#pm-account-" + suffix);
@@ -794,8 +784,16 @@
     }).map(([key,id])=>[key,find(id)]));
     const n = accountNodes;
     n.toggle.onclick = () => { accountOpen = !accountOpen; n.form.dataset.userOpened = accountOpen ? "1" : ""; accountMessage = ""; paintAccount(); if (accountOpen) n.email.focus(); else n.password.value = ""; };
-    n.login.onclick = () => { accountMode = "login"; accountMessage = ""; paintAccount(); };
-    n.signup.onclick = () => { accountMode = "signup"; accountMessage = ""; paintAccount(); };
+    n.login.onclick = () => { n.password.value = ""; accountMode = "login"; accountMessage = ""; paintAccount(); };
+    n.signup.onclick = () => { n.password.value = ""; accountMode = "signup"; accountMessage = ""; paintAccount(); };
+    panel.querySelector("#pm-admin-login-btn").onclick = () => {
+      if (actionBusy || accountState !== "guest") return;
+      accountMode = "admin";
+      accountMessage = "";
+      paintAccount();
+      n.password.value = "";
+      (localAdmin ? n.password : n.email).focus();
+    };
     n.form.onsubmit = async e => {
       e.preventDefault();
       if (actionBusy || accountState !== "guest") return;
@@ -810,7 +808,13 @@
           try { await FA.updateProfile(cred.user,{displayName:name}); } catch (_) {}
         } else {
           pendingSignup = null;
-          await FA.signInWithEmailAndPassword(auth,email,password);
+          let loginEmail = email;
+          if (accountMode === "admin" && localAdmin) {
+            const response = await fetch("./admin.local.json", {cache:"no-store", redirect:"error"});
+            if (!response.ok) throw new Error("Admin configuration missing");
+            loginEmail = (await response.json()).email;
+          }
+          await FA.signInWithEmailAndPassword(auth,loginEmail,password);
         }
         n.form.reset();
       } catch (e) { pendingSignup = null; accountMessage = authError(e); }
@@ -824,52 +828,6 @@
       catch(e) { accountMessage=authError(e); }
       finally { actionBusy=false; paintAccount(); }
     };
-    panel.querySelector("#pm-guest-continue-btn")?.addEventListener("click", () => {
-      try { sessionStorage.setItem("parallelme_guest_unlocked", "1"); } catch (_) {}
-      accountOpen = false;
-      accountMessage = "";
-      restoreState(readGuest());
-      renderRestored(true);
-      lockJourney(false);
-      paintAccount();
-    });
-    panel.querySelector("#pm-admin-login-btn")?.addEventListener("click", () => {
-      const msg = language === "ar"
-        ? "أدخلي رمز المديرة (Admin Code):"
-        : language === "en"
-          ? "Enter Admin Code:"
-          : "הזינו קוד מנהלת (Admin Code):";
-      const code = window.prompt(msg, "");
-      if (code === null) return;
-      const entered = code.trim();
-      const codes = getTenantCodes();
-      const matchedEntry = Object.entries(codes).find(([, c]) => String(c) === entered);
-      if (entered === ADMIN_CODE || matchedEntry) {
-        try {
-          sessionStorage.setItem("parallelme_admin", "1");
-          if (entered === ADMIN_CODE) {
-            sessionStorage.setItem("parallelme_admin_role", "super");
-            sessionStorage.removeItem("parallelme_admin_tenant");
-          } else {
-            sessionStorage.setItem("parallelme_admin_role", "tenant");
-            sessionStorage.setItem("parallelme_admin_tenant", matchedEntry[0]);
-            const u = new URL(window.location.href);
-            u.searchParams.set("org", matchedEntry[0]);
-            window.history.replaceState({}, "", u.toString());
-          }
-        } catch (_) {}
-        accountState = "signed";
-        accountName = matchedEntry ? `Admin (${matchedEntry[0]})` : "Admin";
-        accountOpen = false;
-        accountMessage = "";
-        restoreState(readGuest());
-        renderRestored(true);
-        lockJourney(false);
-        paintAccount();
-      } else {
-        window.alert(language === "ar" ? "رمز غير صحيح" : language === "en" ? "Invalid admin code" : "קוד שגוי");
-      }
-    });
     n.save.onclick = async () => { syncCurrentInputs(); await flushAccount(); };
     n.retry.onclick = () => { if (accountState === "loadError" && auth?.currentUser) void loadAccount(auth.currentUser); else if (accountState==="offline") window.location.reload(); };
     n.logout.onclick = async () => {
@@ -890,16 +848,7 @@
   }
   async function initAccounts() {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("admin") === "1") {
-      try { sessionStorage.setItem("parallelme_admin", "1"); } catch (_) {}
-    }
     mountAccount();
-    if (isAdminMode()) {
-      accountState = "signed"; accountName = "Admin";
-      restoreState(readGuest()); renderRestored(true);
-      lockJourney(false); paintAccount();
-      return;
-    }
     lockJourney(true);
     const startLang = params.get("lang");
     if (["he","ar","en"].includes(startLang)) setLang(startLang);
@@ -940,6 +889,7 @@
     answers: [...answers],
     notesByKey: { ...notesByKey },
     profile: { ...profile },
+    choices: Q.map((q,i) => ({question:t(q.t), answers:choicesAt(i).map(k => optionLabel(q.k,k))})).filter(q => q.answers.length),
     picks: allPicks()
   });
 
@@ -1807,6 +1757,11 @@
     return majors.map(analyzeMajor).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
   }
 
+  window.pmSimulationInterest = id => {
+    const major = majors.find(m => m.id === id);
+    const token = major && analyzeMajor(major).matchedTokens[0];
+    return token ? getOptionTextByToken(token) : "";
+  };
   function smartReason(m) {
     const info = m.matchedTokens ? m : analyzeMajor(m);
     if (info.totalSignals < 2) {

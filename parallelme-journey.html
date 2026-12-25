@@ -808,6 +808,8 @@
         else return;
       }
       current = id;
+      const guide = el("campusGuideLink");
+      if (guide) guide.href = "campus.html?lang=" + language + "&returnScreen=" + current;
       if (!fromPopState && window.location.hash !== "#" + id) {
         try { history.pushState({ screen: id }, "", "#" + id); } catch (_) {}
       }
@@ -942,6 +944,7 @@
           : "🎬 Watch Full Simulation Video";
     };
     updateNativeVideoButton();
+    new MutationObserver(updateNativeVideoButton).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
     nativeVideoButton.addEventListener("click", () => {
       const name = activeMajor?.name?.[language] || activeMajor?.name?.he || "מדעי המחשב";
       if (typeof window.openAiVideoForField === "function") {
@@ -1016,12 +1019,12 @@
       searchInput.addEventListener("input", applyMajorFilter);
     }
   </script>
-  <script src="video-simulator.js?v=5"></script>
-  <script src="parallelme-all-majors.js?v=5"></script>
-  <script src="parallelme-smart-questions.js?v=14"></script>
+  <script src="video-simulator.js?v=7"></script>
+  <script src="parallelme-all-majors.js?v=7"></script>
+  <script src="parallelme-smart-questions.js?v=19"></script>
   <script src="report-pdf.js?v=7"></script>
-  <script src="b2b-admin.js?v=8"></script>
+  <script src="b2b-admin.js?v=9"></script>
   <script src="admission-calculator.js?v=2"></script>
-  <script src="ai-compare-client.js?v=1"></script>
+  <script src="ai-compare-client.js?v=2"></script>
 </body>
 </html>

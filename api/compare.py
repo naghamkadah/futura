@@ -12,7 +12,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from server import ExternalServiceError, ValidationError, compare_tracks  # noqa: E402
+from server import ExternalServiceError, ValidationError, compare_request  # noqa: E402
 
 
 class handler(BaseHTTPRequestHandler):
@@ -27,21 +27,18 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_POST(self) -> None:
-        length = int(self.headers.get("Content-Length", "0") or 0)
-        raw = self.rfile.read(length) if length > 0 else b"{}"
         try:
-            body = json.loads(raw.decode("utf-8"))
-            prompt_text = str(body.get("prompt") or "").strip()
-        except Exception:
-            self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "קלט JSON לא תקין."})
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 32768:
+                raise ValueError()
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(body, dict):
+                raise ValueError()
+        except ValueError:
+            self.send_error(HTTPStatus.BAD_REQUEST, "Invalid comparison request")
             return
-
-        if not prompt_text:
-            self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "חסר שדה prompt."})
-            return
-
         try:
-            result = compare_tracks(prompt_text)
+            result = compare_request(body)
         except ValidationError as exc:
             self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {"ok": False, "error": str(exc)})
             return

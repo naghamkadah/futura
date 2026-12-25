@@ -1,9 +1,5 @@
 {
   "tenantId": "default-org",
-  "tenantCodes": {
-    "demo-college": "demo2026",
-    "technion-prep": "tech2026"
-  },
   "brandName": "FUTURA",
   "institutionName": {
     "he": "FUTURA — המרכז להכוונה אקדמית",

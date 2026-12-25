@@ -6,24 +6,25 @@
     return (document.documentElement.lang || "he").slice(0, 2);
   }
 
-  function buildPromptFromSelection() {
-    try {
-      const sel = window.pmGetSelection ? window.pmGetSelection() : null;
-      const list = sel && Array.isArray(sel.majors) ? sel.majors : [];
-      const arr = sel && Array.isArray(sel.selected) ? sel.selected : [];
-      const names = arr.map((item) => {
-        if (typeof item === "string") {
-          const found = list.find((m) => m.id === item);
-          return found ? (found.name?.he || item) : item;
-        }
-        return item?.name?.he || "";
-      }).filter(Boolean);
-      if (names.length === 2) {
-        return `סטודנט/ית מתלבט/ת בין ${names[0]} לבין ${names[1]}. סכם התאמה, יתרונות ואתגרים לפי חוזה ה-AI.`;
-      }
-    } catch {}
-    return "סטודנטית מתלבטת בין חשבונאות לפסיכולוגיה. אוהבת לעבוד עם אנשים, טובה בניתוח נתונים, מעדיפה יציבות כלכלית, ותקציב שכר הלימוד שלה הוא עד 15,000 ש״ח בשנה.";
+  function comparison(lang) {
+    const sel = window.pmGetSelection();
+    const tracks = sel.selected.map(id => sel.majors.find(m => m.id === id)?.name?.[lang]);
+    if (tracks.length !== 2 || !tracks.every(Boolean)) throw Error("Invalid selection");
+    const {profile, choices} = window.pmGetUserProfile();
+    const fields = ["yearlyBudget","region","psychometric","bagrut","mathUnits","mathGrade","engUnits","engGrade"];
+    const values = fields.filter(k => profile[k] && !["unknown","all"].includes(profile[k]));
+    const structured = Object.fromEntries(values.map(k => [k,profile[k]]));
+    return {tracks, lang, consent:true, profile:{choices, ...structured}};
   }
+
+  const messages = {
+    ar: ["هل توافق على إرسال التخصصين وإجابات الاختيار والدرجات والميزانية والمنطقة إلى Gemini عبر خادم FUTURA إن كان مفعّلًا؟ لن نرسل اسمك أو ملاحظاتك الحرة.",
+      "المقارنة المحلية فقط. Gemini غير مفعّل. راجع الجدول أعلاه.", "تعذّر إنشاء ملخص موثوق. استخدم المقارنة أعلاه أو حاول لاحقًا.", "المزايا", "التحديات", "المعلومات غير كافية لترجيح مسار نهائي.", "ملخص شخصي"],
+    he: ["האם לשלוח את המסלולים, הבחירות, הציונים, התקציב והאזור דרך שרת FUTURA אל Gemini אם הוא פעיל? שם והערות חופשיות לא יישלחו.",
+      "השוואה מקומית בלבד. Gemini אינו פעיל. ראו את הטבלה למעלה.", "לא ניתן להפיק סיכום אמין. נסו שוב מאוחר יותר.", "יתרונות", "אתגרים", "חסרים פרטים להכרעה.", "סיכום אישי"],
+    en: ["Send both fields, selected answers, grades, budget and region via FUTURA to Gemini if enabled? Your name and free-text notes are excluded.",
+      "Local comparison only. Gemini is disabled. See the table above.", "No reliable summary available. Use the comparison above or retry later.", "Advantages", "Challenges", "More information is needed to recommend a path.", "Personal summary"]
+  };
 
   function mountAiButton() {
     const compareSec = document.getElementById("compare");
@@ -36,12 +37,9 @@
     btn.className = "button pm-ai-server-btn";
     btn.style.cssText = "border-color:rgba(107,231,189,0.6);color:#6be7bd;";
     const lang = getLang();
-    const idleLabel = lang === "ar"
-      ? "✨ تلخيص AI (السيرفر)"
-      : lang === "en"
-        ? "✨ AI Summary (Server)"
-        : "✨ סיכום AI (שרת)";
-    const busyLabel = lang === "ar" ? "جارٍ المعالجة…" : lang === "en" ? "Processing…" : "מעבד…";
+    const msg = messages[lang];
+    const idleLabel = "✨ " + msg[6] + " · Gemini";
+    const busyLabel = "…";
     btn.textContent = idleLabel;
 
     let resultBox = compareSec.querySelector("#pm-ai-server-result");
@@ -54,7 +52,7 @@
 
     let inFlight = false;
     btn.addEventListener("click", async () => {
-      if (inFlight) return;
+      if (inFlight || !window.confirm(msg[0])) return;
       inFlight = true;
       btn.disabled = true;
       btn.textContent = busyLabel;
@@ -63,33 +61,31 @@
       resultBox.innerHTML = `<span style="color:#99f6e4;">⏳ ${busyLabel}</span>`;
 
       try {
+        const input = comparison(lang);
         const res = await fetch("/api/compare", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: buildPromptFromSelection() })
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(input), signal: AbortSignal.timeout(60000)
         });
-        const payload = await res.json().catch(() => null);
-        if (!res.ok || !payload || payload.ok === false || !payload.data) {
-          const errMsg = (payload && payload.error) || "שירות ה-AI אינו זמין כרגע. נסו שוב מאוחר יותר.";
-          resultBox.style.borderColor = "rgba(252,165,165,0.55)";
-          resultBox.innerHTML = `<strong style="color:#fca5a5;">⚠️ ${errMsg}</strong>`;
+        if (!res.ok) throw Error("Service unavailable");
+        const payload = await res.json();
+        resultBox.style.whiteSpace = "pre-line";
+        if (payload.source === "local") {
+          resultBox.textContent = input.tracks.join(" ↔ ") + "\n" + msg[1];
           return;
         }
         const d = payload.data;
-        const badge = payload.label
-          ? `<span style="display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(235,199,131,0.16);color:#ebc783;font-size:0.78rem;font-weight:700;">${payload.label}</span>`
-          : `<span style="display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(107,231,189,0.16);color:#6be7bd;font-size:0.78rem;font-weight:700;">✓ ${payload.model || "Gemini"}</span>`;
-        resultBox.innerHTML = `
-          ${badge}
-          <div style="color:#ecfdf5;margin-bottom:8px;"><strong>${d.student_goal}</strong></div>
-          <div style="display:grid;gap:6px;color:#d1fae5;">
-            ${(d.tracks || []).map((t) => `<div>• <strong>${t.name}</strong> (${t.fit_score}/100): ${(t.pros || []).join(" · ")}</div>`).join("")}
-          </div>
-          ${d.needs_clarification ? `<div style="margin-top:8px;color:#fde68a;">ℹ️ חסרים פרטים להכרעה סופית (תקציב/העדפות).</div>` : ""}
-        `;
+        if (payload.source !== "gemini" || d.tracks.length !== 2 ||
+            d.tracks.some((t,i) => t.name !== input.tracks[i])) throw Error("Unexpected tracks");
+        const lines = ["Gemini · " + d.student_goal];
+        for (const track of d.tracks) {
+          lines.push("", track.name + " (" + track.fit_score + "/100)",
+            msg[3] + ": " + track.pros.join(" · "), msg[4] + ": " + track.challenges.join(" · "));
+        }
+        if (d.needs_clarification) lines.push("", msg[5]);
+        resultBox.textContent = lines.join("\n");
       } catch {
         resultBox.style.borderColor = "rgba(252,165,165,0.55)";
-        resultBox.innerHTML = `<strong style="color:#fca5a5;">⚠️ לא ניתן להתחבר לשרת ה-AI המקומי (server.py).</strong>`;
+        resultBox.textContent = msg[2];
       } finally {
         inFlight = false;
         btn.disabled = false;

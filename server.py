@@ -246,7 +246,10 @@ def _single_ai_attempt(prompt_text: str, api_key: str, ai_mode: str, model_name:
         validate_ai_output(stub["data"])
         return stub
 
-    from google import genai  # Official Google GenAI SDK
+    try:
+        from google import genai
+    except ImportError as exc:
+        raise ExternalServiceError(503, "Gemini SDK unavailable", retryable=False) from exc
 
     # Disable internal SDK retries where supported and enforce 15s timeout so our code owns retry count
     try:
@@ -270,13 +273,16 @@ def _single_ai_attempt(prompt_text: str, api_key: str, ai_mode: str, model_name:
             contents=f"{system_instruction}\n\nנתוני קלט (DATA ONLY):\n{prompt_text}",
             config={
                 "response_mime_type": "application/json",
-                "response_schema": AI_CONTRACT_SCHEMA,
+                "response_json_schema": AI_CONTRACT_SCHEMA,
             },
         )
     except Exception as exc:
         raise _classify_gemini_exception(exc) from exc
 
-    parsed = json.loads(response.text)
+    try:
+        parsed = json.loads(response.text)
+    except (TypeError, ValueError) as exc:
+        raise ValidationError("Invalid provider response") from exc
     validate_ai_output(parsed)
     return {
         "source": "gemini",
@@ -289,9 +295,9 @@ def _single_ai_attempt(prompt_text: str, api_key: str, ai_mode: str, model_name:
 def compare_tracks(prompt_text: str, *, retry_delays: tuple[float, ...] = RETRY_DELAYS_SEC) -> dict[str, Any]:
     """Call Gemini API on the server with bounded retries (max 2) and clear Hebrew errors."""
     load_dotenv_safe(ROOT_DIR / ".env")
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
     ai_mode = os.environ.get("AI_MODE", "").strip().lower()
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
     max_attempts = 1 + len(retry_delays)
     for attempt in range(1, max_attempts + 1):
@@ -312,30 +318,72 @@ def compare_tracks(prompt_text: str, *, retry_delays: tuple[float, ...] = RETRY_
     raise ExternalServiceError(502, "הקריאה לשירות ה-AI נכשלה.", retryable=False)
 
 
+def compare_request(body: dict) -> dict:
+    """One contract for both HTTP adapters. Never substitute unrelated sample tracks."""
+    names = body.get("tracks")
+    lang = body.get("lang")
+    profile = body.get("profile", {})
+    if (not isinstance(names, list) or len(names) != 2
+            or not all(isinstance(n, str) and 0 < len(n.strip()) <= 150 for n in names)
+            or names[0].strip() == names[1].strip()
+            or lang not in ("ar", "he", "en") or not isinstance(profile, dict)):
+        raise ValidationError("Invalid comparison")
+    if profile and body.get("consent") is not True:
+        raise ValidationError("Consent required")
+    if set(profile) - {"choices", "psychometric", "bagrut", "mathUnits", "mathGrade",
+                       "engUnits", "engGrade", "yearlyBudget", "region"}:
+        raise ValidationError("Unknown profile field")
+    load_dotenv_safe(ROOT_DIR / ".env")
+    if not os.getenv("GEMINI_API_KEY", "").strip() or os.getenv("AI_MODE", "").strip().lower() == "mock":
+        return {"source": "local", "tracks": names}
+    prompt = json.dumps({"tracks": names, "profile": profile}, ensure_ascii=False)
+    language = {"he":"Hebrew", "ar":"Arabic", "en":"English"}[lang]
+    result = compare_tracks(
+        f"Respond in {language}. Use the two exact track names in order. "
+        "Compare fit with the supplied choices, academic background and yearly budget in NIS. "
+        "Explain uncertainties. Do not invent admission guarantees or facts. Data: " + prompt)
+    if result.get("source") != "gemini":
+        return {"source": "local", "tracks": names}
+    if [t["name"] for t in result["data"]["tracks"]] != names:
+        raise ValidationError("Unexpected tracks")
+    return result
+
+
 class FuturaHandler(SimpleHTTPRequestHandler):
     """Serves static site files and the server-side /api/compare endpoint."""
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
 
+    def send_head(self):
+        # The local development server must never serve credentials or Git metadata.
+        path = Path(self.translate_path(self.path)).resolve()
+        if (not path.is_relative_to(ROOT_DIR) or
+                any(part.startswith(".") for part in path.relative_to(ROOT_DIR).parts) or
+                (path.is_dir() and path != ROOT_DIR) or
+                (path != ROOT_DIR and path.suffix.lower() not in {
+                    ".html", ".css", ".js", ".json", ".mp4", ".webm", ".jpg", ".jpeg",
+                    ".svg", ".png", ".webp", ".ico", ".woff", ".woff2", ".avif", ".gif"})):
+            self.send_error(404)
+            return None
+        return super().send_head()
+
     def do_POST(self) -> None:
         if self.path != "/api/compare":
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
             return
-        length = int(self.headers.get("Content-Length", "0") or 0)
-        raw = self.rfile.read(length) if length > 0 else b"{}"
         try:
-            body = json.loads(raw.decode("utf-8"))
-            prompt_text = str(body.get("prompt") or "").strip()
-        except Exception:
-            self.send_error(HTTPStatus.BAD_REQUEST, "Invalid JSON body")
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 32768:
+                raise ValueError()
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(body, dict):
+                raise ValueError()
+        except ValueError:
+            self.send_error(HTTPStatus.BAD_REQUEST, "Invalid comparison request")
             return
-        if not prompt_text:
-            self.send_error(HTTPStatus.BAD_REQUEST, "Missing 'prompt'")
-            return
-
         try:
-            result = compare_tracks(prompt_text)
+            result = compare_request(body)
         except ValidationError as exc:
             err_payload = json.dumps(
                 {"ok": False, "error": str(exc)}, ensure_ascii=False, indent=2

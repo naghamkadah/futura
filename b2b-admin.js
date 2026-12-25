@@ -323,11 +323,14 @@
         createdAt: new Date().toISOString()
       };
 
-      const data = loadLocalData(tenantId);
-      data.leads.unshift(lead);
-      saveLocalData(tenantId, data);
-      await writeFirestoreDoc("leads", lead);
-
+      const submit = overlay.querySelector("#pm-lead-submit");
+      submit.disabled = true;
+      if (!await writeFirestoreDoc("leads", lead)) {
+        submit.disabled = false;
+        msgEl.textContent = lang === "ar" ? "لم يُرسل الطلب. تحقق من الاتصال وحاول مرة أخرى." :
+          lang === "en" ? "Request not sent. Check your connection and retry." : "הבקשה לא נשלחה. בדקו את החיבור ונסו שוב.";
+        return;
+      }
       msgEl.style.color = "#6be7bd";
       msgEl.textContent = t.success;
       setTimeout(() => overlay.remove(), 1400);
@@ -378,6 +381,7 @@
   }
 
   async function openB2bDashboard() {
+    if (!window.__pmGetAdminScope?.()) return;
     const existing = document.getElementById("pm-b2b-modal");
     if (existing) existing.remove();
 
@@ -416,8 +420,8 @@
       videoPlays: Math.max(cloudData.videoPlays, localData.videoPlays),
       admissionCalcs: Math.max(cloudData.admissionCalcs || 0, localData.admissionCalcs || 0),
       majorViews: Object.keys(cloudData.majorViews).length ? cloudData.majorViews : localData.majorViews,
-      leads: cloudData.leads.length ? cloudData.leads : localData.leads
-    } : { ...localData, admissionCalcs: localData.admissionCalcs || 0 };
+      leads: cloudData.leads
+    } : { ...localData, leads: [], admissionCalcs: localData.admissionCalcs || 0 };
 
     const syncBadge = overlay.querySelector("#pm-b2b-sync-badge");
     if (cloudStatus === "synced") {
