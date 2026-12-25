@@ -58,7 +58,7 @@ class handler(BaseHTTPRequestHandler):
     def _origin_ok(self):
         origin = self.headers.get("Origin")
         deployment = os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
-        return origin == PAGES or bool(deployment and origin == "https://" + deployment)
+        return origin in (PAGES, "https://futura-study.vercel.app") or bool(deployment and origin == "https://" + deployment)
 
     def end_headers(self):
         if self._origin_ok():

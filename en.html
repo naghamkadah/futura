@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURA — Choosing a degree in Israel</title>
+  <meta name="description" content="Compare two study paths based on your interests. Explore university admissions, study costs and career options." />
+  <link rel="canonical" href="https://futura-study.vercel.app/en.html" />
+  <meta property="og:title" content="FUTURA — Choosing a degree in Israel" />
+  <meta property="og:url" content="https://futura-study.vercel.app/en.html" />
+  <link rel="alternate" hreflang="he" href="https://futura-study.vercel.app/" />
+  <link rel="alternate" hreflang="ar" href="https://futura-study.vercel.app/ar.html" />
+  <link rel="alternate" hreflang="en" href="https://futura-study.vercel.app/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://futura-study.vercel.app/" />
+  <meta name="theme-color" content="#061b18" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FUTURA" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="intro.css?v=4" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      var internal = ["questions", "summary", "recommendations", "doors", "explore", "compare", "simulation"];
+      var screen = (params.get("screen") || params.get("step") || "").toLowerCase();
+      var replay = params.get("replayIntro") === "1";
+      var skip = !replay && (
+        params.get("skipIntro") === "1" ||
+        params.get("admin") === "1" ||
+        Boolean(params.get("major")) ||
+        internal.indexOf(screen) !== -1 ||
+        internal.indexOf(hash) !== -1 ||
+        Boolean(sessionStorage.getItem("parallelme_campus_return"))
+      );
+      if (skip) {
+        window.location.replace("parallelme-journey.html" + window.location.search + window.location.hash);
+      } else {
+        document.documentElement.classList.add("intro-is-visible");
+      }
+    })();
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: #061b18;
+      color: #e9f8ef;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <noscript><h1>FUTURA — Choosing a degree in Israel</h1><p>Compare two study paths based on your interests. Explore university admissions, study costs and career options.</p></noscript>
+  <script src="intro.js?v=6"></script>
+  <script src="pwa-install.js?v=1"></script>
+  <script>
+    (function () {
+      let navigating = false;
+      function goJourney(detail) {
+        if (navigating) return;
+        navigating = true;
+        var url = new URL("parallelme-journey.html", window.location.href);
+        var cur = new URLSearchParams(window.location.search);
+        cur.forEach(function (v, k) {
+          if (k !== "replayIntro") url.searchParams.set(k, v);
+        });
+        if (detail && detail.lang) url.searchParams.set("lang", detail.lang);
+        window.location.href = url.toString();
+      }
+      window.addEventListener("parallelme:intro-closing", function (e) { goJourney(e.detail); });
+      window.addEventListener("parallelme:intro-complete", function (e) { goJourney(e.detail); });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".pmi-start")) {
+          setTimeout(function () { goJourney(); }, 180);
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>
