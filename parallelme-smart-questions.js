@@ -551,21 +551,6 @@
       };
       bar.appendChild(b);
     });
-    const vidBtn = document.createElement("button");
-    vidBtn.type = "button";
-    vidBtn.className = "mini active";
-    vidBtn.textContent = "🎬 וידאו 3D";
-    vidBtn.onclick = () => {
-      ensureSampleSelection();
-      const name = activeMajor?.name?.[language] || activeMajor?.name?.he || "מדעי המחשב";
-      if (typeof window.openAiVideoForField === "function") {
-        window.openAiVideoForField(name, window.getFieldData ? window.getFieldData(name) : {});
-        return;
-      }
-      if (typeof go === "function") go("simulation");
-      if (typeof renderAll === "function") renderAll();
-    };
-    bar.appendChild(vidBtn);
     const pdfBtn = document.createElement("button");
     pdfBtn.type = "button";
     pdfBtn.className = "mini";
