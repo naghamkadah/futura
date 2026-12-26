@@ -696,14 +696,15 @@
         city: { he: "תל אביב-יפו", ar: "تل أبيب–يافا", en: "Tel Aviv–Yaffo" },
         program: { he: "תואר ראשון בפסיכולוגיה (B.A.)", ar: "لقب أول في علم النفس (B.A.)", en: "B.A. in Psychology" },
         duration: { he: "3 שנים", ar: "3 سنوات", en: "3 years" },
-        admission: { he: "פסיכומטרי 605+, או ציון משולב 620+, או בגרות 104+ (102+ עם 4 יח״ל מתמטיקה 75+); מתמטיקה 3 יח״ל 80+ / 4–5 יח״ל 55+.", ar: "بسيخومتري 605+، أو علامة مدمجة 620+، أو بجروت 104+؛ رياضيات 3 وحدات 80+ أو 4–5 وحدات 55+.", en: "Psychometric 605+, combined 620+, or Bagrut 104+; Math 3u 80+ or 4–5u 55+." },
-        psychoBagrut: { he: "פסיכומטרי 605+ / משולב 620+ / בגרות 104+", ar: "بسيخومتري 605+ / مدمج 620+ / بجروت 104+", en: "Psychometric 605+ / combined 620+ / Bagrut 104+" },
-        languageReq: { he: "רמת אנגלית לפי סיווג פסיכומטרי/אמי״ר; יע״ל בעברית במידת הצורך.", ar: "مستوى الإنجليزية وفق البسيخومتري/أمير؛ ويعيل في العبرية عند اللزوم.", en: "English placement & Hebrew YAEL where required." },
+        showAdmissionRoutes: true,
+        admission: { he: "תנאי סף במתמטיקה: 3 יח״ל 80+ או 4–5 יח״ל 55+. בנוסף נדרש אחד ממסלולי הקבלה המפורטים להלן.", ar: "الحد الأدنى في الرياضيات 80 في 3 وحدات أو 55 في 4 أو 5 وحدات. يجب أيضًا استيفاء أحد مسارات القبول أدناه.", en: "Minimum math grade: 80 for 3 units or 55 for 4 or 5 units. You must also meet one of the admission routes below." },
+        psychoBagrut: { he: "פסיכומטרי 605+ עם זכאות לבגרות, או ציון משולב 620+, או בגרות 102+ עם מתמטיקה 4 יח״ל 75+ או 5 יח״ל 60+, או בגרות 104+ עם מתמטיקה 3 יח״ל 90+, 4 יח״ל 70+ או 5 יח״ל 60+.", ar: "بسيخومتري 605 مع استحقاق البجروت، أو علامة مدمجة 620، أو معدّل بجروت 102 مع رياضيات 4 وحدات بعلامة 75 أو 5 بعلامة 60، أو معدّل 104 مع رياضيات 3 وحدات بعلامة 90 أو 4 بعلامة 70 أو 5 بعلامة 60. الأرقام حدود دنيا.", en: "Psychometric 605+ with Bagrut eligibility, combined score 620+, Bagrut average 102+ with math (4 units 75+ or 5 units 60+), or average 104+ with math (3 units 90+, 4 units 70+ or 5 units 60+)." },
+        languageReq: { he: "אנגלית 85+ בפרק האנגלית בפסיכומטרי או באמיר/אמירנט. יש לבדוק גם את דרישות העברית במכללה.", ar: "الإنجليزية 85 على الأقل في قسم الإنجليزية بالبسيخومتري أو امتحان أمير أو أميرنت. تحقّق أيضًا من متطلبات العبرية لدى الكلية.", en: "English 85+ on the psychometric English section or AMIR/AMIRNET. Check the college’s Hebrew requirements as well." },
         tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base tuition (~₪12,203/yr)." },
         scholarships: { he: "מלגות סיוע, דיקנאט ופר״ח (לפי זכאות).", ar: "منح عمادة، مساعدة مالية وبيرح.", en: "Dean, need-based & Perach grants." },
         dorms: { he: "יש מעונות סטודנטים בקמפוס.", ar: "يوجد سكن طلابي في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://www.mta.ac.il/dormitories",
-        url: "https://www.mta.ac.il/"
+        url: "https://campaigns.mta.ac.il/campaigns/ba/psychology"
       },
       {
         id: "haifa", region: "north", type: "university", funded: true,
@@ -1992,7 +1993,9 @@
     const rows = [
       [l.cmpCriteria[1], E(dA.duration), E(dB.duration)],
       [l.cmpCriteria[2], E(dA.difficulty), E(dB.difficulty)],
-      [l.cmpCriteria[3], E(sA[0]?.admission[lang] || ""), E(sB[0]?.admission[lang] || "")],
+      [l.cmpCriteria[3], ...[sA[0], sB[0]].map(school =>
+        E(school?.admission[lang] || "") + (school?.showAdmissionRoutes ? "<br>" + E(school.psychoBagrut[lang]) : "")
+      )],
       [l.cmpCriteria[4], instSummary(sA), instSummary(sB)],
       [l.cmpCriteria[5], `${fmt(cA.net)} (${E(l.bdTuition)}: ${fmt(cA.totalTuition)})${budgetGap(cA,lang)}`, `${fmt(cB.net)} (${E(l.bdTuition)}: ${fmt(cB.totalTuition)})${budgetGap(cB,lang)}`],
       [l.cmpCriteria[6], `<ul>${dA.careers.map(x => `<li>${E(x)}</li>`).join("")}</ul>`, `<ul>${dB.careers.map(x => `<li>${E(x)}</li>`).join("")}</ul>`],

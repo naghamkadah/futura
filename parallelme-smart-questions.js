@@ -477,9 +477,11 @@
   }
   function renderRestored(useURL) {
     const params = new URLSearchParams(window.location.search);
+    // Keep the language chosen before sign-in, even when restoring a saved screen.
+    const l = params.get("lang");
+    if (["ar","he","en"].includes(l)) language = l;
     if (useURL) {
-      const l = params.get("lang"), s = params.get("screen"), m = params.get("major");
-      if (["ar","he","en"].includes(l)) language = l;
+      const s = params.get("screen"), m = params.get("major");
       if (ORDER.includes(s)) current = s;
       if (m) activeMajor = majors.find(x => x.id === m) || activeMajor;
     }
