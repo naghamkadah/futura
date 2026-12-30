@@ -3,10 +3,10 @@
   "use strict";
 
   const HIGH_DEMAND_IDS = new Set([
-    "medicine", "cs", "data_ai", "cyber", "law", "biotech", "architecture", "aerospace"
+    "medicine", "dental", "cs", "sweng", "comp_eng", "data", "data_ai", "cyber", "cyber_eng", "law", "biotech", "arch", "architecture", "aerospace", "aerospace_eng", "biomed_eng", "ot_therapy", "bioinformatics", "neuroscience", "ppe_phil", "med_sciences"
   ]);
   const MEDIUM_DEMAND_IDS = new Set([
-    "ee", "me", "industrial", "civil", "psychology", "economics", "business", "accounting", "nursing", "ot_physio"
+    "electrical", "ee", "me", "mechatronics", "industrial", "civil", "infosys", "tech_mgmt", "chem_eng", "biochem_eng", "med_chemistry", "physics", "mathematics", "statistics", "chemistry", "psych", "cognitive_sci", "psychology", "behavioral_sci", "econ", "economics", "business", "entrepreneurship", "acct", "accounting", "nursing", "physio", "ot_physio", "speech", "pharmacy", "food_eng", "materials_eng", "env_water_eng", "geomatics", "optometry", "actuarial", "nlp_ling", "info_science", "nutrition_sci", "medical_lab", "emergency_med", "med_imaging", "animal_sci", "data_analytics"
   ]);
 
   function getLang() {
@@ -46,77 +46,50 @@
     const lang = getLang();
     const copy = {
       he: {
-        title: "🎯 מחשבון סיכויי קבלה ומלגות (ישראל)",
-        sub: "הערכה אינדיקטיבית לפי ממוצע בגרות, פסיכומטרי, תקציב ומלגות זמינות",
+        title: "🎯 מחשבון סיכויי קבלה (ישראל)",
+        sub: "הערכה אינדיקטיבית לפי ממוצע בגרות וציון פסיכומטרי",
         bagrut: "ממוצע בגרות (כולל בונוסים)",
         psycho: "ציון פסיכומטרי",
         noPsycho: "ללא פסיכומטרי (מסלול מכינה / מכללה)",
-        budget: "תקציב שנתי פנוי לשכר לימוד (₪)",
-        scholarships: "מלגות רלוונטיות להפחתת העלות:",
-        perach: "פר\"ח — חונכות שבועית (עד ~₪6,800 בשנה)",
-        mimadim: "ממדים ללימודים / שירות לאומי-צבאי (עד ~₪8,000 בשנה)",
-        socio: "מלגת משרד החינוך / סיוע סוציו-אקונומי (עד ~₪6,000 בשנה)",
-        merit: "מלגת הצטיינות אוטומטית (בגרות 105+ או פסיכומטרי 680+)",
         sekhem: "ציון התאמה / סכם משוער:",
         uni: "אוניברסיטאות",
-        pubCol: "מכללות ציבוריות (~₪12,203 לשנה)",
+        pubCol: "מכללות ציבוריות",
         privCol: "מכללות פרטיות / מכינה קדם-אקדמית",
         high: "סיכוי גבוה",
         mid: "גבולי — כדאי לשפר מעט",
         low: "דורש שיפור / מכינה",
-        netCost: "עלות שנתית משוערת נטו (מסלול ציבורי):",
-        budgetOk: "בתוך התקציב שלך",
-        budgetTight: "חורג מהתקציב — מומלץ לשלב מלגה או עבודה",
         note: "* הנתונים להערכה בלבד. תנאי הקבלה המדויקים נקבעים מדי שנה ע\"י כל מוסד.",
         close: "סגירה"
       },
       ar: {
-        title: "🎯 حاسبة فرص القبول والمنح الدراسية (إسرائيل)",
-        sub: "تقدير أولي بناءً على معدل البجروت، البسيخومتري، الميزانية والمنح المتاحة",
+        title: "🎯 حاسبة فرص القبول (إسرائيل)",
+        sub: "تقدير أولي بناءً على معدل البجروت وعلامة البسيخومتري",
         bagrut: "معدل البجروت (مع البونوس)",
         psycho: "علامة البسيخومتري",
         noPsycho: "بدون بسيخومتري (مسار ميخينا / كلية)",
-        budget: "الميزانية السنوية المتاحة للقسط (₪)",
-        scholarships: "منح يمكنك دمجها لتقليل التكلفة:",
-        perach: "منحة براح (פר\"ח) — تطوع أسبوعي (حتى ~₪6,800 سنوياً)",
-        mimadim: "مميمديم / خدمة مدنية أو عسكرية (حتى ~₪8,000 سنوياً)",
-        socio: "منحة وزارة المعارف / دعم اجتماعي-اقتصادي (حتى ~₪6,000 سنوياً)",
-        merit: "منحة تفوق أكاديمي (بجروت 105+ أو بسيخومتري 680+)",
         sekhem: "مؤشر القبول التقديري (סכם):",
         uni: "الجامعات",
-        pubCol: "الكليات الحكومية (~₪12,203 سنوياً)",
+        pubCol: "الكليات الحكومية",
         privCol: "الكليات الخاصة / سنة تحضيرية (מכינה)",
         high: "فرصة قبول عالية",
         mid: "حدّي — يُنصح بتحسين بسيط",
         low: "يحتاج تحسيناً أو ميخينا",
-        netCost: "التكلفة السنوية الصافية التقديرية (مسار حكومي):",
-        budgetOk: "ضمن ميزانيتك",
-        budgetTight: "أعلى من الميزانية — يُنصح بدمج منحة إضافية",
         note: "* هذه الأرقام تقديرية للتوجيه فقط؛ شروط القبول الرسمية تتحدد سنوياً في كل مؤسسة.",
         close: "إغلاق"
       },
       en: {
-        title: "🎯 Admission & Scholarship Calculator (Israel)",
-        sub: "Indicative estimate based on Bagrut, Psychometric, tuition budget, and Israeli scholarships",
+        title: "🎯 Admission Chances Calculator (Israel)",
+        sub: "Indicative estimate based on Bagrut average and Psychometric score",
         bagrut: "Bagrut Average (with bonuses)",
         psycho: "Psychometric Score",
         noPsycho: "No Psychometric (Mechina / College track)",
-        budget: "Annual Tuition Budget (₪)",
-        scholarships: "Scholarships to offset tuition:",
-        perach: "Perach Mentoring (~₪6,800/yr)",
-        mimadim: "Mimadim / National-Military Service (~₪8,000/yr)",
-        socio: "Ministry of Education / Socio-Economic Grant (~₪6,000/yr)",
-        merit: "Merit Scholarship (Bagrut 105+ or Psychometric 680+)",
         sekhem: "Estimated Composite Score:",
         uni: "Universities",
-        pubCol: "Public Colleges (~₪12,203/yr)",
+        pubCol: "Public Colleges",
         privCol: "Private Colleges / Mechina",
         high: "High Chance",
         mid: "Borderline",
         low: "Needs Boost / Mechina",
-        netCost: "Estimated Net Annual Tuition (Public):",
-        budgetOk: "Within your budget",
-        budgetTight: "Above budget — combine scholarships",
         note: "* Indicative estimates only. Always verify official admission cutoffs with each institution.",
         close: "Close"
       }
@@ -149,20 +122,6 @@
               <input id="pm-adm-nopsycho" type="checkbox" /> ${copy.noPsycho}
             </label>
           </div>
-          <label style="background:#051512;padding:12px;border-radius:12px;border:1px solid rgba(107,231,189,0.18);font-size:0.86rem;">
-            ${copy.budget}: <strong id="pm-adm-budget-val" style="color:#ebc783;">₪15,000</strong>
-            <input id="pm-adm-budget" type="range" min="4000" max="45000" step="1000" value="15000" style="width:100%;margin-top:8px;accent-color:#ebc783;" />
-          </label>
-        </div>
-
-        <div style="margin-top:14px;background:#051512;padding:14px;border-radius:12px;border:1px solid rgba(235,199,131,0.22);font-size:0.85rem;">
-          <div style="color:#ebc783;font-weight:700;margin-bottom:8px;">${copy.scholarships}</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;">
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" class="pm-sch" value="6800" /> ${copy.perach}</label>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" class="pm-sch" value="8000" /> ${copy.mimadim}</label>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" class="pm-sch" value="6000" /> ${copy.socio}</label>
-            <div id="pm-adm-merit-status" style="color:#99f6e4;font-size:0.82rem;">🏅 ${copy.merit}</div>
-          </div>
         </div>
 
         <div id="pm-adm-results" style="margin-top:16px;"></div>
@@ -176,8 +135,6 @@
     const bagrutEl = overlay.querySelector("#pm-adm-bagrut");
     const psychoEl = overlay.querySelector("#pm-adm-psycho");
     const noPsychoEl = overlay.querySelector("#pm-adm-nopsycho");
-    const budgetEl = overlay.querySelector("#pm-adm-budget");
-    const schBoxes = [...overlay.querySelectorAll(".pm-sch")];
 
     function badge(score, target) {
       if (score >= target) return `<span style="color:#6be7bd;font-weight:700;">🟢 ${copy.high}</span>`;
@@ -189,21 +146,11 @@
       const bagrut = Number(bagrutEl.value);
       const noPsycho = noPsychoEl.checked;
       const psycho = noPsycho ? 450 : Number(psychoEl.value);
-      const budget = Number(budgetEl.value);
 
       overlay.querySelector("#pm-adm-bagrut-val").textContent = bagrut;
       overlay.querySelector("#pm-adm-psycho-val").textContent = noPsycho ? "—" : psycho;
-      overlay.querySelector("#pm-adm-budget-val").textContent = `₪${budget.toLocaleString()}`;
       psychoEl.disabled = noPsycho;
 
-      const meritBonus = (!noPsycho && psycho >= 680) || bagrut >= 105 ? 4500 : 0;
-      const meritEl = overlay.querySelector("#pm-adm-merit-status");
-      meritEl.style.color = meritBonus ? "#6be7bd" : "#99f6e4";
-      meritEl.textContent = meritBonus ? `🏅 +₪${meritBonus.toLocaleString()} (${copy.merit})` : `🏅 ${copy.merit}`;
-
-      const grantTotal = schBoxes.reduce((sum, cb) => sum + (cb.checked ? Number(cb.value) : 0), 0) + meritBonus;
-      const publicBase = 12203;
-      const netPublic = Math.max(0, publicBase - grantTotal);
       const sekhem = Math.round(bagrut * 4.1 + psycho * 0.45);
 
       const selected = getSelectedMajors();
@@ -229,29 +176,22 @@
             <div style="font-size:0.8rem;color:#99f6e4;">${copy.sekhem}</div>
             <div style="font-size:1.5rem;font-weight:800;color:#6be7bd;">${sekhem}</div>
           </div>
-          <div>
-            <div style="font-size:0.8rem;color:#99f6e4;">${copy.netCost}</div>
-            <div style="font-size:1.5rem;font-weight:800;color:#ebc783;">₪${netPublic.toLocaleString()}</div>
-            <div style="font-size:0.78rem;color:${netPublic <= budget ? "#6be7bd" : "#fde68a"};">
-              ${netPublic <= budget ? `✅ ${copy.budgetOk}` : `⚠️ ${copy.budgetTight}`}
-            </div>
-          </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">${majorsHtml}</div>
       `;
     }
 
-    [bagrutEl, psychoEl, noPsychoEl, budgetEl, ...schBoxes].forEach((el) => el.addEventListener("input", updateCalc));
+    [bagrutEl, psychoEl, noPsychoEl].forEach((el) => el.addEventListener("input", updateCalc));
     updateCalc();
   }
 
   function injectCalculatorButtons() {
     const lang = getLang();
     const label = lang === "ar"
-      ? "🎯 حاسبة القبول والمنح"
+      ? "🎯 حاسبة فرص القبول"
       : lang === "en"
-        ? "🎯 Admission & Scholarships"
-        : "🎯 סיכויי קבלה ומלגות";
+        ? "🎯 Admission Chances"
+        : "🎯 סיכויי קבלה";
 
     ["explore", "compare"].forEach((id) => {
       const sec = document.getElementById(id);
