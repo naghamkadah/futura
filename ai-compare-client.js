@@ -26,20 +26,49 @@
       "Local comparison only. Gemini is disabled. See the table above.", "No reliable summary available. Use the comparison above or retry later.", "Advantages", "Challenges", "More information is needed to recommend a path.", "Personal summary"]
   };
 
+  // Keep the comparison in this page only. Never reuse another account's result.
+  let latest = null;
+  let requestId = 0;
+  const owner = () => window.__pmFirebase?.getAuth()?.currentUser?.uid;
+  window.pmReportSummary = () => {
+    if (!latest || window.pmIsGuest?.() || !owner() || latest.uid !== owner()) return null;
+    return latest.key === JSON.stringify(comparison(getLang())) ? latest.data : null;
+  };
+  window.addEventListener("parallelme:account-change", () => {
+    latest = null;
+    ++requestId;
+    document.querySelector("#pm-ai-server-result")?.remove();
+    document.querySelector(".pm-ai-server-btn")?.remove();
+  });
+
   function mountAiButton() {
     const compareSec = document.getElementById("compare");
     if (!compareSec) return;
     const actions = compareSec.querySelector(".actions");
     if (!actions) return;
     const old = actions.querySelector(".pm-ai-server-btn");
+    const language = getLang();
+    const help = actions.querySelector(".pm-guest-ai-info");
     if (window.pmIsGuest?.()) {
+      const note = help || document.createElement("small");
+      note.className = "pm-guest-ai-info";
+      note.textContent = {
+        he:"אפשר להפיק דוח כאורח. סיכום Gemini זמין לאחר התחברות ואישור שליחת הנתונים. יציאה מוחקת את תשובות האורח.",
+        ar:"التقرير متاح للضيف. ملخّص Gemini متاح بعد تسجيل الدخول والموافقة على إرسال البيانات. الخروج يمسح إجابات الضيف.",
+        en:"Guests can print a report. Gemini requires sign-in and consent. Leaving guest mode clears your answers."
+      }[language];
+      if (!help) actions.append(note);
       old?.remove();
       compareSec.querySelector("#pm-ai-server-result")?.remove();
       return;
     }
-    if (old) return;
+    help?.remove();
+    if (!window.pmReportSummary()) compareSec.querySelector("#pm-ai-server-result")?.replaceChildren();
+    if (old && old.lang === language && compareSec.querySelector("#pm-ai-server-result")) return;
+    old?.remove();
 
     const btn = document.createElement("button");
+    btn.lang = language;
     btn.type = "button";
     btn.className = "button pm-ai-server-btn";
     btn.style.cssText = "border-color:rgba(107,231,189,0.6);color:#6be7bd;";
@@ -60,6 +89,9 @@
     let inFlight = false;
     btn.addEventListener("click", async () => {
       if (inFlight || !window.confirm(msg[0])) return;
+      const id = ++requestId;
+      latest = null;
+      const uid = owner();
       inFlight = true;
       btn.disabled = true;
       btn.textContent = busyLabel;
@@ -86,6 +118,10 @@
         });
         if (!res.ok) throw Error("Service unavailable");
         const payload = await res.json();
+        if (id !== requestId || uid !== owner() || JSON.stringify(input) !== JSON.stringify(comparison(getLang()))) {
+          resultBox.replaceChildren();
+          return;
+        }
         resultBox.style.whiteSpace = "pre-line";
         if (payload.source === "local") {
           resultBox.textContent = input.tracks.join(" ↔ ") + "\n" + msg[1];
@@ -138,6 +174,7 @@
           grid.appendChild(card);
         }
         resultBox.appendChild(grid);
+        latest = {uid, key:JSON.stringify(input), data:d};
         if (d.needs_clarification) {
           const note = document.createElement("p");
           note.style.cssText = "margin:10px 0 0;color:#ebc783;font-size:12.5px;";

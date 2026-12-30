@@ -13,7 +13,7 @@
       en: "FUTURA — Academic Guidance Hub"
     },
     colors: { bg: "#061b18", mint: "#6be7bd", gold: "#ebc783" },
-    tuitionBaseNis: 12203
+    tuitionBaseNis: 12168
   };
 
   let cloudStatus = "connecting"; // "connecting" | "synced" | "local-fallback"
@@ -208,7 +208,7 @@
   async function initBrandConfig() {
     let base = {};
     try {
-      const res = await fetch("brand-config.json?v=2", { cache: "no-store" });
+      const res = await fetch("brand-config.json?v=3", { cache: "no-store" });
       if (res.ok) base = await res.json();
     } catch {}
     try {

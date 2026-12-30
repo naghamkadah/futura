@@ -18,7 +18,7 @@
       study: "מה לומדים בפועל",
       work: "אופק תעסוקתי",
       tuition: "אומדן שכר לימוד אוניברסיטאי מתוקצב",
-      tuitionNote: "12,203 ₪ לשנה (בסיס מל״ג תשפ״ז, לפני נלווים ומכללות פרטיות)",
+      tuitionNote: "דוגמת אוניברסיטת תל אביב לתשפ״ז, 12,168 ₪ לשנה לפני נלווים ובכפוף לזכאות. יש לבדוק תעריף למסלול.",
       disclaimer: "מסמך זה נועד להמחשה וחשיבה בלבד ואינו מהווה אישור קבלה רשמי או תחליף לבדיקת סכם ותנאים באתרי המוסדות.",
       printBtn: "הדפסה / שמירה כ-PDF"
     },
@@ -37,7 +37,7 @@
       study: "ماذا تدرس فعليًا",
       work: "الأفق المهني",
       tuition: "تقدير القسط الجامعي الحكومي المموّل",
-      tuitionNote: "12,203 ₪ سنويًا (الأساس الرسمي قبل الإضافات والكليات الخاصة)",
+      tuitionNote: "مثال جامعة تل أبيب لعام 2026/27، 12,168 ₪ سنويًا قبل الإضافات وبحسب الأهلية. تحقّق من قسط المسار.",
       disclaimer: "هذا التقرير للتوضيح والتفكير فقط ولا يُعدّ قبولًا رسميًا أو بديلاً عن فحص الشروط في مواقع المؤسسات.",
       printBtn: "طباعة / حفظ كـ PDF"
     },
@@ -56,7 +56,7 @@
       study: "Core Curriculum",
       work: "Career Outlook",
       tuition: "Publicly Funded Base Tuition Reference",
-      tuitionNote: "₪12,203 / year (CHE/MALAG base before extras & private colleges)",
+      tuitionNote: "Tel Aviv University example for 2026/27, ₪12,168/year before extras, subject to eligibility. Verify the program fee.",
       disclaimer: "This report is for exploration only and does not replace official admissions calculators on institution websites.",
       printBtn: "Print / Save as PDF"
     }
@@ -81,13 +81,29 @@
     const chosen = selectedIds.map(id => allMajors.find(m => m.id === id)).filter(Boolean);
     const list = chosen.length ? chosen : allMajors.slice(0, 2);
 
+    const summary = window.pmReportSummary?.();
+    const [title, pros, limits, caution] = {
+      he:["סיכום אישי","יתרונות","אתגרים","הסיכום נוצר בעזרת בינה מלאכותית. יש לבדוק את המידע מול המוסדות."],
+      ar:["ملخّص شخصي","المزايا","التحديات","هذا الملخّص من إعداد الذكاء الاصطناعي. راجع المعلومات مع المؤسسات."],
+      en:["Personal summary","Advantages","Challenges","AI-generated summary. Verify details with each institution."]
+    }[lang];
+    const aiHtml = summary ? `<section class="sec">
+      <h2>Gemini · ${esc(title)}</h2><p>${esc(summary.student_goal)}</p>
+      ${summary.tracks.map(track => `<article style="break-inside:avoid">
+        <h3>${esc(track.name)}</h3>
+        ${[[pros,track.pros],[limits,track.challenges]].map(([label,items]) =>
+          `<strong>${esc(label)}</strong><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
+      </article>`).join("")}
+      ${summary.needs_clarification ? "<p>"+esc({he:"אין מספיק מידע להכרעה.",ar:"المعلومات غير كافية لترجيح مسار نهائي.",en:"More information is needed to choose a path."}[lang])+"</p>" : ""}
+      <small>${esc(caution)}</small>
+    </section>` : "";
     const cardsHtml = list.map(m => `
       <div class="card">
         <h3>${esc(m.icon)} ${esc(m.name?.[lang] || m.name?.he)}</h3>
         <div class="meta">⏳ ${esc(t.duration)}: <strong>${esc(m.years)} ${esc(t.years)}</strong></div>
         <p><strong>${esc(t.study)}:</strong> ${esc(m.study?.[lang] || m.study?.he)}</p>
         <p><strong>${esc(t.work)}:</strong> ${esc(m.work?.[lang] || m.work?.he)}</p>
-        <p class="tuition"><strong>${esc(t.tuition)}:</strong> ${esc(t.tuitionNote)}</p>
+        <p class="tuition"><strong>${esc(t.tuition)}:</strong> ${esc(m.id==="medicine" ? {he:"יש לבדוק עלויות לכל שלב ברפואה בנפרד.",ar:"تحقّق من قسط كل مرحلة في الطب على حدة.",en:"Check fees for each stage of medicine separately."}[lang] : t.tuitionNote)}</p>
       </div>
     `).join("");
 
@@ -132,13 +148,15 @@
       <div><strong>${esc(t.psycho)}:</strong> ${esc(p.psychometric || "—")}</div>
       <div><strong>${esc(t.bagrut)}:</strong> ${esc(p.bagrut || "—")}</div>
       <div><strong>${esc(t.budget)}:</strong> ${esc(p.yearlyBudget ? p.yearlyBudget + " ₪" : "—")}</div>
-      <div><strong>${esc(t.region)}:</strong> ${esc(p.region || "—")}</div>
+      <div><strong>${esc(t.region)}:</strong> ${esc(userState.regionLabel || "—")}</div>
     </div>
   </div>
   <div class="sec">
     <h2>${esc(t.majorsTitle)}</h2>
     <div class="cards">${cardsHtml}</div>
   </div>
+  <a href="https://www.tau.ac.il/tuition-booklet-2/?tab=0">${esc({he:"מקור לאומדן · אוניברסיטת תל אביב",ar:"مصدر التقدير · جامعة تل أبيب",en:"Tuition example · Tel Aviv University"}[lang])}</a>
+  ${aiHtml}
   <div class="disc">${esc(t.disclaimer)}</div>
 </body>
 </html>`;

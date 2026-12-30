@@ -646,6 +646,7 @@
     return ok;
   }
   async function loadAccount(user, initial = false) {
+    window.dispatchEvent(new Event("parallelme:account-change"));
     const epoch = ++transition;
     adminScope = null;
     document.getElementById("pm-admin-bar")?.remove();
@@ -974,6 +975,7 @@
     answers: [...answers],
     notesByKey: { ...notesByKey },
     profile: { ...profile },
+    regionLabel: T("regions")[profile.region || "all"],
     choices: Q.map((q,i) => ({question:t(q.t), answers:choicesAt(i).map(k => optionLabel(q.k,k))})).filter(q => q.answers.length),
     picks: allPicks()
   });

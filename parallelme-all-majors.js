@@ -1,6 +1,6 @@
 /* ParallelMe AI — Comprehensive 8-Major Guide, Verified Israeli Institutions,
    Detailed Cost Calculator & Side-by-Side Track Comparison (v2).
-   Official funded base tuition reference: 12,203 NIS/year (CHE/MALAG 2026/27).
+   Planning example: Tel Aviv University undergraduate base, 2026/27, subject to eligibility.
    Private tuition, scholarships, living costs & dynamic cutoffs are explicitly labeled. */
 (function () {
   "use strict";
@@ -638,7 +638,7 @@
         admission: { he: "סכם מדעים מדויקים ~705+, פסיכומטרי 660+, מתמטיקה 5 יח״ל 80+ או 4 יח״ל 88+ (או בחינת סיווג).", ar: "سخم ~705+، بسيخومتري 660+، رياضيات 5 وحدات 80+ أو 4 وحدات 88+.", en: "Composite cutoff ~705+, Psychometric 660+, Math 5u 80+ or 4u 88+ (or placement test)." },
         psychoBagrut: { he: "פסיכומטרי 660+ ושקלול בגרויות גבוה", ar: "بسيخومتري 660+ ومعدل بجروت عالٍ", en: "Psychometric 660+ & high Bagrut" },
         languageReq: { he: "סיווג אנגלית (לפחות מתקדמים א׳; פטור עד סוף שנה א׳) ועברית/יע״ל לפי תקנון האוניברסיטה.", ar: "تصنيف إنجليزية + متطلبات العبرية/يعيل وفق أنظمة الجامعة.", en: "English classification + Hebrew/YAEL per university rules." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה (תשפ״ז, לפני נלווים).", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة (قبل الإضافات).", en: "Publicly funded base ~₪12,203/yr (2026/27, excl. extras)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע כלכלי, הצטיינות ופר״ח (זכאות נבדקת באתר המלגות).", ar: "منح اقتصادية، تفوّق وبيرح (تُفحص الأهلية في موقع الجامعة).", en: "Need/merit grants & Perach (verify eligibility)." },
         dorms: { he: "יש מעונות (כגון מעונות איינשטיין, כ־2,100–2,200 ₪/חודש לחדר משותף לדוגמה — לבדוק מחירון עדכני).", ar: "يتوفر سكن طلابي (~2,100–2,200 ₪/شهر كمثال تقريبي — يجب فحص التسعيرة).", en: "Student dorms available (check current rates & eligibility)." },
         dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
@@ -653,7 +653,7 @@
         admission: { he: "סכם 700+ (המתנה 680–699), מתמטיקה 5 יח״ל 75+ או 4 יח״ל 90+; קיימים גם אפיקי קבלה חלופיים.", ar: "سخم 700+ (انتظار 680–699)، رياضيات 5 وحدات 75+ أو 4 وحدات 90+.", en: "Composite 700+ (waitlist 680–699), Math 5u 75+ or 4u 90+." },
         psychoBagrut: { he: "סכם 700+ (או מסלול מותאם לפי תקנון)", ar: "سخم 700+ أو مسار بديل وفق الأنظمة", en: "Composite 700+ or alternative track" },
         languageReq: { he: "אנגלית רמת טרום-בסיסי ומעלה, ועמידה בדרישות הידע בעברית (יע״ל/יעלנ״ט במידת הצורך).", ar: "إنجليزية مستوى تمهيدي على الأقل + متطلبات اللغة العبرية (يعيل).", en: "English placement & Hebrew/YAEL requirement where applicable." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה (תשפ״ז).", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות דיקנאט הסטודנטים, מלגות חברתיות ופר״ח (בכפוף לתנאי זכאות).", ar: "منح عمادة الطلبة ومنح اجتماعية وبيرح (حسب الأهلية).", en: "Dean of Students grants & Perach (verify eligibility)." },
         dorms: { he: "יש מעונות בקמפוס (מעונות פדרמן/טליה — יש לבדוק זמינות ומחירון באתר המעונות).", ar: "يتوفر سكن داخل الحرم (يجب فحص التوفر والأسعار بالموقع).", en: "On-campus dorms available (verify rates)." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
@@ -668,7 +668,7 @@
         admission: { he: "מתמטיקה 4 יח״ל 90+ או 5 יח״ל 70+, ציון משולב 630+ או פסיכומטרי 670+ או בגרות 102+ (ויש מסלולים מתוגברים/מכינה).", ar: "رياضيات 4 وحدات 90+ أو 5 وحدات 70+، علامة مدمجة 630+ أو بسيخومتري 670+ أو بجروت 102+.", en: "Math 4u 90+ or 5u 70+, combined 630+ or Psychometric 670+ or Bagrut 102+ (prep tracks exist)." },
         psychoBagrut: { he: "פסיכומטרי 670+ או משולב 630+ או בגרות 102+", ar: "بسيخومتري 670+ أو مدمج 630+ أو بجروت 102+", en: "Psychometric 670+ / combined 630+ / Bagrut 102+" },
         languageReq: { he: "אנגלית 100+ בפרק האנגלית/אמי״ר; דרישות עברית לפי תקנון המכללה.", ar: "إنجليزية 100+ في البسيخومتري/أمير؛ ومتطلبات العبرية حسب النظام.", en: "English 100+ (Psychometric/AMIR) + Hebrew requirement." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי, בכפוף למודל וינוגרד).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded university-rate tuition (~₪12,203/yr base)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות משרד הביטחון, דיקנאט, פר״ח ומלגות הצטיינות (בבדיקה באתר המכללה).", ar: "منح تفوّق، عمادة الطلبة وبيرح (تُفحص في موقع الكلية).", en: "Dean & merit scholarships (verify online)." },
         dorms: { he: "יש מעונות סטודנטים בקמפוס יפו.", ar: "يوجد سكن طلابي تابع للكلية.", en: "Student dorms available." },
         dormUrl: "https://www.mta.ac.il/dormitories",
@@ -700,7 +700,7 @@
         admission: { he: "תנאי סף במתמטיקה: 3 יח״ל 80+ או 4–5 יח״ל 55+. בנוסף נדרש אחד ממסלולי הקבלה המפורטים להלן.", ar: "الحد الأدنى في الرياضيات 80 في 3 وحدات أو 55 في 4 أو 5 وحدات. يجب أيضًا استيفاء أحد مسارات القبول أدناه.", en: "Minimum math grade: 80 for 3 units or 55 for 4 or 5 units. You must also meet one of the admission routes below." },
         psychoBagrut: { he: "פסיכומטרי 605+ עם זכאות לבגרות, או ציון משולב 620+, או בגרות 102+ עם מתמטיקה 4 יח״ל 75+ או 5 יח״ל 60+, או בגרות 104+ עם מתמטיקה 3 יח״ל 90+, 4 יח״ל 70+ או 5 יח״ל 60+.", ar: "بسيخومتري 605 مع استحقاق البجروت، أو علامة مدمجة 620، أو معدّل بجروت 102 مع رياضيات 4 وحدات بعلامة 75 أو 5 بعلامة 60، أو معدّل 104 مع رياضيات 3 وحدات بعلامة 90 أو 4 بعلامة 70 أو 5 بعلامة 60. الأرقام حدود دنيا.", en: "Psychometric 605+ with Bagrut eligibility, combined score 620+, Bagrut average 102+ with math (4 units 75+ or 5 units 60+), or average 104+ with math (3 units 90+, 4 units 70+ or 5 units 60+)." },
         languageReq: { he: "אנגלית 85+ בפרק האנגלית בפסיכומטרי או באמיר/אמירנט. יש לבדוק גם את דרישות העברית במכללה.", ar: "الإنجليزية 85 على الأقل في قسم الإنجليزية بالبسيخومتري أو امتحان أمير أو أميرنت. تحقّق أيضًا من متطلبات العبرية لدى الكلية.", en: "English 85+ on the psychometric English section or AMIR/AMIRNET. Check the college’s Hebrew requirements as well." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base tuition (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע, דיקנאט ופר״ח (לפי זכאות).", ar: "منح عمادة، مساعدة مالية وبيرح.", en: "Dean, need-based & Perach grants." },
         dorms: { he: "יש מעונות סטודנטים בקמפוס.", ar: "يوجد سكن طلابي في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://www.mta.ac.il/dormitories",
@@ -715,7 +715,7 @@
         admission: { he: "ציון סכם 650+ (טווח המתנה 630–649) ותעודת בגרות מלאה.", ar: "سخم 650+ (نطاق انتظار 630–649) وشهادة بجروت كاملة.", en: "Composite score 650+ (waitlist 630–649) & full Bagrut." },
         psychoBagrut: { he: "סכם משוקלל 650+ (בגרות + פסיכומטרי)", ar: "سخم موزون 650+ (بجروت + بسيخومتري)", en: "Composite 650+ (Bagrut + Psychometric)" },
         languageReq: { he: "אנגלית טרום-בסיסי ומעלה; לבוגרי תיכון לא-עברי: יע״ל/יעלנ״ט 90+ (או השלמה בשנה א׳).", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 90+ لخريجي المدارس غير العبرية.", en: "English placement + Hebrew YAEL 90+ if non-Hebrew high school." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע כלכלי, הצטיינות ופר״ח באתר דיקנאט הסטודנטים.", ar: "منح اقتصادية وتفوّق وبيرح عبر عمادة الطلبة.", en: "Dean of Students grants & Perach." },
         dorms: { he: "יש מעונות בקמפוס הכרמל.", ar: "يتوفر سكن في الحرم الجامعي.", en: "On-campus dorms available." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
@@ -730,7 +730,7 @@
         admission: { he: "ציון התאמה סביב 660+ (משתנה לפי שנתון), או פסיכומטרי 730+ עם בגרות, או חלופות קורסים מקוונים.", ar: "علامة ملاءمة ~660+، أو بسيخومتري 730+ مع بجروت، أو مسارات بديلة عبر مساقات.", en: "Composite cutoff ~660+, or Psychometric 730+ with Bagrut, or online-course tracks." },
         psychoBagrut: { he: "סכם ~660+ / פסיכומטרי 730+", ar: "سخم ~660+ / بسيخومتري 730+", en: "Composite ~660+ / Psychometric 730+" },
         languageReq: { he: "אנגלית ועברית (יע״ל) בהתאם לדרישות הכלל-אוניברסיטאיות.", ar: "متطلبات الإنجليزية والعبرية (يعيل) وفق أنظمة الجامعة.", en: "University-wide English & Hebrew (YAEL) rules." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע והצטיינות של דקאנט הסטודנטים (נבדק לפי זכאות).", ar: "منح مساعدة وتفوّق من عمادة الطلبة.", en: "TAU Dean financial & merit aid." },
         dorms: { he: "יש מעונות סטודנטים.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
         dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
@@ -761,7 +761,7 @@
         admission: { he: "סכם 700+ (המתנה 680–699), מתמטיקה 4 יח״ל 90+ או 5 יח״ל 75+; קיימים מסלולי קבלה חלופיים (כגון אופק).", ar: "سخم 700+ (انتظار 680–699)، رياضيات 4 وحدات 90+ أو 5 وحدات 75+.", en: "Composite 700+ (waitlist 680–699), Math 4u 90+ or 5u 75+." },
         psychoBagrut: { he: "סכם 700+ ומתמטיקה מוגברת", ar: "سخم 700+ ورياضيات متقدمة", en: "Composite 700+ & strong Math" },
         languageReq: { he: "אנגלית טרום-בסיסי ומעלה; יע״ל/יעלנ״ט 120+ למי שנדרש בעברית.", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 120+ بالعبرية لمن يلزم.", en: "English placement; Hebrew YAEL 120+ where required." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע והצטיינות דרך דיקנאט הסטודנטים.", ar: "منح مساعدة وتفوّق عبر عمادة الطلبة.", en: "Dean of Students grants." },
         dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
@@ -776,7 +776,7 @@
         admission: { he: "סכם טכניוני משוער סביב ~91, מתמטיקה 5 יח״ל 70+ (או 4 יח״ל עם סיווג); קבלה תחרותית.", ar: "سخم تخنيوني تقديري نحو ~91، رياضيات 5 وحدات 70+.", en: "Estimated Technion cutoff ~91, Math 5u 70+ (competitive)." },
         psychoBagrut: { he: "סכם ~91 (שקלול בגרות ריאלית ופסיכומטרי)", ar: "سخم ~91 (موزون بجروت علمي وبسيخومتري)", en: "Technion score ~91" },
         languageReq: { he: "אנגלית 104+ בפסיכומטרי/אמי״ר; עברית לפי תקנון הטכניון.", ar: "إنجليزية 104+ في البسيخومتري/أمير؛ والعبرية حسب نظام التخنيون.", en: "English 104+ (Psychometric/AMIR) + Hebrew requirement." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה (ל־4 שנים).", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة (لـ4 سنوات).", en: "Publicly funded base ~₪12,203/yr (4 years)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע, הצטיינות ופר״ח (בכפוף לתנאים).", ar: "منح مساعدة وتفوّق وبيرح.", en: "Merit, need & Perach scholarships." },
         dorms: { he: "יש מעונות נרחבים בקמפוס הטכניון.", ar: "يتوفر سكن طلابي واسع في الحرم.", en: "Extensive on-campus dorms." },
         dormUrl: "https://dean.technion.ac.il/dormitories/",
@@ -791,7 +791,7 @@
         admission: { he: "ללא פסיכומטרי: מתמטיקה 4 יח״ל 85–90+ או 5 יח״ל 75–80+ (תלוי מוגבר מדעי) ואנגלית 4 יח״ל 70+/5 יח״ל 60+; או פסיכומטרי 600–620+ (כמותי 115+).", ar: "بدون بسيخومتري: رياضيات 4 وحدات 85–90+ أو 5 وحدات 75–80+؛ أو بسيخومتري 600–620+ (كمّي 115+).", en: "No-Psychometric Bagrut track (Math 4u 85–90+ / 5u 75–80+) or Psychometric 600–620+ (quant 115+)." },
         psychoBagrut: { he: "בגרות מדעית גבוהה או פסיכומטרי 600–620+", ar: "بجروت علمي عالٍ أو بسيخومتري 600–620+", en: "High science Bagrut or Psychometric 600–620+" },
         languageReq: { he: "אנגלית בבגרות 4 יח״ל 70+ / 5 יח״ל 60+ וסיווג אקדמי/עברית לפי התקנון.", ar: "إنجليزية بجروت 4 وحدات 70+ / 5 وحدات 60+ وتصنيف لغة.", en: "English 4u 70+ / 5u 60+ plus placement rules." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base tuition (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות מכללה, קרן לחיילים משוחררים ופר״ח.", ar: "منح الكلية وبيرح حسب الأهلية.", en: "College & Perach grants (verify eligibility)." },
         dorms: { he: "לא אומתו מעונות של המוסד עצמו.", ar: "لم يؤكد سكن تابع للكلية نفسها.", en: "Institution-run dorms not confirmed." },
         url: "https://www.afeka.ac.il/academic-departments/"
@@ -807,7 +807,7 @@
         admission: { he: "פסיכומטרי 520+, ציון התאמה מינימלי 530+, מבדק התאמה למקצוע טיפולי וראיון לפי החלטת ועדת הקבלה.", ar: "بسيخومتري 520+، علامة ملاءمة 530+، اختبار ملاءمة لمهنة علاجية ومقابلة شخصية.", en: "Psychometric 520+, composite 530+, suitability screening & interview." },
         psychoBagrut: { he: "פסיכומטרי 520+ וסכם 530+", ar: "بسيخومتري 520+ وملاءمة 530+", en: "Psychometric 520+ & composite 530+" },
         languageReq: { he: "דרישות אנגלית ועברית (יע״ל) כלליות של האוניברסיטה, וכן אישורי חיסונים ובריאות.", ar: "شروط الإنجليزية والعبرية (يعيل) إضافة لشروط التطعيمات الصحية.", en: "University English/Hebrew rules plus mandatory health/vaccine clearances." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות משרד הבריאות/דקאנט והלוואות מותנות לעידוד אחים/ות (לבדוק זכאות).", ar: "منح وقروض وزارة الصحة والعمادة (تُفحص الأهلية).", en: "Ministry of Health / Dean grants (verify eligibility)." },
         dorms: { he: "יש מעונות (למשל איינשטיין, כ־2,100–2,200 ₪/חודש לדוגמה).", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
         dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
@@ -822,7 +822,7 @@
         admission: { he: "סכם 580+ (המתנה 570–579), פסיכומטרי גולמי 550+, לפחות 8 יח״ל מדעיות בבגרות, ומבחן אינטליגנציה רגשית ממוחשב.", ar: "سخم 580+ (انتظار 570–579)، بسيخومتري 550+، 8 وحدات علمية على الأقل بالبجروت، واختبار ذكاء عاطفي.", en: "Composite 580+ (waitlist 570–579), Psychometric 550+, 8+ science Bagrut units, emotional intelligence screening." },
         psychoBagrut: { he: "פסיכומטרי 550+ וסכם 580+ + 8 יח״ל מדעיות", ar: "بسيخومتري 550+ وسخم 580+ و8 وحدات علمية", en: "Psychometric 550+, composite 580+, 8 science units" },
         languageReq: { he: "אנגלית טרום-בסיסי ומעלה, ועמידה בסף עברית (יע״ל/יעב״ץ) כנדרש.", ar: "إنجليزية تمهيدي على الأقل واجتياز متطلب العبرية (يعيل).", en: "English placement & Hebrew (YAEL) proficiency required." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות משרד הבריאות/דיקנאט ופר״ח (לפי תנאי שנת הרישום).", ar: "منح وزارة الصحة والعمادة وبيرح.", en: "Ministry of Health / Dean grants (verify online)." },
         dorms: { he: "יש מעונות בקמפוס הכרמל.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
@@ -837,7 +837,7 @@
         admission: { he: "קבלה מבוססת בגרות מלאה, פסיכומטרי וראיון/התאמה — יש לבדוק ספי פסיכומטרי ובגרות עדכניים באתר המכללה.", ar: "يتطلب بجروت كامل وبسيخومتري ومقابلة ملاءمة — راجع الحدود المحدثة بموقع الكلية.", en: "Requires full Bagrut, Psychometric & screening interview — check current cutoffs online." },
         psychoBagrut: { he: "ספי פסיכומטרי ובגרות לפי שנתון המכללה (לבדוק באתר)", ar: "حدود البسيخومتري والبجروت حسب السنة الدراسية بالموقع", en: "Annual Psychometric & Bagrut cutoffs (verify online)" },
         languageReq: { he: "רמת עברית (יע״ל) ואנגלית בהתאם לדרישות החוג והרישוי.", ar: "مستوى العبرية (يعيل) والإنجليزية وفق شروط القسم والترخيص.", en: "Hebrew (YAEL) & English per department & licensing rules." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base tuition (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות פריפריה, משרד הבריאות ודיקנאט (בכפוף לזכאות).", ar: "منح الجنوب ووزارة الصحة والعمادة.", en: "Periphery, Health Ministry & Dean grants." },
         dorms: { he: "יש מעונות מכללה.", ar: "يتوفر سكن طلابي.", en: "College dorms available." },
         dormUrl: "https://www.aac.ac.il/dean/%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94/",
@@ -854,7 +854,7 @@
         admission: { he: "בגרות מלאה (או חלופה), בחינות מיון מעשיות, תיק עבודות וראיון אישי — המיון היצירתי מכריע.", ar: "بجروت كامل، امتحانات فرز عملية، ملف أعمال ومقابلة شخصية.", en: "Full Bagrut plus creative admission tasks, portfolio review and interview." },
         psychoBagrut: { he: "בגרות מלאה (תיק עבודות ומיון מעשי מרכזיים)", ar: "بجروت كامل (ملف الأعمال والفرز العملي أساسيان)", en: "Full Bagrut (portfolio & tasks are central)" },
         languageReq: { he: "רמת עברית ואנגלית לפי תקנון שנקר (יע״ל/אמי״ר במידת הצורך).", ar: "مستوى العبرية والإنجليزية حسب أنظمة شنكار.", en: "Hebrew & English placement per Shenkar rules." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי, לפני עלויות ציוד סטודיו).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي، قبل تكاليف معدات الستوديو).", en: "Publicly funded base (~₪12,203/yr, excl. studio supplies)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע, דיקנאט ומלגות יצירה (לבדוק באתר שנקר).", ar: "منح مساعدة وإبداع (راجع موقع شنكار).", en: "Dean & creative grants (verify online)." },
         dorms: { he: "לא אומתו מעונות מוסדיים במאגר — יש לבדוק מגורים באזור רמת גן/ת״א.", ar: "لم يؤكد سكن تابع للمؤسسة — افحص السكن في منطقة رمات غان/تل أبيب.", en: "Institution-run dorms not confirmed — check nearby housing." },
         url: "https://www.shenkar.ac.il/design/bachelors/visual_communication/admission/"
@@ -868,7 +868,7 @@
         admission: { he: "זכאות לבגרות מלאה + תרגיל בית, תיק עבודות ושלבי מיון וראיון.", ar: "بجروت كامل + تمرين منزلي وملف أعمال ومقابلة فرز.", en: "Full Bagrut + home assignment, portfolio & selection interview." },
         psychoBagrut: { he: "בגרות מלאה (תיק עבודות וראיון מכריעים)", ar: "بجروت كامل (ملف الأعمال والمقابلة أساسيان)", en: "Full Bagrut (portfolio & interview decisive)" },
         languageReq: { he: "דרישות עברית (יע״ל) ואנגלית אקדמית לפי תקנון בצלאל.", ar: "متطلبات العبرية (يعيل) والإنجليزية وفق أنظمة بتسلئيل.", en: "Hebrew (YAEL) & English per Bezalel rules." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות דיקנאט ומלגות סיוע לסטודנטים בירושלים (לבדוק זכאות).", ar: "منح عمادة ومنح دعم للطلبة في القدس.", en: "Dean & Jerusalem student grants (verify online)." },
         dorms: { he: "יש מעונות/פתרונות דיור לסטודנטים של בצלאל בירושלים.", ar: "يتوفر سكن طلابي لطلبة بتسلئيل في القدس.", en: "Bezalel student housing options in Jerusalem." },
         dormUrl: "https://www.bezalel.ac.il/services/dean/residence_jerusalem",
@@ -883,7 +883,7 @@
         admission: { he: "בגרות מלאה, תיק עבודות ומבחן/ראיון מיון של בית הספר לעיצוב.", ar: "بجروت كامل، ملف أعمال واختبار/مقابلة القبول.", en: "Full Bagrut, portfolio & design school interview/test." },
         psychoBagrut: { he: "בגרות + תיק עבודות וראיון", ar: "بجروت + ملف أعمال ومقابلة", en: "Bagrut + portfolio & interview" },
         languageReq: { he: "אנגלית ועברית לפי תקנון אוניברסיטת חיפה.", ar: "إنجليزية وعبرية حسب أنظمة جامعة حيفا.", en: "English & Hebrew per University of Haifa rules." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות דיקנאט והצטיינות.", ar: "منح عمادة وتفوّق.", en: "Dean & merit scholarships." },
         dorms: { he: "אפשרות למעונות אוניברסיטת חיפה.", ar: "إمكانية السكن في سكن جامعة حيفا.", en: "University of Haifa dorm options." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
@@ -900,7 +900,7 @@
         admission: { he: "בגרות מלאה, מתמטיקה 4–5 יח״ל 70+, וכן ממוצע בגרות 100+ או פסיכומטרי 580+ או סכם 102+ עם פסיכומטרי 540+ (או כמותי 120+).", ar: "بجروت كامل، رياضيات 4–5 وحدات 70+، ومعدل بجروت 100+ أو بسيخومتري 580+ أو سخم 102+.", en: "Full Bagrut, Math 4–5u 70+, plus Bagrut 100+ or Psychometric 580+ or Ruppin score 102+." },
         psychoBagrut: { he: "בגרות 100+ / פסיכומטרי 580+ / סכם 102+", ar: "بجروت 100+ / بسيخومتري 580+ / سخم 102+", en: "Bagrut 100+ / Psychometric 580+ / score 102+" },
         languageReq: { he: "סיווג אנגלית (אמי״ר/פסיכומטרי) ודרישות עברית לפי תקנון המרכז.", ar: "تصنيف الإنجليزية (أمير/بسيخومتري) ومتطلبات العبرية.", en: "English placement & Hebrew rules per Ruppin." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע, דיקנאט ופר״ח (בבדיקה באתר רופין).", ar: "منح عمادة، مساعدة مالية وبيرح.", en: "Dean, need & Perach grants." },
         dorms: { he: "יש מעונות סטודנטים בקמפוס רופין.", ar: "يتوفر سكن طلابي في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://www.ruppin.ac.il/campus-life/ruppin-dormitory/",
@@ -946,7 +946,7 @@
         admission: { he: "ציון התאמה ~576+ למסלול הרגיל, או פסיכומטרי 700+ עם שני מקצועות ריאליים, או בגרות 106+ ללא פסיכומטרי (עם 5 יח״ל מדע ואנגלית).", ar: "علامة ملاءمة ~576+، أو بسيخومتري 700+، أو بجروت 106+ مع تخصص علمي وإنجليزي 5 وحدات.", en: "Composite ~576+, or Psychometric 700+, or Bagrut 106+ with 5u science & English." },
         psychoBagrut: { he: "סכם ~576+ / בגרות 106+ / פסיכומטרי 700+", ar: "سخم ~576+ / بجروت 106+ / بسيخومتري 700+", en: "Composite ~576+ / Bagrut 106+ / Psychometric 700+" },
         languageReq: { he: "דרישות אנגלית ועברית (יע״ל) של האוניברסיטה.", ar: "شروط الإنجليزية والعبرية (يعيل) الجامعية.", en: "University English & Hebrew (YAEL) rules." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע והצטיינות דרך דקאנט הסטודנטים.", ar: "منح عمادة الطلبة حسب الأهلية.", en: "TAU Dean merit & need grants." },
         dorms: { he: "יש מעונות סטודנטים.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
         dormUrl: "https://deanstudents.tau.ac.il/tau_housing",
@@ -961,7 +961,7 @@
         admission: { he: "סכם 640+ (המתנה 620–639), מתמטיקה 3 יח״ל 90+ / 4 יח״ל 80+ / 5 יח״ל 70+.", ar: "سخم 640+ (انتظار 620–639)، رياضيات 3 وحدات 90+ / 4 وحدات 80+ / 5 وحدات 70+.", en: "Composite 640+ (waitlist 620–639), Math 3u 90+ / 4u 80+ / 5u 70+." },
         psychoBagrut: { he: "סכם 640+ וסף מתמטיקה", ar: "سخم 640+ وشرط رياضيات", en: "Composite 640+ & Math threshold" },
         languageReq: { he: "אנגלית טרום-בסיסי ומעלה; יע״ל/יעלנ״ט 110+ בעברית למי שנדרש.", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 110+ بالعبرية عند اللزوم.", en: "English placement & Hebrew YAEL 110+ where required." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Need & merit scholarships." },
         dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
@@ -976,7 +976,7 @@
         admission: { he: "פסיכומטרי ~580+ (דיון ועדה מ־550+), מתמטיקה 4 יח״ל 75+ או 5 יח״ל 65+ (או 3 יח״ל גבוה בהתאם לחוג).", ar: "بسيخومتري ~580+ (لجنة من 550+)، رياضيات 4 وحدات 75+ أو 5 وحدات 65+.", en: "Psychometric ~580+ (committee from 550+), Math 4u 75+ or 5u 65+." },
         psychoBagrut: { he: "פסיכומטרי ~580+ או מסלול בגרות לפי החוג", ar: "بسيخومتري ~580+ أو مسار بجروت حسب القسم", en: "Psychometric ~580+ or Bagrut track" },
         languageReq: { he: "אנגלית ועברית (יע״ל) לפי תקנון המוסד.", ar: "إنجليزية وعبرية (يعيل) حسب أنظمة المؤسسة.", en: "English & Hebrew (YAEL) per college rules." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות צפון/פריפריה (כולל זכאות אפשרית לשנה א׳ לחיילים משוחררים/שירות לאומי) ודיקנאט.", ar: "منح الشمال ومساعدات العمادة حسب الأهلية.", en: "Northern periphery & Dean grants (verify eligibility)." },
         dorms: { he: "יש מעונות סטודנטים באזור.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
         dormUrl: "https://www.telhai.ac.il/%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94_%D7%94%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA_%D7%AA%D7%9C-%D7%97%D7%99",
@@ -993,7 +993,7 @@
         admission: { he: "B.Ed.: בגרות/מכינה 92–93+ (עם אנגלית 4 יח״ל ומוגבר 5 יח״ל), או משולב 525–530+; B.A.: בגרות 85+; לעיתים ראיון.", ar: "لـ B.Ed.: بجروت 92–93+، أو مدمج 525–530+؛ لـ B.A.: بجروت 85+؛ وقد تُطلب مقابلة.", en: "B.Ed.: Bagrut 92–93+ or combined 525–530+; B.A.: Bagrut 85+; possible interview." },
         psychoBagrut: { he: "בגרות 85–93+ או משולב 525+", ar: "بجروت 85–93+ أو مدمج 525+", en: "Bagrut 85–93+ or combined 525+" },
         languageReq: { he: "אנגלית 4–5 יח״ל בחלק מהחוגים ויע״ל לדו-לשוניים לפי תקנון המכללה.", ar: "إنجليزية 4–5 وحدات في بعض الأقسام ويعيل بالعبرية حسب الأنظمة.", en: "English 4–5u (track dependent) & Hebrew YAEL where required." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות והלוואות מותנות של משרד החינוך למתמידים בהוראה, וכן מלגות מכללה.", ar: "منح وقروض مشروطة من وزارة التربية للمعلمين المستقبليين ومنح الكلية.", en: "Ministry of Education conditional loans & college scholarships." },
         dorms: { he: "לא אומתו מעונות מוסדיים במאגר — יש לבדוק מגורים בקריית טבעון/חיפה.", ar: "لم يؤكد سكن تابع للمؤسسة — افحص السكن في طبعون وحيفا.", en: "Institution-run dorms not confirmed — check nearby housing." },
         url: "https://www.oranim.ac.il/sites/heb/interested/ba/pages/default.aspx"
@@ -1007,7 +1007,7 @@
         admission: { he: "בגרות 85–87+ (לפי מסלול), או ציון משולב, + ראיון אישי/קבוצתי; יש גם אפיק מעורבות חברתית.", ar: "بجروت 85–87+ أو علامة مدمجة + مقابلة شخصية/جماعية؛ توجد مسارات للمبادرة الاجتماعية.", en: "Bagrut 85–87+ or combined score + interviews; social-leadership tracks exist." },
         psychoBagrut: { he: "בגרות 85–87+ או משולב + ראיון", ar: "بجروت 85–87+ أو مدمج + مقابلة", en: "Bagrut 85–87+ or combined + interview" },
         languageReq: { he: "יע״ל לדו-לשוניים; חלק מהמסלולים (כמו הוראת אנגלית) דורשים אנגלית 5 יח״ל 80+.", ar: "يعيل بالعبرية؛ مسار تدريس الإنجليزية يتطلب 5 وحدات 80+.", en: "Hebrew YAEL where required; English track requires 5u 80+." },
-        tuition: { he: "מתוקצב — שכר לימוד אוניברסיטאי מפוקח (~12,203 ₪/שנה בסיסי).", ar: "مموّل — قسط جامعي حكومي (~12,203 ₪/سنة أساسي).", en: "Publicly funded base (~₪12,203/yr)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "הלוואות מותנות/מלגות משרד החינוך, מלגות סיוע והצטיינות.", ar: "قروض مشروطة/منح وزارة التربية ومنح مساعدة.", en: "Ministry of Education conditional loans & need/merit grants." },
         dorms: { he: "לא אומתו מעונות מוסדיים.", ar: "لم يؤكد سكن تابع للمؤسسة.", en: "Institution-run dorms not confirmed." },
         url: "https://www.beitberl.ac.il/"
@@ -1021,7 +1021,7 @@
         admission: { he: "בגרות מלאה וסכם 580+ (בחינוך מיוחד ~600+ + קו״ח וראיון).", ar: "بجروت كامل وسخم 580+ (التربية الخاصة ~600+ مع سيرة ذاتية ومقابلة).", en: "Full Bagrut & composite 580+ (Special Ed ~600+ + CV & interview)." },
         psychoBagrut: { he: "סכם 580–600+", ar: "سخم 580–600+", en: "Composite 580–600+" },
         languageReq: { he: "אנגלית טרום-בסיסי ומעלה; יע״ל 100–120+ בהתאם לחוג.", ar: "إنجليزية تمهيدي على الأقل؛ وיעيل 100–120+ حسب القسم.", en: "English placement & Hebrew YAEL 100–120+." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע, דיקנאט ופר״ח.", ar: "منح عمادة، مساعدة وبيرح.", en: "Dean & Perach grants." },
         dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن في الحرم.", en: "On-campus dorms available." },
         dormUrl: "https://dekanat.haifa.ac.il/%D7%94%D7%99%D7%97%D7%99%D7%93%D7%94-%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA-%D7%95%D7%93%D7%99%D7%95%D7%A8/",
@@ -1038,7 +1038,7 @@
         admission: { he: "סכם ~675+, פסיכומטרי ובגרות גבוהים.", ar: "سخم ~675+، بسيخومتري وبجروت عاليان.", en: "Composite cutoff ~675+, high Psychometric & Bagrut." },
         psychoBagrut: { he: "סכם ~675+", ar: "سخم ~675+", en: "Composite ~675+" },
         languageReq: { he: "רמת אנגלית ועברית (יע״ל) לפי תקנון האוניברסיטה.", ar: "متطلبات الإنجليزية والعبرية (يعيل) حسب الجامعة.", en: "English & Hebrew/YAEL per university rules." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע, הצטיינות ופר״ח.", ar: "منح مساعدة، تفوّق وبيرح.", en: "Need/merit grants & Perach." },
         dorms: { he: "יש מעונות בקמפוס.", ar: "يتوفر سكن طلابي.", en: "Campus dorms available." },
         url: "https://law.tau.ac.il/"
@@ -1052,7 +1052,7 @@
         admission: { he: "בדיקת סיכויי קבלה במחשבון האוניברסיטה (שקלול בגרות ופסיכומטרי).", ar: "فحص فرص القبول في حاسبة الجامعة (بجروت + بسيخومتري).", en: "Check eligibility via HUJI admissions calculator." },
         psychoBagrut: { he: "שקלול בגרות + פסיכומטרי תחרותי", ar: "بجروت + بسيخومتري تنافسي", en: "Competitive Bagrut + Psychometric" },
         languageReq: { he: "אנגלית ויע״ל בהתאם לתקנון.", ar: "إنجليزية وיעيل حسب الأنظمة.", en: "English & YAEL requirements." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.", ar: "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.", en: "Publicly funded base ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Merit & need scholarships." },
         dorms: { he: "יש מעונות הר הצופים.", ar: "يتوفر سكن جبل المشارف.", en: "Mt. Scopus dorms available." },
         url: "https://law.huji.ac.il/"
@@ -1068,7 +1068,7 @@
         admission: { he: "סכם ~660+ וציון כמותי חזק בפסיכומטרי.", ar: "سخم ~660+ وعلامة كميّة قوية في البسيخومتري.", en: "Composite ~660+ & strong quantitative score." },
         psychoBagrut: { he: "סכם ~660+", ar: "سخم ~660+", en: "Composite ~660+" },
         languageReq: { he: "אנגלית ועברית (יע״ל).", ar: "إنجليزية وعبرية (يعيل).", en: "English & YAEL." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה (שנת השלמה בתעריף נפרד).", ar: "مموّل — ~12,203 ₪/سنة (سنة الإكمال بتسعيرة منفصلة).", en: "Publicly funded ~₪12,203/yr (completion year separate)." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Need & merit grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
         url: "https://en-coller.tau.ac.il/"
@@ -1082,7 +1082,7 @@
         admission: { he: "סכם כמותי/ניהול לפי מחשבון בן-גוריון.", ar: "سخم كمي/إدارة حسب حاسبة بن غوريون.", en: "Quantitative composite per BGU calculator." },
         psychoBagrut: { he: "סכם ~650+", ar: "سخم ~650+", en: "Composite ~650+" },
         languageReq: { he: "אנגלית ועברית (יע״ל).", ar: "إنجليزية وعبرية (يعيل).", en: "English & YAEL." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות דיקנאט ונגב.", ar: "منح عمادة والنقب.", en: "Dean & Negev grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
         url: "https://in.bgu.ac.il/"
@@ -1098,7 +1098,7 @@
         admission: { he: "סכם טכניון ~86+, מתמטיקה ופיזיקה/מדעי הטבע ברמה גבוהה.", ar: "سخم تخنيون ~86+، رياضيات وفيزياء بمستوى عالٍ.", en: "Technion composite ~86+, strong math & physics." },
         psychoBagrut: { he: "סכם טכניון ~86+", ar: "سخم تخنيون ~86+", en: "Technion score ~86+" },
         languageReq: { he: "אנגלית ויע״ל לפי תקנון הטכניון.", ar: "إنجليزية وיעيل حسب التخنيون.", en: "English & YAEL." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות מצוינות וסיוע.", ar: "منح تفوّق ومساعدة.", en: "Merit & need grants." },
         dorms: { he: "מעונות נרחבים בקמפוס.", ar: "سكن واسع في الحرم.", en: "Extensive campus dorms." },
         url: "https://admissions.technion.ac.il/"
@@ -1112,7 +1112,7 @@
         admission: { he: "פסיכומטרי ~580+ ומתמטיקה 4–5 יח״ל (או מכינה).", ar: "بسيخومتري ~580+ ورياضيات 4–5 وحدات (أو سنة تحضيرية).", en: "Psychometric ~580+ & 4–5u math (or prep)." },
         psychoBagrut: { he: "פסיכומטרי ~580+", ar: "بسيخومتري ~580+", en: "Psychometric ~580+" },
         languageReq: { he: "אנגלית ועברית (יע״ל).", ar: "إنجليزية وعبرية.", en: "English & YAEL." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות פריפריה וסיוע.", ar: "منح الضواحي ومساعدة.", en: "Periphery & need grants." },
         dorms: { he: "יש מעונות סטודנטים.", ar: "يتوفر سكن طلابي.", en: "Student dorms available." },
         url: "https://www.braude.ac.il/"
@@ -1128,7 +1128,7 @@
         admission: { he: "בדקו את דרישות המתמטיקה והפיזיקה במסלול הנדסת חשמל באתר המוסד.", ar: "تحقّق من متطلبات الرياضيات والفيزياء لهندسة الكهرباء بموقع الجامعة.", en: "Check the university’s math and physics requirements for electrical engineering." },
         psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
         languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות הצטיינות וסיוע.", ar: "منح تفوق ومساعدة.", en: "Merit & need grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
         url: "https://admissions.technion.ac.il/"
@@ -1142,7 +1142,7 @@
         admission: { he: "בדקו את דרישות המתמטיקה והפיזיקה במסלול הנדסת חשמל באתר המוסד.", ar: "تحقّق من متطلبات الرياضيات والفيزياء لهندسة الكهرباء بموقع الجامعة.", en: "Check the university’s math and physics requirements for electrical engineering." },
         psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
         languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות נגב וסיוע.", ar: "منح النقب ومساعدة.", en: "Negev & need grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
         url: "https://www.bgu.ac.il/welcome/ba/calculator/"
@@ -1158,7 +1158,7 @@
         admission: { he: "בדקו את שלבי המיון לרפואה ואת מועדי ההרשמה באתר הפקולטה.", ar: "تحقّق من مراحل الفرز للطب ومواعيد التسجيل لدى الكلية.", en: "Check medical selection stages and deadlines with the faculty." },
         psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
         languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה בשנים הקדם-קליניות (תעריף תואר שני/גבוה בשנים הקליניות).", ar: "مموّل — ~12,203 ₪/سنة في السنوات الأولى.", en: "Publicly funded (~₪12,203/yr pre-clinical)." },
+        tuition: { he: "יש לברר בנפרד את התעריף לשנים הקדם־קליניות ולשנים הקליניות.", ar: "تحقّق من قسط السنوات قبل السريرية والسنوات السريرية كلّ على حدة.", en: "Check preclinical and clinical tuition separately." },
         scholarships: { he: "מלגות מצוינות וסיוע.", ar: "منح تفوّق ومساعدة.", en: "Merit & need grants." },
         dorms: { he: "מעונות עין כרם.", ar: "سكن عين كارم.", en: "Ein Kerem dorms." },
         url: "https://medicine.ekmd.huji.ac.il/"
@@ -1166,13 +1166,13 @@
       {
         id: "tau_med", region: "center", type: "university", funded: true,
         name: { he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University" },
-        city: { he: "תל אביב-יافו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
+        city: { he: "תל אביב-יפו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
         program: { he: "רפואה (M.D.)", ar: "الطب البشري (M.D.)", en: "M.D. Medicine" },
         duration: { he: "6 שנים + שנת סטאז׳", ar: "6 سنوات + سنة ستاج", en: "6 years + internship" },
         admission: { he: "בדקו את שלבי המיון לרפואה ואת מועדי ההרשמה באתר הפקולטה.", ar: "تحقّق من مراحل الفرز للطب ومواعيد التسجيل لدى الكلية.", en: "Check medical selection stages and deadlines with the faculty." },
         psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
         languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
-        tuition: { he: "מתוקצב — בסיס אוניברסיטאי.", ar: "مموّل — قسط جامعي أساسي.", en: "Publicly funded base." },
+        tuition: { he: "יש לברר בנפרד את התעריף לשנים הקדם־קליניות ולשנים הקליניות.", ar: "تحقّق من قسط السنوات قبل السريرية والسنوات السريرية كلّ على حدة.", en: "Check preclinical and clinical tuition separately." },
         scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Need & merit grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
         url: "https://med.tau.ac.il/"
@@ -1188,7 +1188,7 @@
         admission: { he: "סכם ~610+, ראיון התאמה/קו״ח בהתאם לשנתון.", ar: "سخم ~610+، ومقابلة/سيرة ذاتية حسب السنة.", en: "Composite ~610+ & suitability review." },
         psychoBagrut: { he: "סכם ~610+", ar: "سخم ~610+", en: "Composite ~610+" },
         languageReq: { he: "יע״ל 120+ ואנגלית.", ar: "يعيل 120+ وإنجليزية.", en: "YAEL 120+ & English." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות דיקנאט ופר״ח.", ar: "منح عمادة وبيرح.", en: "Dean & Perach grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
         url: "https://sw.haifa.ac.il/"
@@ -1202,7 +1202,7 @@
         admission: { he: "שקלול בגרות + פסיכומטרי לפי מחשבון האוניברסיטה.", ar: "معدل بجروت + بسيخومتري حسب حاسبة الجامعة.", en: "Bagrut + Psychometric per HUJI calculator." },
         psychoBagrut: { he: "סכם בינוני-גבוה", ar: "سخم متوسط-مرتفع", en: "Moderate-high composite" },
         languageReq: { he: "יע״ל 120+ ואנגלית.", ar: "يعيل 120+ وإنجليزية.", en: "YAEL 120+ & English." },
-        tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
+        tuition: { he: "אומדן לתכנון בלבד לפי דוגמת אוניברסיטת תל אביב בתשפ״ז (12,168 ₪ לשנה). יש לבדוק את התעריף למסלול.", ar: "تقدير للتخطيط حسب مثال جامعة تل أبيب لعام 2026/27 (12,168 ₪ سنويًا). تحقّق من قسط المسار.", en: "Planning example based on Tel Aviv University’s 2026/27 undergraduate rate (₪12,168/year). Verify the program fee." },
         scholarships: { he: "מלגות סיוע ופר״ח.", ar: "منح مساعدة وبيرح.", en: "Need & Perach grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
         url: "https://sw.huji.ac.il/"
@@ -1221,7 +1221,8 @@
         ["خبير/ة اقتصاد ومحلل/ة مالي/ة", "البنوك والتأمين وسوق المال", "الاستشارات الاقتصادية والقطاع العام"],
         ["Economist & Financial Analyst", "Banking & Capital Markets", "Economic Consulting & Public Sector"],
         { id: "tau_ec", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם ~650+", "سخم ~650+", "Composite ~650+"], url: "https://social-sciences.tau.ac.il/" },
-        { id: "haifa_ec", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~620+", "سخم ~620+", "Composite ~620+"], url: "https://admissions.haifa.ac.il/" }
+        { id: "haifa_ec", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~620+", "سخم ~620+", "Composite ~620+"], url: "https://admissions.haifa.ac.il/" },
+        ["השוו מדדי מחירים ובנו גרף שמסביר שינוי בכוח הקנייה.", "בדקו תחזית ביקוש והציגו להנהלה מה ישתנה אם המחיר יעלה.", "قارن مؤشرات الأسعار وارسم كيف تغيّرت القوة الشرائية.", "راجع توقعات الطلب واعرض للإدارة أثر رفع السعر.", "Compare price indices and plot changes in purchasing power.", "Review a demand forecast and brief managers on a possible price increase."]
       ],
       ["infosys", "3–3.5 שנים", "3–3.5 سنوات", "3–3.5 years", "בינונית-גבוהה — שילוב טכנולוגיה, מסדי נתונים וניהול.", "متوسطة-مرتفعة — دمج التقنية وقواعد البيانات والإدارة.", "Moderate-high — tech, databases & management.",
         ["ניתוח ועיצוב מערכות מידע", "SQL, Python ומסדי נתונים", "BI ואבטחת מידע"],
@@ -1231,7 +1232,8 @@
         ["محلل/ة نظم معلومات", "محلل/ة بيانات وذكاء أعمال", "مدير/ة مشاريع وتنفيذ ERP"],
         ["Systems Analyst", "BI & Data Analyst", "ERP & Tech Project Manager"],
         { id: "bgu_is", region: "south", type: "university", he: "אוניברסיטת בן-גוריון", ar: "جامعة بن غوريون", en: "Ben-Gurion University", city: ["באר שבע", "بئر السبع", "Beer Sheva"], adm: ["סכם כמותי/ניהול", "سخم كمي/إدارة", "Quantitative cutoff"], url: "https://in.bgu.ac.il/" },
-        { id: "yvc_is", region: "north", type: "college", he: "המכללה האקדמית עמק יזרעאל", ar: "كلية عيمق يزراعيل", en: "Max Stern Yezreel Valley College", city: ["עמק יזרעאל", "مرج ابن عامر", "Yezreel Valley"], adm: ["בגרות + פסיכומטרי ~550+", "بجروت + بسيخومتري ~550+", "Bagrut + Psych ~550+"], url: "https://www.yvc.ac.il/" }
+        { id: "yvc_is", region: "north", type: "college", he: "המכללה האקדמית עמק יזרעאל", ar: "كلية عيمق يزراعيل", en: "Max Stern Yezreel Valley College", city: ["עמק יזרעאל", "مرج ابن عامر", "Yezreel Valley"], adm: ["בגרות + פסיכומטרי ~550+", "بجروت + بسيخومتري ~550+", "Bagrut + Psych ~550+"], url: "https://www.yvc.ac.il/" },
+        ["מפו תהליך הזמנה ותכננו את טבלאות מסד הנתונים.", "ראיינו את צוות המחסן ובדקו מדוע הזמנות מופיעות פעמיים.", "ارسم مراحل الطلب وصمّم جداول قاعدة البيانات.", "قابل فريق المخزن وتتبّع سبب تكرار الطلبات في النظام.", "Map an order workflow and design its database tables.", "Interview warehouse staff and trace duplicate orders in the system."]
       ],
       ["sweng", "4 שנים", "4 سنوات", "4 years", "גבוהה — מתמטיקה, תכנות אינטנסיבי וארכיטקטורת מערכות.", "مرتفعة — رياضيات وبرمجة مكثفة وهندسة نظم.", "High — math, intensive coding & architecture.",
         ["אלגוריתמים ומבני נתונים", "ארכיטקטורת תוכנה וענן", "בדיקות אוטומטיות ו-DevOps"],
@@ -1241,7 +1243,8 @@
         ["مهندس/ة برمجيات Full-Stack / Backend", "مهندس/ة DevOps وسحابة", "قائد/ة فريق تطوير"],
         ["Full-Stack / Backend Engineer", "DevOps & Cloud Engineer", "Tech Lead"],
         { id: "technion_se", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם טכניון ~88+", "سخم تخنيون ~88+", "Technion ~88+"], url: "https://admissions.technion.ac.il/" },
-        { id: "braude_se", region: "north", type: "college", he: "מכללת בראודה להנדסה", ar: "كلية براوده للهندسة", en: "Braude College", city: ["כרמיאל", "كرميئيل", "Karmiel"], adm: ["פסיכומטרי ~600+ ומתמטיקה 4–5 יח״ל", "بسيخومتري ~600+ ورياضيات 4–5 وحدات", "Psych ~600+ & 4-5u math"], url: "https://www.braude.ac.il/" }
+        { id: "braude_se", region: "north", type: "college", he: "מכללת בראודה להנדסה", ar: "كلية براوده للهندسة", en: "Braude College", city: ["כרמיאל", "كرميئيل", "Karmiel"], adm: ["פסיכומטרי ~600+ ומתמטיקה 4–5 יח״ל", "بسيخومتري ~600+ ورياضيات 4–5 وحدات", "Psych ~600+ & 4-5u math"], url: "https://www.braude.ac.il/" },
+        ["כתבו בדיקה אוטומטית ותקנו תקלה שהתגלתה בקוד של הצוות.", "שחזרו תקלה באפליקציה, עברו על תיקון עם עמית ובדקו את הגרסה.", "اكتب اختبارًا آليًا وأصلح خللًا اكتشفه في مشروع الفريق.", "أعِد إنتاج خلل في التطبيق وراجع الحل مع زميل ثم اختبر الإصدار.", "Write an automated test and fix a bug it reveals in a team project.", "Reproduce an app issue, review a fix with a colleague and test the release."]
       ],
       ["biotech", "3–4 שנים", "3–4 سنوات", "3–4 years", "גבוהה — ביולוגיה, כימיה ומעבדות.", "مرتفعة — أحياء وكيمياء ومختبرات.", "High — biology, chemistry & lab work.",
         ["ביולוגיה מולקולרית והנדסה גנטית", "ביוכימיה ומיקרוביולוגיה", "תהליכי פארמה ופודטק"],
@@ -1251,7 +1254,8 @@
         ["باحث/ة مختبرات وتطوير دوائي", "ضبط الجودة (QA/QC)", "تطوير تكنولوجيا حيوية وغذائية"],
         ["Pharma R&D Scientist", "QA/QC Specialist", "Biotech & Food-Tech Developer"],
         { id: "technion_bt", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם טכניון ~84+", "سخم تخنيون ~84+", "Technion ~84+"], url: "https://admissions.technion.ac.il/" },
-        { id: "telhai_bt", region: "north", type: "college", he: "המכללה האקדמית תל-חי", ar: "كلية تل حاي", en: "Tel-Hai College", city: ["גליל עליון", "الجليل الأعلى", "Upper Galilee"], adm: ["בגרות + פסיכומטרי ~570+", "بجروت + بسيخومتري ~570+", "Bagrut + Psych ~570+"], url: "https://www.telhai.ac.il/" }
+        { id: "telhai_bt", region: "north", type: "college", he: "המכללה האקדמית תל-חי", ar: "كلية تل حاي", en: "Tel-Hai College", city: ["גליל עליון", "الجليل الأعلى", "Upper Galilee"], adm: ["בגרות + פסיכומטרי ~570+", "بجروت + بسيخومتري ~570+", "Bagrut + Psych ~570+"], url: "https://www.telhai.ac.il/" },
+        ["נתחו תוצאות ניסוי לדוגמה והשוו בין קבוצות בגרף.", "בחנו דוח איכות ותעדו פערים בין אצוות לדיון עם הצוות.", "حلّل نتائج تجربة تعليمية وقارن المجموعات في رسم بياني.", "راجع تقرير الجودة ووثّق الفروق بين الدفعات لمناقشتها مع الفريق.", "Plot sample experimental results and compare groups.", "Review a quality report and document batch differences for discussion."]
       ],
       ["marketing", "3 שנים", "3 سنوات", "3 years", "בינונית — פרויקטים, כתיבה, מיתוג ואנליטיקה.", "متوسطة — مشاريع، كتابة، بناء علامات وتحليلات.", "Moderate — projects, branding & analytics.",
         ["שיווק דיגיטלי וקמפיינים", "התנהגות צרכנים ומיתוג", "תקשורת, תוכן ו-SEO/Analytics"],
@@ -1261,7 +1265,8 @@
         ["مدير/ة تسويق رقمي وحملات", "استراتيجي/ة علامة تجارية ومحتوى", "مدير/ة تواصل اجتماعي ونمو"],
         ["Digital Marketing Manager", "Brand & Content Strategist", "Growth & Social Media Lead"],
         { id: "idc_mk", region: "center", type: "university", he: "אוניברסיטת רייכמן", ar: "جامعة رايخمان", en: "Reichman University", city: ["הרצליה", "هرتسليا", "Herzliya"], adm: ["מוסד לא מתוקצב — שכ״ל פרטי", "مؤسسة خاصة — قسط خاص", "Private tuition"], url: "https://www.runi.ac.il/" },
-        { id: "sapir_mk", region: "south", type: "college", he: "המכללה האקדמית ספיר", ar: "كلية سبير", en: "Sapir Academic College", city: ["שדרות", "سديروت", "Sderot"], adm: ["בגרות מלאה וסכם ~550+", "بجروت وسخم ~550+", "Bagrut & composite ~550+"], url: "https://www.sapir.ac.il/" }
+        { id: "sapir_mk", region: "south", type: "college", he: "המכללה האקדמית ספיר", ar: "كلية سبير", en: "Sapir Academic College", city: ["שדרות", "سديروت", "Sderot"], adm: ["בגרות מלאה וסכם ~550+", "بجروت وسخم ~550+", "Bagrut & composite ~550+"], url: "https://www.sapir.ac.il/" },
+        ["השוו שתי מודעות ונסחו מסר לקהל יעד מוגדר.", "בדקו אילו מודעות הובילו לרכישות ועדכנו את חלוקת התקציב.", "قارن إعلانين واكتب رسالة لجمهور محدّد.", "حلّل الإعلانات التي أدّت لمشتريات وعدّل توزيع الميزانية.", "Compare two ads and write copy for a specific audience.", "Review which ads led to purchases and revise the campaign budget."]
       ],
       ["civil", "4 שנים", "4 سنوات", "4 years", "גבוהה — פיזיקה, מכניקה, תכן מבנים ומתמטיקה.", "مرتفعة — فيزياء وميكانيكا وتصميم منشآت ورياضيات.", "High — physics, mechanics, structural design & math.",
         ["מכניקה הנדסית וחוזק חומרים", "תכן בטון, פלדה ומבנים", "ניהול בנייה, תחבורה והידרולוגיה"],
@@ -1271,7 +1276,8 @@
         ["مهندس/ة إنشاءات وتخطيط", "مهندس/ة تنفيذ وإشراف ميداني", "مدير/ة مشاريع بنية تحتية"],
         ["Structural Design Engineer", "Site & Execution Engineer", "Infrastructure Project Manager"],
         { id: "technion_ce", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם טכניון ~83+", "سخم تخنيون ~83+", "Technion ~83+"], url: "https://cee.technion.ac.il/" },
-        { id: "sce_ce", region: "south", type: "college", he: "SCE המכללה האקדמית להנדסה", ar: "كلية SCE للهندسة", en: "SCE Engineering College", city: ["באר שבע / אשדוד", "بئر السبع / أشدود", "Beer Sheva / Ashdod"], adm: ["פסיכומטרי ~560+ ומתמטיקה 4–5 יח״ל", "بسيخومتري ~560+ ورياضيات 4–5 وحدات", "Psych ~560+ & 4-5u math"], url: "https://www.sce.ac.il/" }
+        { id: "sce_ce", region: "south", type: "college", he: "SCE המכללה האקדמית להנדסה", ar: "كلية SCE للهندسة", en: "SCE Engineering College", city: ["באר שבע / אשדוד", "بئر السبع / أشدود", "Beer Sheva / Ashdod"], adm: ["פסיכומטרי ~560+ ומתמטיקה 4–5 יח״ל", "بسيخومتري ~560+ ورياضيات 4–5 وحدات", "Psych ~560+ & 4-5u math"], url: "https://www.sce.ac.il/" },
+        ["קראו תוכנית גשר ובנו דגם בקנה מידה.", "השוו את התקדמות האתר לתוכנית ותאמו את השלב הבא עם הקבלן.", "اقرأ مخطط جسر وابنِ نموذجًا مصغّرًا بمقياس رسم.", "قارن تقدّم الموقع بالمخطط ونسّق المرحلة التالية مع المقاول.", "Read a bridge drawing and build a scale model.", "Compare site progress with the plans and coordinate the next phase with the contractor."]
       ],
       ["arch", "5 שנים", "5 سنوات", "5 years", "גבוהה מאוד — 5 שנים, סטודיו אינטנסיבי ובחינות קבלה.", "مرتفعة جدًا — 5 سنوات، ستوديو مكثف واختبار قبول.", "Very high — 5 years, intensive studio & admission exam.",
         ["סטודיו לתכנון אדריכלי", "הנדסת בניין וחומרים", "תכנון עירוני והדמיות 3D"],
@@ -1281,7 +1287,8 @@
         ["مهندس/ة معماري/ة (بعد الترخيص)", "مخطط/ة مدن ومناظر", "تصميم داخلي ومبانٍ تجارية"],
         ["Licensed Architect", "Urban Planner", "Commercial & Interior Architect"],
         { id: "technion_ar", region: "north", type: "university", he: "הטכניון", ar: "التخنيون", en: "Technion", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם + בחינת מיון באדריכלות", "سخم + امتحان قبول معماري", "Composite + architecture exam"], url: "https://architecture.technion.ac.il/" },
-        { id: "tau_ar", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם + תיק עבודות/מבחן כניסה", "سخم + ملف أعمال/اختبار قبول", "Composite + portfolio/exam"], url: "https://arts.tau.ac.il/" }
+        { id: "tau_ar", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם + תיק עבודות/מבחן כניסה", "سخم + ملف أعمال/اختبار قبول", "Composite + portfolio/exam"], url: "https://arts.tau.ac.il/" },
+        ["הכינו מודל של ספרייה והציגו בסטודיו איך האור נכנס לחלל.", "עברו עם הלקוח על חלופות לתכנון הכניסה ועדכנו את השרטוטים.", "صمّم نموذج مكتبة واعرض في الاستوديو كيف يدخل الضوء.", "ناقش بدائل تصميم المدخل مع العميل وحدّث الرسومات.", "Build a library model and present a daylight study in studio.", "Discuss entrance layouts with a client and update the drawings."]
       ],
       ["physio", "4 שנים", "4 سنوات", "4 years", "גבוהה — מדעי הרפואה + 1,000+ שעות התנסות קלינית.", "مرتفعة — علوم طبية + أكثر من 1,000 ساعة تدريب سريري.", "High — medical sciences + 1,000+ clinical hours.",
         ["אנטומיה, פיזיולוגיה וקינזיולוגיה", "שיקום אורתופדי, נוירולוגי ונשימתי", "התנסות קלינית בבתי חולים"],
@@ -1291,7 +1298,8 @@
         ["أخصائي/ة علاج طبيعي في المستشفيات والصناديق", "تأهيل رياضي وعيادات خاصة", "تطوير الطفل وتأهيل المسنين"],
         ["Hospital / HMO Physiotherapist", "Sports Rehab Clinic", "Pediatric & Neuro Rehab"],
         { id: "tau_pt", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם ~660+", "سخم ~660+", "Composite ~660+"], url: "https://med.tau.ac.il/" },
-        { id: "haifa_pt", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~650+", "سخم ~650+", "Composite ~650+"], url: "https://admissions.haifa.ac.il/" }
+        { id: "haifa_pt", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~650+", "سخم ~650+", "Composite ~650+"], url: "https://admissions.haifa.ac.il/" },
+        ["נתחו סרטון הליכה בשיעור תנועה והשוו תצפיות עם המדריכה.", "עברו על יעדי שיקום עם מטופל ותעדו התקדמות לצוות המטפל.", "حلّل فيديو للمشي في درس الحركة وناقش ملاحظاتك مع المشرف.", "راجع أهداف التأهيل مع المريض ووثّق التقدّم للفريق المعالج.", "Analyze a walking video in class and compare observations with a supervisor.", "Discuss rehabilitation goals with a patient and record progress for the care team."]
       ],
       ["speech", "3.5–4 שנים", "3.5–4 سنوات", "3.5–4 years", "גבוהה — שפה, אודיולוגיה, נוירולוגיה וקליניקה.", "مرتفعة — لغة، سمعيات، أعصاب وتدريب سريري.", "High — linguistics, audiology, neurology & clinic.",
         ["התפתחות שפה ודיבור", "אודיולוגיה ומכשירי שמיעה", "התנסות קלינית מונחית"],
@@ -1301,7 +1309,8 @@
         ["أخصائي/ة نطق وسمع في مراكز السمع", "علاج الأطفال في المدارس والمراكز", "تأهيل النطق والبلع في المستشفيات"],
         ["Clinical Audiologist", "Pediatric Speech Therapist", "Hospital Speech & Swallow Rehab"],
         { id: "tau_sp", region: "center", type: "university", he: "אוניברסיטת תל אביב", ar: "جامعة تل أبيب", en: "Tel Aviv University", city: ["תל אביב", "تل أبيب", "Tel Aviv"], adm: ["סכם ~675+", "سخم ~675+", "Composite ~675+"], url: "https://med.tau.ac.il/" },
-        { id: "haifa_sp", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~665+", "سخم ~665+", "Composite ~665+"], url: "https://admissions.haifa.ac.il/" }
+        { id: "haifa_sp", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~665+", "سخم ~665+", "Composite ~665+"], url: "https://admissions.haifa.ac.il/" },
+        ["תמללו קטע דיבור לדוגמה וזהו דפוסי הגייה בהדרכה.", "הכינו פעילות שפה לילד וסכמו את המפגש עם המשפחה.", "فرّغ عيّنة كلام وحدّد أنماط النطق بإشراف المدرّس.", "حضّر نشاطًا لغويًا لطفل وناقش نتائج اللقاء مع أسرته.", "Transcribe a speech sample and identify pronunciation patterns with a tutor.", "Prepare a language activity for a child and discuss the session with the family."]
       ],
       ["pharmacy", "4 שנים", "4 سنوات", "4 years", "גבוהה — כימיה, ביולוגיה, פרמקולוגיה וסטאז׳.", "مرتفعة — كيمياء وأحياء وأدوية وسنة تدريب.", "High — chemistry, biology, pharmacology & internship.",
         ["כימיה אורגנית ותרופתית", "פרמקולוגיה ורוקחות קלינית", "סטאז׳ של חצי שנה ובחינת רישוי"],
@@ -1311,7 +1320,8 @@
         ["صيدلي/ة مجتمعي/ة وسريري/ة", "صيدلة المستشفيات وصناديق المرضى", "البحث والتنظيم في شركات الأدوية"],
         ["Community / Clinical Pharmacist", "Hospital Pharmacist", "Pharma R&D & Regulatory Affairs"],
         { id: "huji_ph", region: "jerusalem", type: "university", he: "האוניברסיטה העברית", ar: "الجامعة العبرية", en: "Hebrew University", city: ["ירושלים", "القدس", "Jerusalem"], adm: ["בגרות + פסיכומטרי ~640+ וראיון", "بجروت + بسيخومتري ~640+ ومقابلة", "Bagrut + Psych ~640+ & interview"], url: "https://pharmacy.huji.ac.il/" },
-        { id: "bgu_ph", region: "south", type: "university", he: "אוניברסיטת בן-גוריון", ar: "جامعة بن غوريون", en: "Ben-Gurion University", city: ["באר שבע", "بئر السبع", "Beer Sheva"], adm: ["סכם מדעי הבריאות + ראיון", "سخم علوم الصحة + مقابلة", "Health sciences composite + interview"], url: "https://in.bgu.ac.il/" }
+        { id: "bgu_ph", region: "south", type: "university", he: "אוניברסיטת בן-גוריון", ar: "جامعة بن غوريون", en: "Ben-Gurion University", city: ["באר שבע", "بئر السبع", "Beer Sheva"], adm: ["סכם מדעי הבריאות + ראיון", "سخم علوم الصحة + مقابلة", "Health sciences composite + interview"], url: "https://in.bgu.ac.il/" },
+        ["נתחו עלון תרופה ותרגלו הסבר ברור בסימולציה.", "בדקו מרשמים, תיאמו בירורים עם המרפאה והדריכו מטופלים.", "حلّل نشرة دواء وتدرّب على شرحها في محاكاة.", "راجع الوصفات ونسّق الاستفسارات مع العيادة وأرشد المراجعين.", "Study a medicine leaflet and practice explaining it in a simulation.", "Review prescriptions, clarify questions with the clinic and counsel patients."]
       ],
       ["polisci", "3 שנים", "3 سنوات", "3 years", "בינונית — קריאה תיאורטית, כתיבה אקדמית ומחקר.", "متوسطة — قراءة نظرية، كتابة أكاديمية وبحث.", "Moderate — theory reading, essays & policy research.",
         ["ממשל ופוליטיקה השוואתית", "יחסים בינלאומיים ודיפלומטיה", "מדיניות ציבורית ומחקר"],
@@ -1321,7 +1331,8 @@
         ["القطاع العام والوزارات والبلديات", "الإعلام، الناطقية ومراكز الأبحاث", "الجمعيات، الدبلوماسية وإدارة المشاريع"],
         ["Public Sector & Municipalities", "Media & Policy Think Tanks", "NGOs, Diplomacy & Project Mgmt"],
         { id: "huji_ps", region: "jerusalem", type: "university", he: "האוניברסיטה העברית", ar: "الجامعة العبرية", en: "Hebrew University", city: ["ירושלים", "القدس", "Jerusalem"], adm: ["שקלול בגרות ופסיכומטרי לפי מחשבון", "معدل بجروت وبسيخومتري حسب الحاسبة", "Bagrut + Psych per calculator"], url: "https://politics.huji.ac.il/" },
-        { id: "haifa_ps", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~580+", "سخم ~580+", "Composite ~580+"], url: "https://admissions.haifa.ac.il/" }
+        { id: "haifa_ps", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~580+", "سخم ~580+", "Composite ~580+"], url: "https://admissions.haifa.ac.il/" },
+        ["השוו הצעות חוק וערכו דיון המדמה ועדה בכנסת.", "רכזו עמדות ציבוריות וכתבו מסמך חלופות לקראת דיון.", "قارن مقترحات قوانين وشارك في محاكاة جلسة لجنة برلمانية.", "اجمع آراء الجمهور واكتب ورقة بدائل قبل جلسة نقاش.", "Compare proposed laws in a mock parliamentary committee.", "Summarize public feedback and draft policy options for a meeting."]
       ],
       ["crim", "3 שנים", "3 سنوات", "3 years", "בינונית — מדעי החברה, חוק, פסיכולוגיה ושטח.", "متوسطة — علوم اجتماعية، قانون، نفس وتطبيق.", "Moderate — social sciences, law, psych & fieldwork.",
         ["תאוריות בקרימינולוגיה וענישה", "משפט פלילי ופסיכולוגיה משפטית", "שיקום, מניעה ואכיפה"],
@@ -1331,21 +1342,22 @@
         ["تأهيل السجناء والشبيبة في خطر", "وظائف الأمن والتحقيق وإنفاذ القانون", "لقب ثانٍ في الجريمة السريرية أو الإرشاد"],
         ["Rehabilitation & Youth Support", "Security & Investigations", "Clinical Criminology (with M.A.)"],
         { id: "biu_cr", region: "center", type: "university", he: "אוניברסיטת בר-אילן", ar: "جامعة بار إيلان", en: "Bar-Ilan University", city: ["רמת גן", "رمات غان", "Ramat Gan"], adm: ["סכם ~590+", "سخم ~590+", "Composite ~590+"], url: "https://crim.biu.ac.il/" },
-        { id: "haifa_cr", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~590+", "سخم ~590+", "Composite ~590+"], url: "https://admissions.haifa.ac.il/" }
+        { id: "haifa_cr", region: "north", type: "university", he: "אוניברסיטת חיפה", ar: "جامعة حيفا", en: "University of Haifa", city: ["חיפה", "حيفا", "Haifa"], adm: ["סכם ~590+", "سخم ~590+", "Composite ~590+"], url: "https://admissions.haifa.ac.il/" },
+        ["נתחו נתוני פשיעה אנונימיים ודונו בהטיות בדיווח.", "בחנו נתוני השתתפות בתוכנית שיקום והציגו ממצאים לצוות.", "حلّل بيانات جرائم مجهولة الهوية وناقش التحيّز في التبليغ.", "راجع المشاركة في برنامج تأهيل واعرض النتائج للفريق.", "Analyze anonymized crime data and discuss reporting bias.", "Review participation in a rehabilitation program and present findings to the team."]
       ]
     ];
 
     for (const row of ext) {
-      const [id, dHe, dAr, dEn, difHe, difAr, difEn, sHe, sAr, sEn, cHe, cAr, cEn, inst1, inst2] = row;
+      const [id, dHe, dAr, dEn, difHe, difAr, difEn, sHe, sAr, sEn, cHe, cAr, cEn, inst1, inst2, days] = row;
       DATA[id] = {
         he: {
           about: `${sHe.join(", ")}. דוגמאות לנושאי לימוד במסלול.`,
           subjects: sHe,
           duration: dHe,
           difficulty: difHe,
-          studentDay: `09:00 הרצאה ב${sHe[0]}; 12:30 תרגול/סדנה ב${sHe[1]}; 16:00 עבודה עצמית וסיכומים.`,
+          studentDay: days[0],
           careers: cHe,
-          workday: `09:00 עבודה מרכזית ב${cHe[0]}; 13:00 שיתוף פעולה עם צוות; 16:30 סיכום משימות.`,
+          workday: days[1],
           continuation: "תואר שני מחקרי או יישומי, התמחויות והסמכות מקצועיות בתחום.",
           pros: ["אפשרויות תעסוקה לפי ההכשרה", "שילוב ידע אקדמי עם כלים מעשיים"],
           cons: ["דרישות קבלה או השקעה גבוהות בחלק מהמוסדות", "כדאי לבדוק דרישות רישוי/תואר שני לפי המסלול"],
@@ -1357,9 +1369,9 @@
           subjects: sAr,
           duration: dAr,
           difficulty: difAr,
-          studentDay: `09:00 محاضرة في ${sAr[0]}؛ 12:30 تطبيق/مختبر في ${sAr[1]}؛ 16:00 مراجعة وتلخيص.`,
+          studentDay: days[2],
           careers: cAr,
-          workday: `09:00 عمل أساسي في ${cAr[0]}؛ 13:00 تنسيق مع الفريق؛ 16:30 إنهاء المهام.`,
+          workday: days[3],
           continuation: "لقب ثانٍ بحثي أو تطبيقي، تخصصات مهنية وشهادات اعتماد.",
           pros: ["مسارات عمل حسب التأهيل", "دمج بين المعرفة الأكاديمية والتطبيق العملي"],
           cons: ["متطلبات قبول أو جهد دراسي مرتفع في بعض المؤسسات", "يُنصح بفحص متطلبات الترخيص أو اللقب الثاني"],
@@ -1371,9 +1383,9 @@
           subjects: sEn,
           duration: dEn,
           difficulty: difEn,
-          studentDay: `09:00 Lecture in ${sEn[0]}; 12:30 lab/tutorial in ${sEn[1]}; 16:00 independent study.`,
+          studentDay: days[4],
           careers: cEn,
-          workday: `09:00 Core work as ${cEn[0]}; 13:00 team collaboration; 16:30 wrap-up.`,
+          workday: days[5],
           continuation: "Graduate study (M.A./M.Sc.) and specialized professional certifications.",
           pros: ["Career paths depending on qualifications", "Strong combination of theory and applied skills"],
           cons: ["Competitive cutoffs or demanding workload at top schools", "Verify licensing or graduate requirements"],
@@ -1394,9 +1406,9 @@
         psychoBagrut: { he: inst.adm[0], ar: inst.adm[1], en: inst.adm[2] },
         languageReq: { he: "אנגלית ויע״ל בהתאם לתקנון המוסד.", ar: "إنجليزية ويعيل حسب أنظمة المؤسسة.", en: "English & YAEL per institution." },
         tuition: {
-          he: inst.id === "idc_mk" ? "מוסד לא מתוקצב — שכר לימוד פרטי (לבדוק באתר המוסד)." : "מתוקצב — בסיס אוניברסיטאי ~12,203 ₪/שנה.",
-          ar: inst.id === "idc_mk" ? "مؤسسة غير ممولة — قسط خاص (يجب فحص الموقع)." : "مموّل — قسط جامعي أساسي ~12,203 ₪/سنة.",
-          en: inst.id === "idc_mk" ? "Private unsubsidized tuition (check site)." : "Publicly funded base ~₪12,203/yr."
+          he: inst.id === "idc_mk" ? "מוסד לא מתוקצב — שכר לימוד פרטי (לבדוק באתר המוסד)." : "דוגמת אוניברסיטת תל אביב לתכנון בלבד, 12,168 ₪ לשנה. בדקו את התעריף במוסד.",
+          ar: inst.id === "idc_mk" ? "مؤسسة غير ممولة — قسط خاص (يجب فحص الموقع)." : "مثال جامعة تل أبيب للتخطيط فقط، 12,168 ₪ سنويًا. راجع رسوم المؤسسة.",
+          en: inst.id === "idc_mk" ? "Private unsubsidized tuition (check site)." : "Tel Aviv University example only, ₪12,168/year. Verify the institution’s rate."
         },
         scholarships: { he: "מלגות סיוע, הצטיינות ופר״ח.", ar: "منح مساعدة، تفوق وبيرح.", en: "Need/merit grants & Perach." },
         dorms: { he: "יש לבדוק זמינות מעונות באתר המוסד.", ar: "يُفحص توفر السكن في موقع المؤسسة.", en: "Verify dorm availability online." },
@@ -1436,9 +1448,9 @@
       officialLink: "לאתר התוכנית הרשמי ↗",
       dormLink: "מידע על מעונות ↗",
       calcTitle: "מחשבון עלויות לימודים מפורט",
-      calcOfficialNote: "הבחנה בין נתונים: שכר לימוד בסיסי מתוקצב (12,203 ₪ לתשפ״ז, מל״ג/ות״ת) הוא נתון התייחסות רשמי למוסדות מתוקצבים. נסיעות, מגורים, מחיה, ציוד ומלגות הם אומדנים אישיים שתוכלו לעדכן.",
+      calcOfficialNote: "דוגמה לתכנון לפי שכר הלימוד הבסיסי לתואר ראשון באוניברסיטת תל אביב בתשפ״ז, לפני תשלומים נלווים ובכפוף לזכאות. התעריף משתנה לפי מוסד, שנה ומסלול. ברפואה יש לבדוק כל שלב בנפרד.",
       calcMode: "סוג שכר לימוד",
-      calcModeFunded: "מוסד מתוקצב — תעריף בסיסי רשמי (12,203 ₪/שנה)",
+      calcModeFunded: "דוגמה מתוקצבת (12,168 ₪ לשנה)",
       calcModeCustom: "הזנה אישית / מוסד פרטי (הגדירו סכום שנתי)",
       calcAnnualTuition: "שכר לימוד שנתי (₪)",
       calcYears: "מספר שנות לימוד",
@@ -1449,7 +1461,7 @@
       calcEquip: "ציוד לימודי לשנה (₪)",
       calcExtra: "עלויות נוספות לשנה (אגרות, מבחנים וכו׳) (₪)",
       calcScholar: "הנחת מלגות משוערת לשנה (₪)",
-      tagOfficial: "נתון התייחסות רשמי",
+      tagOfficial: "אומדן",
       tagEstimate: "הערכה אישית שלך",
       tagConditional: "השפעה משוערת — תלויה בזכאות",
       bdTuition: "סה״כ שכר לימוד",
@@ -1497,9 +1509,9 @@
       officialLink: "صفحة البرنامج الرسمية ↗",
       dormLink: "معلومات السكن الرسمية ↗",
       calcTitle: "حاسبة تكاليف الدراسة التفصيلية",
-      calcOfficialNote: "تمييز البيانات: القسط الأساسي المموّل (12,203 ₪ لعام 2026/27 وفق مجلس التعليم العالي) هو مرجع رسمي للمؤسسات المموّلة. المواصلات والسكن والمعيشة والمنح هي تقديراتك الشخصية.",
+      calcOfficialNote: "مثال للتخطيط حسب قسط اللقب الأول الأساسي بجامعة تل أبيب لعام 2026/27 قبل الرسوم الإضافية وبحسب الأهلية. تختلف الرسوم حسب المؤسسة والسنة والمسار. راجع رسوم كل مرحلة في الطب على حدة.",
       calcMode: "نوع القسط الدراسي",
-      calcModeFunded: "مؤسسة مموّلة — القسط المرجعي الرسمي (12,203 ₪/سنة)",
+      calcModeFunded: "مثال لمؤسسة مموّلة (12,168 ₪ سنويًا)",
       calcModeCustom: "إدخال شخصي / كلية خاصة (حدد القسط السنوي)",
       calcAnnualTuition: "القسط السنوي (₪)",
       calcYears: "عدد سنوات الدراسة",
@@ -1510,7 +1522,7 @@
       calcEquip: "معدات ومستلزمات سنوية (₪)",
       calcExtra: "مصاريف إضافية سنوية (رسوم وامتحانات) (₪)",
       calcScholar: "تقدير المنح السنوية (₪)",
-      tagOfficial: "مرجع رسمي",
+      tagOfficial: "تقدير",
       tagEstimate: "تقدير شخصي",
       tagConditional: "تأثير تقديري — حسب الأهلية",
       bdTuition: "إجمالي القسط الدراسي",
@@ -1558,9 +1570,9 @@
       officialLink: "Official Program Page ↗",
       dormLink: "Official Dorm Info ↗",
       calcTitle: "Detailed Study Cost Calculator",
-      calcOfficialNote: "Data clarity: Base publicly funded tuition (₪12,203/yr for 2026/27 per CHE/MALAG) is an official reference for funded schools. Travel, housing, living, supplies and scholarships reflect your estimates.",
+      calcOfficialNote: "Planning example using Tel Aviv University’s 2026/27 undergraduate base, subject to eligibility and excluding extra fees. Rates vary by school, year and program. Check each stage of medicine separately.",
       calcMode: "Tuition Type",
-      calcModeFunded: "Publicly funded — official base reference (₪12,203/yr)",
+      calcModeFunded: "Funded example (₪12,168/year)",
       calcModeCustom: "Custom / Private institution (enter annual amount)",
       calcAnnualTuition: "Annual tuition (₪)",
       calcYears: "Years of study",
@@ -1571,7 +1583,7 @@
       calcEquip: "Annual study equipment & books (₪)",
       calcExtra: "Other annual fees (registration, exams) (₪)",
       calcScholar: "Estimated annual scholarships (₪)",
-      tagOfficial: "Official reference",
+      tagOfficial: "Estimate",
       tagEstimate: "Your estimate",
       tagConditional: "Conditional estimate",
       bdTuition: "Total tuition",
@@ -1738,7 +1750,7 @@
   function defaultCalc(major) {
     return {
       mode: "funded",
-      tuition: 12203,
+      tuition: 12168,
       years: Number(major?.years) || 3,
       months: 10,
       travel: 300,
@@ -1765,7 +1777,7 @@
   function computeCosts(v) {
     const years = Math.max(1, Math.min(8, Number(v.years) || 3));
     const months = Math.max(0, Math.min(12, Number(v.months) || 0));
-    const annualTuition = v.mode === "funded" ? 12203 : Math.max(0, Number(v.tuition) || 0);
+    const annualTuition = v.mode === "funded" ? 12168 : Math.max(0, Number(v.tuition) || 0);
     const totalTuition = annualTuition * years;
     const totalTravel = Math.max(0, Number(v.travel) || 0) * months * years;
     const totalHousing = Math.max(0, Number(v.housing) || 0) * months * years;
@@ -1853,7 +1865,7 @@
         ${section("🏛️ " + l.schoolsTitle, `<p class="pmf-note">${E(l.schoolsSub)}</p><div class="pmf-schools">${schoolCards}</div>`, true)}
         ${section("💰 " + l.calcTitle, `
           <p class="pmf-note">${E(l.calcOfficialNote)}
-            <a href="https://studentsadmin.huji.ac.il/TuitionRates" target="_blank" rel="noopener noreferrer">${E({ar:"مثال من الجامعة العبرية • تحقّق من الرسوم حسب البرنامج والأهلية",he:"דוגמה מהאוניברסיטה העברית • יש לבדוק זכאות ותעריף לתוכנית",en:"Hebrew University example • Check program fees and eligibility"}[lang])}</a></p>
+            <a href="https://www.tau.ac.il/tuition-booklet-2/?tab=0" target="_blank" rel="noopener noreferrer">${E({ar:"المصدر · جامعة تل أبيب",he:"מקור · אוניברסיטת תל אביב",en:"Source · Tel Aviv University"}[lang])}</a></p>
           <div class="pmf-fields">
             <label>
               <span>${E(l.calcMode)} <span class="pmf-badge official">${E(l.tagOfficial)}</span></span>
@@ -1864,7 +1876,7 @@
             </label>
             <label>
               <span>${E(l.calcAnnualTuition)}</span>
-              <input id="pmf-tuition" type="number" min="0" max="200000" value="${c.mode === "funded" ? 12203 : c.tuition}" ${c.mode === "funded" ? "disabled" : ""} />
+              <input id="pmf-tuition" type="number" min="0" max="200000" value="${c.mode === "funded" ? 12168 : c.tuition}" ${c.mode === "funded" ? "disabled" : ""} />
             </label>
             <label>
               <span>${E(l.calcYears)}</span>
@@ -1909,7 +1921,7 @@
       const modeSel = root.querySelector("#pmf-mode");
       const tuiInp = root.querySelector("#pmf-tuition");
       if (modeSel.value === "funded") {
-        tuiInp.value = "12203";
+        tuiInp.value = "12168";
         tuiInp.disabled = true;
       } else {
         tuiInp.disabled = false;
