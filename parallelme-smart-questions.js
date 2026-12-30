@@ -2372,8 +2372,9 @@
   function buildRecs() {
     const list = smartRank();
     const enoughData = list[0].totalSignals >= 2 && list.some(m => m.rankValue > 0);
-    const qualifiedCount = list.filter(m => m.rankValue > 0).length;
-    const dynamicTopLimit = enoughData ? Math.min(6, Math.max(2, qualifiedCount)) : list.length;
+    const isQualified = (m) => m.rankValue > 0 && (m.matchedTokens.length >= 2 || m.keywordMatched || m.rankValue >= 0.14);
+    const qualifiedCount = list.filter(isQualified).length;
+    const dynamicTopLimit = enoughData ? Math.min(6, Math.max(1, qualifiedCount)) : list.length;
     window.__pmTopMatchCount = dynamicTopLimit;
 
     el("reasons").textContent = enoughData ? T("recBannerEnough") : T("recBannerLow");
@@ -2396,8 +2397,8 @@
       b.dataset.score = String(m.rankValue);
       b.dataset.majorId = m.id;
       b.dataset.selected = isSel ? "1" : "0";
-      b.dataset.fitQualified = (enoughData && m.rankValue > 0) ? "1" : "0";
-      const badgeText = enoughData && m.rankValue > 0 ? ({he:"בחירות משותפות", ar:"اختيارات متوافقة", en:"Matching choices"})[language] + " · " + m.matchedTokens.length : T("fitExplore");
+      b.dataset.fitQualified = (enoughData && isQualified(m)) ? "1" : "0";
+      const badgeText = enoughData && isQualified(m) ? ({he:"בחירות משותפות", ar:"اختيارات متوافقة", en:"Matching choices"})[language] + " · " + m.matchedTokens.length : T("fitExplore");
       const badgeCls = "explore";
       const influences = smartReason(m);
       b.innerHTML = `
