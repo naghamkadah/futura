@@ -1243,15 +1243,15 @@
     const searchInput = el("pm-major-search");
     const catWrap = el("pm-cat-pills");
     const CAT_MAP = {
-      tech: new Set(["cs", "data_ai", "cyber", "ee", "me", "industrial", "civil", "architecture", "aerospace", "biotech", "info_sys"]),
-      health: new Set(["medicine", "nursing", "ot_physio", "psychology", "biology", "biomedical"]),
-      biz: new Set(["economics", "business", "accounting", "law", "marketing"]),
-      society: new Set(["education", "social_work", "communications", "design", "criminology", "political_ir", "agriculture_env"])
+      tech: new Set(["cs","data","electrical","sweng","industrial","civil","arch","biotech","infosys"]),
+      health: new Set(["medicine","nursing","physio","psych","biology","pharmacy","speech"]),
+      biz: new Set(["econ","business","acct","law","marketing"]),
+      society: new Set(["education","social","design","crim","polisci"])
     };
     const TOP_MATCH_LIMIT = 6;
     function getEffectiveTopLimit() {
       const n = Number(window.__pmTopMatchCount);
-      return Number.isInteger(n) && n >= 2 && n <= TOP_MATCH_LIMIT ? n : TOP_MATCH_LIMIT;
+      return Number.isInteger(n) && n >= 2 && n <= majors.length ? n : TOP_MATCH_LIMIT;
     }
     function getCatLabels(langCode) {
       const topN = getEffectiveTopLimit();
@@ -1261,7 +1261,9 @@
         ar: [["top", `⭐ الأكثر ملاءمة (${topN})`], ["all", `الكل (${total})`], ["tech", "💻 هايتك وهندسة"], ["health", "🩺 طب وصحة"], ["biz", "📊 اقتصاد وإدارة"], ["society", "⚖️ مجتمع، تعليم وتصميم"]],
         en: [["top", `⭐ Top Matches (${topN})`], ["all", `All (${total})`], ["tech", "💻 Tech & Eng"], ["health", "🩺 Health & Med"], ["biz", "📊 Business & Law"], ["society", "⚖️ Society & Design"]]
       };
-      return map[langCode] || map.he;
+      const items = map[langCode] || map.he;
+      if (topN === total) items[0][1] = ({he:"סקירה", ar:"استكشاف", en:"Explore"})[langCode];
+      return items;
     }
     let activeCat = "top";
     let showAllBtn = document.getElementById("pm-toggle-all-recs");
@@ -1289,16 +1291,14 @@
       const total = cards.length;
       const topLimit = getEffectiveTopLimit();
       const isTopOnly = !q && activeCat === "top";
-      const allowedNames = (activeCat === "all" || activeCat === "top")
-        ? null
-        : new Set(majors.filter(m => CAT_MAP[activeCat]?.has(m.id)).map(m => (m.name?.[language] || "").toLowerCase()));
+      const category = CAT_MAP[activeCat];
       let idx = 0;
       for (const card of cards) {
         const rank = card.dataset && card.dataset.rank !== undefined ? Number(card.dataset.rank) : idx;
         const isSel = card.dataset && card.dataset.selected === "1";
         const txt = card.textContent.toLowerCase();
         const matchSearch = !q || txt.includes(q);
-        const matchCat = !allowedNames || [...allowedNames].some(n => n && txt.includes(n));
+        const matchCat = !category || category.has(card.dataset.majorId);
         const matchTop = !isTopOnly || rank < topLimit || isSel;
         card.style.display = matchSearch && matchCat && matchTop ? "" : "none";
         idx++;
@@ -1351,12 +1351,12 @@
       ? (hostedApi ? hostedApi + "/api/compare" : null) : "/api/compare";
   </script>
   <script src="video-simulator.js?v=7"></script>
-  <script src="parallelme-all-majors.js?v=9"></script>
-  <script src="parallelme-smart-questions.js?v=27"></script>
+  <script src="parallelme-all-majors.js?v=10"></script>
+  <script src="parallelme-smart-questions.js?v=28"></script>
   <script src="report-pdf.js?v=7"></script>
   <script src="b2b-admin.js?v=9"></script>
-  <script src="admission-calculator.js?v=2"></script>
-  <script src="ai-compare-client.js?v=4"></script>
+  <script src="admission-calculator.js?v=3"></script>
+  <script src="ai-compare-client.js?v=5"></script>
   <script src="pwa-install.js?v=1"></script>
 </body>
 </html>

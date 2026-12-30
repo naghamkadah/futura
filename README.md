@@ -6,14 +6,20 @@
 
 ---
 
+## התנסות והגשה
+
+[תיאור הפרויקט, משוב המרצה ותוצאות הבדיקות](docs/SUBMISSION_HE.md)
+
+[דילוג ישיר לשאלון כאורח](https://futura-study.vercel.app/parallelme-journey.html?lang=he&guest=1) · [התנסות ללא חשבון](https://futura-study.vercel.app/parallelme-journey.html?lang=he) — לחצו על **כניסה כאורח**. אין צורך בסיסמה. התשובות זמניות עד רענון או יציאה. שמירה בחשבון ו-Gemini דורשים התחברות.
+
 ## קישורים מהירים (מצב הגשה)
 
 | משאב | קישור |
 | :--- | :--- |
-| 🌐 **האתר החי (GitHub Pages)** | https://naghamkadah.github.io/futura/ |
-| 🏛️ **מדריך אוניברסיטאות ומכללות** | https://naghamkadah.github.io/futura/campus.html |
-| 🏫 **עמוד מוסדות אקדמיים** | https://naghamkadah.github.io/futura/b2b.html |
-| ⚡ **שרת AI מאובטח (Vercel API)** | https://futura-api-one.vercel.app/api/compare |
+| 🌐 **האתר החי (Vercel)** | https://futura-study.vercel.app/ |
+| 🏛️ **מדריך אוניברסיטאות ומכללות** | https://futura-study.vercel.app/campus.html |
+| 🏫 **עמוד מוסדות אקדמיים** | https://futura-study.vercel.app/b2b.html |
+| ⚡ **שרת AI מאובטח (Vercel API)** | https://futura-study.vercel.app/api/compare |
 | 🗄️ **בסיס הנתונים — Firebase Firestore** *(גישה לבעלי הפרויקט)* | https://console.firebase.google.com/project/parallelme-ai/firestore |
 | 🔐 **חשבונות משתמשים — Firebase Auth** *(גישה לבעלי הפרויקט)* | https://console.firebase.google.com/project/parallelme-ai/authentication/users |
 | ▲ **לוח הניהול של השרת (Vercel)** *(גישה לבעלי הפרויקט)* | https://vercel.com/futura-ai1/futura-api |
@@ -30,10 +36,10 @@
 ## תהליך העבודה במערכת (6 שלבים)
 1. **שאלון אישי:** בחירת שפה ומענה הדרגתי על 10 שאלות (תחומי עניין, חוזקות, סגנון למידה, תקציב, אזור, וציונים אופציונליים) עם תמיכה בקלט קולי.
 2. **סיכום אישי:** סקירת כלל הנתונים שהוזנו עם אפשרות עריכה ישירה של כל סעיף.
-3. **המלצות מותאמות:** הצגת התחומים **המתאימים ביותר בלבד** באופן אוטומטי (`score >= 3`, בין 2 ל־6 מסלולים), כולל דירוג (`#1`, `#2`…), מדד התאמה משוער, וכפתור לפתיחת כל 26 התחומים והסינון לפי תחום או חיפוש.
+3. **המלצות מותאמות** — דירוג לפי חפיפה משוקללת והסברים ללא אחוזי התאמה. ניתן לעבור לכל 26 התחומים ולסנן לפי קטגוריה.
 4. **שני שערים (Doors):** בחירת שני תחומי עניין ופתיחת שער נפרד לכל אחד מהם.
 5. **חקירת המסלול:** מידע מלא על מה לומדים, משך התואר, מוסדות רשמיים בישראל, מעונות ומחשבון עלויות.
-6. **השוואה מלאה + סיכום Gemini:** השוואה זה לצד זה בין שני המסלולים, מחשבון קבלה ומלגות, ייצוא דוח PDF אישי, וכפתור **סיכום אישי מבוסס Gemini** דרך השרת המאובטח.
+6. **השוואה מלאה + סיכום Gemini:** השוואה זה לצד זה בין שני המסלולים, קישורים למחשבוני קבלה ותכנון עומס כלכלי, ייצוא דוח PDF אישי, וכפתור **סיכום אישי מבוסס Gemini** דרך השרת המאובטח.
 
 ---
 
@@ -49,7 +55,7 @@
 
 ### 2. שמירה מקומית בדפדפן (`localStorage`)
 - **מחשבון עלויות לימודים:** `parallelme_cost_calc_v2`
-- **נתוני אורח / גיבוי מקומי:** `parallelme_journey_state_v2`
+- **מצב אורח** — תשובות זמניות בזיכרון העמוד בלבד.
 
 ### 3. נתוני מוסדות ופניות ייעוץ
 - אירועי שימוש אנונימיים: `/tenants/{tenantId}/events/{eventId}`
@@ -58,7 +64,7 @@
 
 ### 4. קריאות AI מאובטחות (`Vercel` + `Gemini`)
 - בקשות לסיכום החכם עוברות דרך פונקציית Python Serverless ב־**Vercel** (`api/compare.py` + `server.py`) על תוכנית **`Hobby`** החינמית.
-- השרת מאמת **Firebase ID Token** (`Bearer`), מגביל מקור (**CORS** ל־`https://naghamkadah.github.io` בלבד), ומאמת את פלט ה־JSON לפי סכימה לפני החזרה ללקוח.
+- השרת מאמת **Firebase ID Token** (`Bearer`), מגביל מקור (**CORS** לאתרי הפרויקט ב-Vercel וב-GitHub Pages), ומאמת את פלט ה־JSON לפי סכימה לפני החזרה ללקוח.
 - **פרטיות:** השם והערות הטקסט החופשי **לא נשלחים ל־Gemini** — נשלחים רק הבחירות המובנות, הציונים, התקציב, האזור ושמות שני המסלולים.
 
 ---
@@ -73,7 +79,7 @@ futura/
 ├── parallelme-smart-questions.js # שאלון, שמירה ב-Firebase/localStorage ומנוע ההמלצות
 ├── parallelme-all-majors.js      # מאגר 26 תחומי הלימוד, מוסדות ומחשבון עלויות
 ├── ai-compare-client.js          # ממשק לקוח לסיכום אישי מול Gemini
-├── admission-calculator.js       # מחשבון סיכויי קבלה ומלגות
+├── admission-calculator.js       # הפניה למחשבונים רשמיים ותכנון תקציב
 ├── report-pdf.js                 # ייצוא דוח אישי מעוצב להדפסה/PDF
 ├── b2b-admin.js                  # לוח אנליטיקה וניהול מוסדות
 ├── api/

@@ -30,7 +30,14 @@
     const compareSec = document.getElementById("compare");
     if (!compareSec) return;
     const actions = compareSec.querySelector(".actions");
-    if (!actions || actions.querySelector(".pm-ai-server-btn")) return;
+    if (!actions) return;
+    const old = actions.querySelector(".pm-ai-server-btn");
+    if (window.pmIsGuest?.()) {
+      old?.remove();
+      compareSec.querySelector("#pm-ai-server-result")?.remove();
+      return;
+    }
+    if (old) return;
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -110,10 +117,7 @@
           const nameEl = document.createElement("strong");
           nameEl.style.cssText = "color:#f4d594;font-size:15.5px;";
           nameEl.textContent = track.name;
-          const scoreEl = document.createElement("span");
-          scoreEl.style.cssText = "padding:3px 10px;border-radius:999px;background:#1a5a48;border:1px solid #6be7bd;color:#93f7d2;font-size:12px;font-weight:800;direction:ltr;white-space:nowrap;";
-          scoreEl.textContent = track.fit_score + " / 100";
-          top.append(nameEl, scoreEl);
+          top.append(nameEl);
           card.appendChild(top);
 
           const addList = (label, items, color) => {

@@ -13,13 +13,13 @@
       notePlaceholder: "כתבו כאן פרטים, העדפות או שאלות משלכם...",
       micStart: "🎙️ דבר/י במקום להקליד",
       micListening: "🔴 מקשיב כעת... לחץ/י לעצירה",
-      micPrivacy: "זיהוי הדיבור פועל מקומית דרך הדפדפן ואינו שומר או מקליט קבצי קול.",
+      micPrivacy: "זיהוי הדיבור עשוי לשלוח קול לשרתי ספק הדפדפן, למשל Google ב-Chrome. אפשר להקליד במקום לדבר.",
       micUnsupported: "הדפדפן הנוכחי אינו תומך בזיהוי דיבור. אפשר להקליד בחופשיות בתיבת הטקסט.",
       micDenied: "הגישה למיקרופון נדחתה או נחסמה. ניתן לאשר הרשאה בהגדרות הדפדפן או להמשיך בכתיבה.",
       micError: "לא הצלחנו לזהות דיבור כרגע. נסו שוב בקול ברור או הקלידו בתיבה.",
       micTranscriptReady: "הדיבור מומר לטקסט בתיבה למעלה — ניתן לערוך לפני המעבר הלאה.",
-      savedNow: "✓ התשובה נשמרה מקומית",
-      savedIdle: "✓ נשמר אוטומטית בדפדפן",
+      savedNow: "מצב אורח · זמני בלבד",
+      savedIdle: "מצב אורח · זמני בלבד",
       errSelectOne: "נא לבחור לפחות תשובה אחת או להוסיף הערה אישית לפני המעבר הלאה.",
       errNumbers: "יש לתקן ערך מספרי לא תקין בשדות שלמטה (או להשאיר ריק אם אינו ידוע).",
       prev: "← הקודם",
@@ -62,8 +62,8 @@
       confirmBtn: "אישור והצגת המלצות הלימודים ✦",
       backQuestionsBtn: "← חזרה לשאלון",
       // Recommendations
-      recBannerEnough: "ההמלצות משקללות את כל הבחירות, ההערות החופשיות, התקציב, המיקום והרקע הלימודי שלך — ואינן תחליף לבדיקת קבלה רשמית.",
-      recBannerLow: "אין מספיק מידע לדירוג אישי מלא — לכן לא הומצאו ציוני התאמה מדויקים. לפניך 8 התחומים לחקירה, ותמיד אפשר לחזור ולהרחיב תשובות.",
+      recBannerEnough: "הדירוג מבוסס על חפיפה בין התשובות לפרופילים של התחומים. הוא אינו תחזית קבלה.",
+      recBannerLow: "אין מספיק מידע לדירוג אישי. אפשר לעיין בכל 26 תחומי הלימוד או להוסיף תשובות.",
       fitStrong: "התאמה אישית גבוהה",
       fitGood: "התאמה אישית טובה",
       fitExplore: "אפשרות להשוואה וחקירה",
@@ -85,13 +85,13 @@
       notePlaceholder: "اكتب هنا تفاصيل، تفضيلات أو ملاحظات خاصة بك...",
       micStart: "🎙️ تحدّث بدل الكتابة",
       micListening: "🔴 نستمع إليك الآن... اضغط للإيقاف",
-      micPrivacy: "التعرف على الصوت يعمل عبر المتصفح ولا يتم تسجيل أو حفظ ملفات صوتية.",
+      micPrivacy: "قد يرسل المتصفح صوتك إلى خوادم مزوّد الخدمة مثل Google في Chrome للتعرّف على الكلام. يمكنك الكتابة بدلًا من التحدث.",
       micUnsupported: "متصفحك الحالي لا يدعم تحويل الصوت إلى نص. يمكنك الكتابة بحرية في مربع النص.",
       micDenied: "تم رفض إذن الميكروفون أو حظره. اسمح بالوصول من إعدادات المتصفح أو تابع بالكتابة.",
       micError: "لم نتمكن من التقاط الكلام الآن. جرّب التحدث بوضوح أو اكتب في المربع.",
       micTranscriptReady: "تم تحويل كلامك إلى نص قابل للتعديل أعلاه — راجعه قبل المتابعة.",
-      savedNow: "✓ تم حفظ الإجابة محليًا",
-      savedIdle: "✓ محفوظ تلقائيًا في المتصفح",
+      savedNow: "وضع الضيف · مؤقت فقط",
+      savedIdle: "وضع الضيف · مؤقت فقط",
       errSelectOne: "يرجى اختيار إجابة واحدة على الأقل أو كتابة ملاحظة قبل المتابعة.",
       errNumbers: "يرجى تصحيح القيم الرقمية غير الصالحة أدناه (أو ترك الحقل فارغًا إذا لم يكن معروفًا).",
       prev: "→ السابق",
@@ -130,8 +130,8 @@
       editBtn: "✏️ تعديل",
       confirmBtn: "تأكيد وعرض التوصيات الدراسية ✦",
       backQuestionsBtn: "→ الرجوع للأسئلة",
-      recBannerEnough: "تعتمد التوصيات على مجمل اختياراتك وملاحظاتك وميزانيتك وموقعك ومعطياتك — وليست بديلاً عن فحص القبول الرسمي.",
-      recBannerLow: "لا توجد معطيات كافية لتقييم شخصي دقيق، لذا لم نعرض نسب ملاءمة مصطنعة. يمكنك استكشاف المجالات الثمانية أو العودة لإكمال الإجابات.",
+      recBannerEnough: "الترتيب حسب توافق إجاباتك مع خصائص كل تخصص، ولا يتنبأ بالقبول.",
+      recBannerLow: "المعلومات لا تكفي لترتيب شخصي. يمكنك تصفّح التخصصات الـ26 أو إضافة إجابات.",
       fitStrong: "ملاءمة شخصية عالية",
       fitGood: "ملاءمة شخصية جيدة",
       fitExplore: "خيار متاح للاستكشاف والمقارنة",
@@ -153,13 +153,13 @@
       notePlaceholder: "Write personal details, preferences or constraints here...",
       micStart: "🎙️ Speak instead of typing",
       micListening: "🔴 Listening now... click to stop",
-      micPrivacy: "Speech recognition runs in your browser and never records or stores audio files.",
+      micPrivacy: "Speech recognition may send audio to the browser provider’s servers, such as Google in Chrome. You can type instead.",
       micUnsupported: "Speech recognition is not supported by this browser. You can type freely in the box.",
       micDenied: "Microphone permission was denied or blocked. Allow access in browser settings or continue typing.",
       micError: "Could not recognize speech right now. Try speaking clearly or type your answer.",
       micTranscriptReady: "Your speech was added as editable text above — review it before continuing.",
-      savedNow: "✓ Answer saved locally",
-      savedIdle: "✓ Auto-saved in browser",
+      savedNow: "Guest mode · temporary only",
+      savedIdle: "Guest mode · temporary only",
       errSelectOne: "Please select at least one option or add a personal note before continuing.",
       errNumbers: "Please fix the invalid numeric value below (or leave empty if unknown).",
       prev: "← Previous",
@@ -198,8 +198,8 @@
       editBtn: "✏️ Edit",
       confirmBtn: "Confirm & View Study Recommendations ✦",
       backQuestionsBtn: "← Back to Questions",
-      recBannerEnough: "Recommendations weigh all your choices, free-text notes, budget, region, and academic background — separate from official admissions.",
-      recBannerLow: "Not enough personal answers were provided for tailored ranking, so no artificial match scores were invented. Explore all 8 fields or go back to add details.",
+      recBannerEnough: "Ranked by how your answers match each field’s profile. This is not an admission prediction.",
+      recBannerLow: "Not enough information to rank your choices. Explore all 26 fields or add answers.",
       fitStrong: "Strong Personal Fit",
       fitGood: "Good Personal Fit",
       fitExplore: "Worth Exploring",
@@ -440,6 +440,15 @@
     en: { account:"My account", guest:"New to FUTURA? Create an account before logging in.", newUser:"First visit?", returning:"Already registered?", signupHint:"Enter your name and email, then choose a password for FUTURA.", loading:"Loading your account…", login:"Log in", signup:"Create account", name:"Full name", email:"Email address", pass:"Password", forgot:"Forgot password?", submitLogin:"Log in", submitSignup:"Create account", logout:"Log out", save:"Save now", saved:"✓ Saved to your account", saving:"Saving…", unsaved:"Not saved yet — please retry", loadError:"Could not load your account data. Retry before continuing.", retry:"Retry", offline:"Could not connect to accounts. Check your connection and try again.", resetSent:"If this email is registered, a password reset link will be sent.", invalid:"Check your email and password.", exists:"Unable to create an account with that email. Try logging in.", weak:"Password must contain at least 6 characters.", generic:"Something went wrong. Check your connection and try again.", copy:"Save my current guest answers to my new account", privacy:"Your answers and progress are saved to your personal account.", close:"Close", confirmExit:"Changes have not been saved. Log out without saving?", connected:"Welcome", enterEmail:"Enter your email address first.", localError:"Could not save on this device." }
   };
   const AT = k => (accountText[language] || accountText.he)[k];
+  const adminEntry = new URLSearchParams(location.search).get("admin") === "1";
+  const entryParams = new URLSearchParams(location.search);
+  const requireAuth = entryParams.get("requireAuth") === "1";
+  const demoText = {
+    he:["כניסה כאורח","אורח · התשובות זמניות עד לרענון או יציאה. שמירה בחשבון ו-Gemini דורשים התחברות.","יציאה ממצב אורח"],
+    ar:["الدخول كضيف","ضيف · إجاباتك مؤقتة حتى التحديث أو الخروج. الحفظ بالحساب وGemini يتطلّبان تسجيل الدخول.","الخروج من وضع الضيف"],
+    en:["Continue as guest","Guest · Answers last until refresh or exit. Account saving and Gemini require sign-in.","Exit guest mode"]
+  };
+  window.pmIsGuest = () => accountState === "demo";
   let accountState = "loading", accountMode = "login", accountOpen = false;
   let auth = null, db = null, FA = null, FS = null, accountUser = null, accountName = "";
   let transition = 0, actionBusy = false, syncState = "saving", accountMessage = "";
@@ -588,7 +597,7 @@
     document.getElementById("pm-account")?.after(bar);
   }
   function lockJourney(lock) {
-    const unlocked = !lock && accountState === "signed" && !!accountUser && auth?.currentUser?.uid === accountUser.uid;
+    const unlocked = !lock && (accountState === "demo" || (accountState === "signed" && !!accountUser && auth?.currentUser?.uid === accountUser.uid));
     document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked && accountState !== "signed");
     document.querySelectorAll(".screen, #progress, #resetJourneyBtn, #replayIntroBtn").forEach(n => {
       n.inert = !unlocked; n.classList.toggle("pm-account-locked", !unlocked);
@@ -650,6 +659,9 @@
       restoreState(readGuest());
       renderRestored(initial);
       accountState = "guest"; accountOpen = true; lockJourney(true); paintAccount();
+      if (initial && !adminEntry && !requireAuth && entryParams.get("guest") === "1") {
+        document.getElementById("pm-guest-enter").click();
+      }
       return;
     }
     // Never display an earlier user's journey while fetching the next account.
@@ -698,7 +710,8 @@
     const signed = accountState === "signed";
     const authed = signed || accountState === "loadError";
     const guest = accountState === "guest";
-    const unlocked = signed;
+    const demo = accountState === "demo";
+    const unlocked = signed || demo;
     n.heading.textContent = guest ? AT(accountMode === "signup" ? "signup" : "login") : AT("account");
     document.getElementById("pm-account")?.classList.toggle("pm-account-gate", !unlocked);
     n.status.textContent = accountState === "loading" ? AT("loading") :
@@ -709,6 +722,17 @@
     n.toggle.textContent = accountOpen ? AT("close") : AT("login") + " / " + AT("signup");
     n.toggle.hidden = true;
     n.logout.hidden = !authed; n.logout.textContent = AT("logout");
+    const [enter, hint, exit] = demoText[language];
+    const guestButton = document.getElementById("pm-guest-enter");
+    guestButton.hidden = !(guest || accountState === "offline") || adminEntry || requireAuth;
+    guestButton.disabled = actionBusy;
+    guestButton.textContent = enter;
+    if (demo) {
+      n.heading.textContent = enter;
+      n.status.textContent = hint;
+      n.logout.hidden = false;
+      n.logout.textContent = exit;
+    }
     n.save.hidden = !signed; n.save.textContent = AT("save");
     n.retry.hidden = !["loadError","offline"].includes(accountState); n.retry.textContent = AT("retry");
     n.form.hidden = !guest;
@@ -716,7 +740,7 @@
     const admin = document.getElementById("pm-admin-login-btn");
     admin.textContent = adminTitle;
     admin.disabled = actionBusy;
-    admin.hidden = accountMode === "admin";
+    admin.hidden = !adminEntry || accountMode === "admin";
     if (guest && accountMode === "admin") n.heading.textContent = adminTitle;
     for (const [button, hint, label] of [[n.signup,"newUser","signup"], [n.login,"returning","login"]]) {
       button.querySelector("small").textContent = AT(hint);
@@ -811,19 +835,30 @@
         <label class="pm-account-check" id="pm-account-copy-wrap"><input type="checkbox" id="pm-account-copy"><span id="pm-account-copy-label"></span></label>
         <p class="pm-account-note" id="pm-account-privacy"></p>
         <div class="pm-account-row"><button type="submit" id="pm-account-submit"></button><button type="button" id="pm-account-forgot"></button></div>
-        <div class="pm-account-row"><button type="button" id="pm-admin-login-btn" style="width:100%;margin-top:4px;background:rgba(20,75,60,0.85);border-style:dashed;">🛠️ כניסה כמנהלת</button></div>
-      </form><p id="pm-account-msg" role="status" class="pm-account-note"></p>`;
+        <div class="pm-account-row"><button type="button" id="pm-admin-login-btn" hidden style="width:100%;margin-top:4px;background:rgba(20,75,60,0.85);border-style:dashed;">🛠️ כניסה כמנהלת</button></div>
+      </form>
+      <button type="button" id="pm-guest-enter" hidden style="width:100%;margin-top:12px;border-color:#6be7bd"></button>
+      <p id="pm-account-msg" role="status" class="pm-account-note"></p>`;
+    panel.querySelector("form").before(panel.querySelector("#pm-guest-enter"));
     el("progress").before(panel);
     const find = suffix => panel.querySelector("#pm-account-" + suffix);
     accountNodes = Object.fromEntries(Object.entries({
       heading:"heading",status:"status",toggle:"toggle",logout:"logout",save:"save",retry:"retry",form:"form",login:"login",signup:"signup",nameWrap:"name-wrap",name:"name",nameLabel:"name-label",emailLabel:"email-label",email:"email",passLabel:"pass-label",password:"password",copyWrap:"copy-wrap",copy:"copy",copyLabel:"copy-label",submit:"submit",forgot:"forgot",privacy:"privacy",msg:"msg"
     }).map(([key,id])=>[key,find(id)]));
     const n = accountNodes;
+    panel.querySelector("#pm-guest-enter").onclick = () => {
+      if (requireAuth || adminEntry || actionBusy || accountUser || !["guest","offline"].includes(accountState)) return;
+      n.form.reset();
+      accountState = "demo"; accountMessage = ""; accountMode = "login";
+      restoreState(null);
+      renderRestored(false);
+      lockJourney(false); paintAccount();
+    };
     n.toggle.onclick = () => { accountOpen = !accountOpen; n.form.dataset.userOpened = accountOpen ? "1" : ""; accountMessage = ""; paintAccount(); if (accountOpen) n.email.focus(); else n.password.value = ""; };
     n.login.onclick = () => { n.password.value = ""; accountMode = "login"; accountMessage = ""; paintAccount(); };
     n.signup.onclick = () => { n.password.value = ""; accountMode = "signup"; accountMessage = ""; paintAccount(); };
     panel.querySelector("#pm-admin-login-btn").onclick = () => {
-      if (actionBusy || accountState !== "guest") return;
+      if (!adminEntry || actionBusy || accountState !== "guest") return;
       accountMode = "admin";
       accountMessage = "";
       paintAccount();
@@ -876,6 +911,11 @@
     n.save.onclick = async () => { syncCurrentInputs(); await flushAccount(); };
     n.retry.onclick = () => { if (accountState === "loadError" && auth?.currentUser) void loadAccount(auth.currentUser); else if (accountState==="offline") window.location.reload(); };
     n.logout.onclick = async () => {
+      if (accountState === "demo") {
+        stopListening();
+        location.replace(location.pathname + "?lang=" + language);
+        return;
+      }
       if (actionBusy || !accountUser) return;
       actionBusy = true; lockJourney(true); paintAccount();
       try {
@@ -1060,49 +1100,81 @@
       if (status) status.textContent = T("micUnsupported");
       return;
     }
-    let rec;
-    try { rec = new SR(); } catch (_) {
-      if (status) status.textContent = T("micUnsupported");
-      return;
+    const langCandidates = language === "he"
+      ? ["he-IL", "he", "en-US"]
+      : language === "en"
+        ? ["en-US", "en-GB"]
+        : ["ar-IL", "ar-SA", "ar", "en-US"];
+
+    const area = document.getElementById("pm-question-note");
+    const baseText = area ? area.value.trim() : "";
+
+    function startWithLang(idx) {
+      let rec;
+      try { rec = new SR(); } catch (_) {
+        if (status) status.textContent = T("micUnsupported");
+        return;
+      }
+      speech = rec;
+      rec.lang = langCandidates[idx] || "en-US";
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      let finalChunk = "";
+
+      rec.onresult = (event) => {
+        if (speech !== rec || accountState === "loading" || accountState === "loadError") return;
+        let interim = "";
+        let finalized = "";
+        for (let i = 0; i < event.results.length; i++) {
+          const res = event.results[i];
+          const txt = String(res?.[0]?.transcript || "").trim();
+          if (!txt) continue;
+          if (res.isFinal) finalized += (finalized ? " " : "") + txt;
+          else interim += (interim ? " " : "") + txt;
+        }
+        if (finalized) finalChunk = finalized;
+        const curArea = document.getElementById("pm-question-note");
+        if (curArea && finalChunk) {
+          curArea.value = [baseText, finalChunk].filter(Boolean).join(" ");
+          syncCurrentInputs();
+          showSaveBadge(true);
+        }
+        if (status) {
+          status.textContent = interim ? `🎙️ ${interim}` : (finalChunk ? T("micTranscriptReady") : T("micListening"));
+        }
+      };
+      rec.onerror = (event) => {
+        const err = String(event?.error || "");
+        if (err === "language-not-supported" && idx + 1 < langCandidates.length) {
+          speech = null;
+          startWithLang(idx + 1);
+          return;
+        }
+        if (status) {
+          if (err === "not-allowed" || err === "service-not-allowed") micHelp(status, "denied");
+          else if (err === "audio-capture") micHelp(status, "capture");
+          else status.textContent = T("micError");
+        }
+        stopListening();
+      };
+      rec.onend = () => { if (speech === rec) stopListening(); };
+      try {
+        rec.start();
+        listening = true;
+        const btn = document.getElementById("pm-voice-btn");
+        if (btn) {
+          btn.setAttribute("aria-pressed", "true");
+          btn.textContent = T("micListening");
+        }
+        if (status) status.textContent = T("micListening");
+      } catch (_) {
+        micHelp(status, "error");
+        stopListening();
+      }
     }
-    speech = rec;
-    rec.lang = language === "he" ? "he-IL" : language === "en" ? "en-US" : "ar-SA";
-    rec.continuous = false;
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
-    rec.onresult = (event) => {
-      if (speech !== rec || accountState === "loading" || accountState === "loadError") return;
-      const text = String(event.results?.[0]?.[0]?.transcript || "").trim();
-      const area = document.getElementById("pm-question-note");
-      if (area && text) {
-        area.value = [area.value.trim(), text].filter(Boolean).join(" ");
-        syncCurrentInputs();
-        showSaveBadge(true);
-        if (status) status.textContent = T("micTranscriptReady");
-      }
-    };
-    rec.onerror = (event) => {
-      if (status) {
-        const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
-        if (denied || event.error === "audio-capture") micHelp(status, denied ? "denied" : "capture");
-        else status.textContent = T("micError");
-      }
-      stopListening();
-    };
-    rec.onend = () => { if (speech === rec) stopListening(); };
-    try {
-      rec.start();
-      listening = true;
-      const btn = document.getElementById("pm-voice-btn");
-      if (btn) {
-        btn.setAttribute("aria-pressed", "true");
-        btn.textContent = T("micListening");
-      }
-      if (status) status.textContent = "";
-    } catch (err) {
-      micHelp(status, ["NotAllowedError","SecurityError"].includes(err.name) ? "denied" : "error");
-      stopListening();
-    }
+
+    startWithLang(0);
   }
 
   function buildExtraInputsForQuestion(extraRoot, qKey) {
@@ -1613,6 +1685,404 @@
       weights: { society: 4, people: 3, research: 3, empathy: 3, reading: 3, meaning: 3 },
       keywords: ["קרימינולוגיה", "פלילי", "שיקום", "אכיפה", "علم الجريمة", "جنائي", "criminology", "forensic"],
       workFriendly: true
+    },
+    food_eng: {
+      weights: { science: 4, bio: 4, tech: 3, hands: 3, lab_env: 4, projects: 3, detail: 3, meaning: 2 },
+      keywords: ["מזון", "פודטק", "ביוטכנולוגיה", "כימיה", "תזונה", "غذاء", "أغذية", "فودتيك", "تصنيع غذائي", "food", "foodtech", "nutrition"],
+      mathImportant: true,
+      fourYearClinical: true
+    },
+    biomed_eng: {
+      weights: { tech: 4, science: 4, bio: 4, math: 3, logic: 3, projects: 4, hitech: 3, lab_env: 3, meaning: 4, salary: 3 },
+      keywords: ["ביו-רפואית", "ביורפואית", "מכשור רפואי", "מדטק", "طبية حيوية", "أجهزة طبية", "biomedical", "medtech", "medical device"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    materials_eng: {
+      weights: { science: 4, tech: 4, math: 3, formulas: 4, hands: 3, lab_env: 4, projects: 3, hitech: 3, detail: 3, salary: 3 },
+      keywords: ["חומרים", "ננו", "פולימרים", "שבבים", "כימיה", "مواد", "نانو", "بوليمرات", "رقائق", "materials", "nanotech", "polymers"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    env_water_eng: {
+      weights: { science: 4, tech: 3, math: 3, hands: 3, projects: 4, meaning: 4, society: 2, lab_env: 3 },
+      keywords: ["סביבה", "מים", "התפלה", "אקלים", "קיימות", "بيئة", "مياه", "تحلية", "مناخ", "استدامة", "environmental", "water", "climate", "sustainability"],
+      mathImportant: true,
+      fourYearClinical: true
+    },
+    geomatics: {
+      weights: { tech: 4, math: 3, logic: 3, cs_subj: 2, projects: 4, hitech: 3, detail: 3, visual: 2 },
+      keywords: ["מיפוי", "גיאו", "gis", "לוויין", "רחפנים", "מדידה", "مساحة", "جيوماتيكا", "خرائط", "أقمار", "geomatics", "mapping", "spatial", "drone"],
+      mathImportant: true,
+      fourYearClinical: true
+    },
+    agritech: {
+      weights: { science: 4, bio: 4, hands: 4, tech: 2, meaning: 4, lab_env: 3, projects: 3 },
+      keywords: ["חקלאות", "אגרוטק", "צמח", "קרקע", "גידול", "زراعة", "أغروتيك", "نبات", "تربة", "ري", "agriculture", "agritech", "agronomy", "plant"],
+      gradForResearch: true
+    },
+    marine_sci: {
+      weights: { science: 4, bio: 4, hands: 4, research: 3, lab_env: 3, meaning: 3 },
+      keywords: ["ים", "ימית", "אוקיינוס", "דגים", "אלמוגים", "بحار", "بحرية", "محيط", "استزراع", "marine", "ocean", "aquaculture"],
+      gradForResearch: true
+    },
+    ot_therapy: {
+      weights: { people: 4, science: 3, bio: 3, empathy: 4, hands: 4, clinical: 4, clinic: 4, school_env: 3, meaning: 4 },
+      keywords: ["ריפוי בעיסוק", "שיקום", "התפתחות הילד", "טיפול", "علاج وظيفي", "تأهيل", "تطور الطفل", "occupational therapy", "rehab"],
+      fourYearClinical: true
+    },
+    optometry: {
+      weights: { science: 4, bio: 3, people: 3, hands: 3, detail: 4, clinical: 4, clinic: 4, formulas: 2 },
+      keywords: ["אופטומטריה", "ראייה", "עיניים", "משקפיים", "עדשות", "بصريات", "أوبتومتريا", "عيون", "نظر", "optometry", "vision", "eye"],
+      fourYearClinical: true
+    },
+    actuarial: {
+      weights: { numbers: 4, math: 4, econ: 4, formulas: 4, logic: 4, detail: 4, corp_env: 4, salary: 4 },
+      keywords: ["אקטואריה", "ביטוח", "סיכונים", "הסתברות", "פנסיה", "إكتواري", "تأمين", "مخاطر", "احتمالات", "actuarial", "actuary", "risk", "insurance"],
+      mathImportant: true
+    },
+    ind_design: {
+      weights: { creative: 4, art: 4, visual: 4, hands: 4, studio: 4, studio_env: 4, projects: 4, tech: 2 },
+      keywords: ["עיצוב תעשייתי", "עיצוב מוצר", "אבטיפוס", "תלת מימד", "تصميم صناعي", "تصميم منتجات", "industrial design", "product design", "cad"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    nlp_ling: {
+      weights: { lang: 4, tech: 4, cs_subj: 4, logic: 4, research: 3, hitech: 4, reading: 3, salary: 3 },
+      keywords: ["בלשנות", "nlp", "שפה", "מודלי שפה", "ai", "لسانيات", "معالجة لغة", "ذكاء اصطناعي", "linguistics", "language tech", "llm"],
+      mathImportant: true,
+      centerJobBias: true
+    },
+    aerospace_eng: {
+      weights: { tech: 4, math: 4, logic: 4, formulas: 4, projects: 4, hitech: 3, salary: 4, detail: 3 },
+      keywords: ["אווירונאוטיקה", "חלל", "תעופה", "לוויין", "כטבם", "طيران", "فضاء", "صاروخ", "قمر صناعي", "aerospace", "aviation", "space", "uav"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    chem_eng: {
+      weights: { science: 4, tech: 4, math: 4, formulas: 4, hands: 3, lab_env: 4, projects: 3, salary: 3 },
+      keywords: ["הנדסה כימית", "כימיה", "ריאקטור", "תהליכים", "פארמה", "هندسة كيميائية", "كيمياء", "تفاعلات", "مصانع", "chemical engineering", "chemistry", "process"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    bioinformatics: {
+      weights: { tech: 4, cs_subj: 4, science: 4, bio: 4, math: 3, logic: 4, research: 3, hitech: 4, salary: 4 },
+      keywords: ["ביואינפורמטיקה", "גנום", "dna", "ביולוגיה חישובית", "معلوماتية حيوية", "جينوم", "بيولوجيا حاسوبية", "bioinformatics", "genomics", "computational biology"],
+      mathImportant: true
+    },
+    neuroscience: {
+      weights: { science: 4, bio: 4, research: 4, depth: 4, logic: 3, lab_env: 3, meaning: 3 },
+      keywords: ["מדעי המוח", "נוירו", "קוגניציה", "מוח", "علم الأعصاب", "دماغ", "أعصاب", "neuroscience", "brain", "neurotech"],
+      gradForResearch: true
+    },
+    mechatronics: {
+      weights: { tech: 4, math: 4, logic: 4, hands: 4, projects: 4, hitech: 3, lab_env: 3, salary: 3 },
+      keywords: ["רובוטיקה", "מכונות", "מכטרוניקה", "אוטומציה", "רכב", "روبوتات", "ميكاترونيكس", "ميكانيكا", "أتمتة", "robotics", "mechatronics", "mechanical"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    nutrition_sci: {
+      weights: { science: 4, bio: 4, people: 4, empathy: 3, clinic: 4, clinical: 4, meaning: 4 },
+      keywords: ["תזונה", "דיאטן", "אוכל", "בריאות", "تغذية", "أخصائي تغذية", "حمية", "صحة", "nutrition", "dietitian", "dietetics"],
+      fourYearClinical: true
+    },
+    medical_lab: {
+      weights: { science: 4, bio: 4, detail: 4, lab_env: 4, clinical: 3, clinic: 3, meaning: 3 },
+      keywords: ["מעבדה רפואית", "המטולוגיה", "pcr", "אבחון", "בדיקות דם", "مختبر طبي", "فحوصات", "دم", "تشخيص", "medical lab", "diagnostics", "hematology"]
+    },
+    emergency_med: {
+      weights: { science: 3, bio: 3, people: 4, hands: 4, clinical: 4, clinic: 4, meaning: 4, lead: 3 },
+      keywords: ["רפואת חירום", "פראמדיק", "מדא", "טראומה", "מיון", "طب طوارئ", "باراميديك", "إسعاف", "طوارئ", "paramedic", "emergency", "ems"],
+      shiftWork: true
+    },
+    logistics_supply: {
+      weights: { business: 4, numbers: 3, projects: 4, corp_env: 4, lead: 3, econ: 3, detail: 3 },
+      keywords: ["לוגיסטיקה", "שרשרת אספקה", "רכש", "שילוח", "מלאי", "لوجستيات", "سلاسل إمداد", "مشتريات", "شحن", "logistics", "supply chain", "procurement"],
+      workFriendly: true
+    },
+    health_mgmt: {
+      weights: { business: 3, people: 3, society: 3, econ: 3, corp_env: 3, clinic: 3, lead: 3, meaning: 3 },
+      keywords: ["מערכות בריאות", "בריאות הציבור", "ניהול מרפאות", "בית חולים", "أنظمة صحية", "صحة عامة", "إدارة مستشفيات", "health management", "public health", "hospital admin"],
+      workFriendly: true
+    },
+    urban_planning: {
+      weights: { society: 4, visual: 3, projects: 4, research: 3, meaning: 3, detail: 2, reading: 2 },
+      keywords: ["תכנון ערים", "גיאוגרפיה", "תחבורה", "קיימות", "עירוני", "تخطيط حضري", "جغرافيا", "مدن", "مواصلات", "urban planning", "geography", "city"],
+      workFriendly: true
+    },
+    physics: {
+      weights: { science: 4, math: 4, logic: 4, formulas: 4, research: 4, depth: 4, hitech: 3, lab_env: 3, salary: 3 },
+      keywords: ["פיזיקה", "קוונטים", "אופטיקה", "לייזר", "שבבים", "فيزياء", "كم", "بصريات", "ليزر", "physics", "quantum", "optics", "laser"],
+      mathImportant: true,
+      gradForResearch: true
+    },
+    chemistry: {
+      weights: { science: 4, formulas: 4, hands: 3, lab_env: 4, research: 4, detail: 3, depth: 3 },
+      keywords: ["כימיה", "מעבדה", "מולקולות", "פארמה", "תרופות", "كيمياء", "مختبر", "تفاعلات", "أدوية", "chemistry", "organic", "analytical"],
+      gradForResearch: true
+    },
+    mathematics: {
+      weights: { math: 4, logic: 4, formulas: 4, depth: 4, numbers: 4, research: 3, hitech: 3, salary: 3 },
+      keywords: ["מתמטיקה", "אלגברה", "אנליזה", "הצפנה", "משוואות", "رياضيات", "جبر", "تشفير", "معادلات", "mathematics", "math", "algebra", "cryptography"],
+      mathImportant: true
+    },
+    statistics: {
+      weights: { numbers: 4, math: 4, logic: 4, formulas: 3, cs_subj: 2, hitech: 3, corp_env: 3, salary: 3 },
+      keywords: ["סטטיסטיקה", "הסתברות", "חקר ביצועים", "דאטה", "סקרים", "إحصاء", "احتمالات", "بحوث عمليات", "بيانات", "statistics", "probability", "operations research"],
+      mathImportant: true
+    },
+    cyber_eng: {
+      weights: { tech: 4, cs_subj: 4, logic: 4, math: 3, hitech: 4, projects: 4, salary: 4, detail: 3 },
+      keywords: ["סייבר", "אבטחת מידע", "האקינג", "רשתות", "הצפנה", "سايبر", "أمن معلومات", "شبكات", "حماية", "cyber", "security", "infosec"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    geo_earth: {
+      weights: { science: 4, hands: 4, research: 3, meaning: 3, lab_env: 3, projects: 3 },
+      keywords: ["גיאולוגיה", "כדור הארץ", "אקלים", "מטאורולוגיה", "סלעים", "جيولوجيا", "علوم الأرض", "مناخ", "طقس", "geology", "earth science", "climate"],
+      gradForResearch: true
+    },
+    dental: {
+      weights: { science: 4, bio: 4, hands: 4, detail: 4, clinical: 4, clinic: 4, people: 3, meaning: 3, salary: 4 },
+      keywords: ["רפואת שיניים", "שיניים", "פה ולסת", "אורתודונטיה", "طب أسنان", "أسنان", "لثة", "تقويم", "dentistry", "dental", "dmd"],
+      longPathForClinical: true,
+      workHeavy: true
+    },
+    med_imaging: {
+      weights: { science: 3, tech: 3, hands: 4, detail: 4, clinical: 4, clinic: 4, people: 3, meaning: 3 },
+      keywords: ["דימות", "רנטגן", "mri", "ct", "אולטרסאונד", "تصوير طبي", "أشعة", "رنين", "radiography", "imaging", "xray"],
+      shiftWork: true
+    },
+    animal_sci: {
+      weights: { science: 4, bio: 4, hands: 4, empathy: 3, lab_env: 3, meaning: 4 },
+      keywords: ["בעלי חיים", "וטרינריה", "חיות", "חקלאות", "علوم الحيوان", "بيطرة", "حيوانات", "animal science", "veterinary", "pre-vet"],
+      gradForResearch: true
+    },
+    interior_design: {
+      weights: { creative: 4, art: 4, visual: 4, studio: 4, studio_env: 4, projects: 4, people: 2 },
+      keywords: ["עיצוב פנים", "חללים", "אדריכלות פנים", "ריהוט", "تصميم داخلي", "ديكور", "مساحات", "interior design", "spaces"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    fashion_design: {
+      weights: { creative: 4, art: 4, visual: 4, hands: 4, studio: 4, studio_env: 4, projects: 3 },
+      keywords: ["אופנה", "טקסטיל", "תפירה", "בגדים", "סטיילינג", "أزياء", "موضة", "نسيج", "خياطة", "fashion", "textile", "apparel"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    film_tv: {
+      weights: { creative: 4, art: 4, visual: 4, lang: 3, projects: 4, studio: 3, studio_env: 3, people: 3 },
+      keywords: ["קולנוע", "טלוויזיה", "בימוי", "תסריט", "עריכת וידאו", "سينما", "تلفزيون", "إخراج", "مونتاج", "film", "cinema", "tv", "production"],
+      portfolioRequired: true
+    },
+    music_academy: {
+      weights: { creative: 4, art: 4, hands: 4, studio: 4, studio_env: 4, depth: 3, meaning: 3 },
+      keywords: ["מוזיקה", "נגינה", "הלחנה", "זמרה", "הפקה מוזיקלית", "موسيقى", "عزف", "تلحين", "غناء", "music", "composition", "performance"],
+      portfolioRequired: true
+    },
+    special_ed: {
+      weights: { education: 4, people: 4, empathy: 4, society: 3, school_env: 4, meaning: 4, lang: 2 },
+      keywords: ["חינוך מיוחד", "לקויות למידה", "אוטיזם", "שילוב", "تربية خاصة", "صعوبات تعلم", "توحد", "دمج", "special education", "learning disabilities"],
+      teachingCertNeeded: true,
+      fourYearClinical: true
+    },
+    sports_sci: {
+      weights: { education: 3, hands: 4, bio: 3, people: 3, school_env: 3, meaning: 3, lead: 2 },
+      keywords: ["חינוך גופני", "ספורט", "אימון", "וינגייט", "כושר", "تربية بدنية", "رياضة", "تدريب", "لياقة", "sports", "physical education", "fitness"],
+      teachingCertNeeded: true,
+      fourYearClinical: true
+    },
+    translation_lang: {
+      weights: { lang: 4, reading: 4, creative: 2, detail: 3, flexibility: 3, society: 2 },
+      keywords: ["תרגום", "שפות", "ספרות", "עריכה לשונית", "ترجمة", "لغات", "أدب", "تدقيق لغوي", "translation", "literature", "languages"],
+      workFriendly: true
+    },
+    history_arch: {
+      weights: { reading: 4, research: 4, society: 3, lang: 3, depth: 4, meaning: 2 },
+      keywords: ["היסטוריה", "ארכיאולוגיה", "עתיקות", "מוזיאון", "تاريخ", "آثار", "حفريات", "متاحف", "history", "archaeology", "museums"],
+      workFriendly: true
+    },
+    ppe_phil: {
+      weights: { reading: 4, society: 4, econ: 4, research: 4, logic: 3, lead: 4, lang: 3, meaning: 3 },
+      keywords: ["פכמ", "פילוסופיה", "כלכלה", "מדע המדינה", "מדיניות", "فلسفة", "اقتصاد", "سياسة", "ppe", "philosophy", "policy"],
+      workFriendly: true
+    },
+    tourism_hosp: {
+      weights: { business: 4, people: 4, lang: 3, lead: 3, corp_env: 3, flexibility: 3 },
+      keywords: ["תיירות", "מלונאות", "תעופה", "אירועים", "سياحة", "فندقة", "طيران", "فعاليات", "tourism", "hospitality", "hotel"],
+      workFriendly: true
+    },
+    behavioral_sci: {
+      weights: { people: 4, society: 4, empathy: 3, research: 3, business: 2, corp_env: 2, meaning: 3 },
+      keywords: ["מדעי ההתנהגות", "משאבי אנוש", "סוציולוגיה", "פסיכולוגיה", "علوم سلوكية", "موارد بشرية", "علم اجتماع", "behavioral", "hr"],
+      workFriendly: true
+    },
+    hr_mgmt: {
+      weights: { people: 4, business: 4, corp_env: 4, lead: 3, empathy: 3, society: 2, growth: 3 },
+      keywords: ["משאבי אנוש", "גיוס", "hr", "ניהול עובדים", "פיתוח ארגוני", "موارد بشرية", "توظيف", "تطوير تنظيمي", "human resources", "talent", "recruiting"],
+      workFriendly: true
+    },
+    human_services: {
+      weights: { people: 4, empathy: 4, society: 4, business: 2, corp_env: 2, meaning: 4 },
+      keywords: ["שירותי אנוש", "שירות", "רווחה", "משאבי אנוש", "קהל", "خدمات إنسانية", "خدمة", "موارد بشرية", "human services", "client care"],
+      workFriendly: true
+    },
+    labor_studies: {
+      weights: { society: 4, business: 3, econ: 3, research: 3, corp_env: 3, people: 3, reading: 3 },
+      keywords: ["לימודי עבודה", "יחסי עבודה", "שוק העבודה", "משאבי אנוש", "ועדים", "دراسات العمل", "علاقات عمل", "موارد بشرية", "labor studies", "industrial relations"],
+      workFriendly: true
+    },
+    public_admin: {
+      weights: { society: 4, business: 3, lead: 3, econ: 3, corp_env: 3, meaning: 3, reading: 3 },
+      keywords: ["מינהל ציבורי", "מדיניות ציבורית", "עירייה", "ממשל", "ניהול", "إدارة عامة", "سياسات عامة", "بلديات", "public administration", "policy"],
+      workFriendly: true
+    },
+    edu_counseling: {
+      weights: { education: 4, people: 4, empathy: 4, society: 3, school_env: 4, meaning: 4, lang: 2 },
+      keywords: ["ייעוץ חינוכי", "התפתחות האדם", "הנחיה", "ליווי", "توجيه تربوي", "استشارة تربوية", "تنمية الإنسان", "educational counseling", "career guidance"],
+      longPathForClinical: true,
+      workFriendly: true
+    },
+    early_childhood: {
+      weights: { education: 4, people: 4, empathy: 4, hands: 3, school_env: 4, meaning: 4 },
+      keywords: ["גיל רך", "גן ילדים", "גננת", "ילדים", "طفولة مبكرة", "روضة", "أطفال", "early childhood", "kindergarten", "preschool"],
+      teachingCertNeeded: true,
+      fourYearClinical: true
+    },
+    landscape_arch: {
+      weights: { creative: 4, visual: 4, studio: 4, studio_env: 3, projects: 4, hands: 3, meaning: 3 },
+      keywords: ["אדריכלות נוף", "גנים", "פארקים", "צמחייה", "סביבה", "مناظر طبيعية", "حدائق", "تنسيق", "landscape architecture", "parks"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    journalism_comm: {
+      weights: { lang: 4, reading: 4, creative: 3, people: 3, society: 4, projects: 3 },
+      keywords: ["תקשורת", "עיתונאות", "דוברות", "יחסי ציבור", "חדשות", "إعلام", "صحافة", "علاقات عامة", "أخبار", "journalism", "media", "pr"],
+      workFriendly: true
+    },
+    tech_mgmt: {
+      weights: { tech: 4, business: 4, numbers: 3, projects: 4, hitech: 4, corp_env: 4, lead: 3, salary: 3 },
+      keywords: ["ניהול טכנולוגיה", "ניהול מוצר", "הייטק", "יזמות", "טכנולוגי", "إدارة التكنولوجيا", "إدارة منتج", "ابتكار", "technology management", "product manager"],
+      workFriendly: true
+    },
+    animation_games: {
+      weights: { creative: 4, art: 4, visual: 4, tech: 3, studio: 4, studio_env: 4, projects: 4 },
+      keywords: ["אנימציה", "משחקים", "תלת מימד", "גיימינג", "ציור", "رسوم متحركة", "ألعاب", "تصميم ألعاب", "animation", "game design", "3d"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    photography_media: {
+      weights: { creative: 4, art: 4, visual: 4, hands: 3, studio: 4, studio_env: 4, projects: 3 },
+      keywords: ["צילום", "מצלמה", "תיעוד", "סטודיו", "אמנות חזותית", "تصوير", "فوتوغرافي", "كاميرا", "photography", "visual media"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    fine_arts: {
+      weights: { creative: 4, art: 4, visual: 4, hands: 4, studio: 4, studio_env: 4, depth: 3, meaning: 3 },
+      keywords: ["אמנות", "ציור", "פיסול", "גלריה", "מוזיאון", "فنون", "رسم", "نحت", "معارض", "fine arts", "painting", "sculpture"],
+      portfolioRequired: true,
+      fourYearStudio: true
+    },
+    theater_acting: {
+      weights: { creative: 4, art: 4, people: 3, lang: 3, studio: 4, studio_env: 3, empathy: 3 },
+      keywords: ["תיאטרון", "משחק", "במה", "דרמה", "בימוי", "مسرح", "تمثيل", "دراما", "إخراج", "theater", "acting", "drama"],
+      portfolioRequired: true
+    },
+    middle_east_studies: {
+      weights: { reading: 4, society: 4, research: 4, lang: 4, depth: 3, meaning: 2 },
+      keywords: ["מזרח תיכון", "אסלאם", "ערבית", "היסטוריה", "מדיניות", "شرق أوسط", "إسلام", "تاريخ", "middle east", "islamic studies"],
+      workFriendly: true
+    },
+    youth_informal_ed: {
+      weights: { education: 4, people: 4, empathy: 4, society: 4, lead: 3, meaning: 4 },
+      keywords: ["חינוך בלתי פורמלי", "נוער", "קידום נוער", "מתנס", "קהילה", "شبيبة", "تربية لامنهجية", "مجتمع", "informal education", "youth work"],
+      workFriendly: true
+    },
+    data_analytics: {
+      weights: { numbers: 4, tech: 3, business: 4, logic: 3, cs_subj: 2, corp_env: 4, hitech: 4, detail: 3, salary: 3 },
+      keywords: ["דאטה אנליסט", "אנליטיקת נתונים", "data analysis", "data analyst", "bi", "sql", "tableau", "power bi", "تحليل البيانات", "محلل بيانات", "ذكاء أعمال"],
+      workFriendly: true
+    },
+    comp_eng: {
+      weights: { tech: 4, cs_subj: 4, math: 4, logic: 4, formulas: 3, hands: 3, projects: 4, hitech: 4, salary: 4 },
+      keywords: ["הנדסת מחשבים", "שבבים", "חומרה", "מעבדים", "תוכנה", "هندسة الحاسوب", "رقائق", "معالجات", "computer engineering", "hardware", "vlsi"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    biochem_eng: {
+      weights: { science: 4, bio: 4, tech: 4, math: 3, formulas: 3, lab_env: 4, projects: 3, salary: 3 },
+      keywords: ["הנדסה ביוכימית", "ביוכימיה", "פארמה", "תסיסה", "بיוטק", "هندسة بيوكيميائية", "كيمياء حيوية", "أدوية", "biochemical engineering", "bioprocess"],
+      mathImportant: true,
+      workHeavy: true,
+      fourYearClinical: true
+    },
+    med_sciences: {
+      weights: { science: 4, bio: 4, research: 4, depth: 4, lab_env: 4, clinical: 2, meaning: 3 },
+      keywords: ["מדעי הרפואה", "רפואה", "מחקר רפואי", "אנטומיה", "גנטיקה", "علوم طبية", "أبحاث طبية", "تشريح", "medical sciences", "pre-med", "biomedical research"],
+      gradForResearch: true
+    },
+    sci_tech_ed: {
+      weights: { education: 4, science: 4, tech: 3, math: 3, people: 3, school_env: 4, meaning: 4 },
+      keywords: ["חינוך למדע וטכנולוגיה", "הוראת מדעים", "מורה למתמטיקה", "edtech", "تربية للعلوم", "تدريس علوم", "تكنولوجيا تعليمية", "science education", "stem teaching"],
+      teachingCertNeeded: true,
+      fourYearClinical: true
+    },
+    sustainability: {
+      weights: { society: 4, science: 3, econ: 3, projects: 4, meaning: 4, corp_env: 3, lead: 2 },
+      keywords: ["קיימות", "סביבה", "אקלים", "esg", "אנרגיה ירוקה", "استدامة", "مناخ", "بيئة", "طاقة خضراء", "sustainability", "climate", "esg"],
+      workFriendly: true
+    },
+    entrepreneurship: {
+      weights: { business: 4, lead: 4, creative: 3, growth: 4, projects: 4, corp_env: 3, hitech: 3, salary: 3 },
+      keywords: ["יזמות", "סטארטאפ", "חדשנות", "הקמת עסק", "ריادة أعمال", "ابتكار", "شركات ناشئة", "entrepreneurship", "startup", "venture"],
+      workFriendly: true
+    },
+    med_chemistry: {
+      weights: { science: 4, bio: 3, formulas: 4, detail: 4, lab_env: 4, research: 4, depth: 3 },
+      keywords: ["כימיה תרופתית", "תרופות", "פארמה", "מולקולות", "מעבדה", "كيمياء دوائية", "أدوية", "جزيئات", "medicinal chemistry", "pharma", "drug discovery"],
+      gradForResearch: true
+    },
+    info_science: {
+      weights: { tech: 4, cs_subj: 3, logic: 3, projects: 4, hitech: 4, detail: 3, corp_env: 3 },
+      keywords: ["מדעי המידע", "web", "ai", "אחזור מידע", "ניהול ידע", "علم المعلومات", "ذكاء اصطناعي", "ويب", "information science", "web tech"],
+      workFriendly: true
+    },
+    cognitive_sci: {
+      weights: { science: 3, research: 4, logic: 4, depth: 4, people: 3, tech: 3, reading: 3 },
+      keywords: ["קוגניציה", "מדעי המוח", "בינה מלאכותית", "חשיבה", "שפה", "إدراك", "علوم إدراكية", "دماغ", "cognitive science", "cognition", "ux research"],
+      gradForResearch: true
+    },
+    east_asian: {
+      weights: { lang: 4, society: 4, reading: 3, business: 2, flexibility: 3, research: 3 },
+      keywords: ["מזרח אסיה", "סין", "יפן", "קוריאה", "סינית", "יפנית", "شرق آسيا", "الصين", "اليابان", "كوريا", "east asia", "china", "japan"],
+      workFriendly: true
+    },
+    philosophy: {
+      weights: { reading: 4, logic: 4, research: 4, depth: 4, society: 3, lang: 3, meaning: 3 },
+      keywords: ["פילוסופיה", "אתיקה", "לוגיקה", "מוסר", "מחשבה", "فلسفة", "أخلاقيات", "منطق", "philosophy", "ethics", "logic"],
+      workFriendly: true
+    },
+    sociology: {
+      weights: { society: 4, people: 4, reading: 4, research: 4, empathy: 3, meaning: 3 },
+      keywords: ["סוציולוגיה", "אנתרופולוגיה", "חברה", "קהילה", "תרבות", "علم اجتماع", "أنثروبولوجيا", "مجتمع", "sociology", "anthropology", "social research"],
+      workFriendly: true
+    },
+    multidisciplinary_ba: {
+      weights: { society: 3, business: 3, people: 3, flexibility: 4, reading: 3, projects: 2 },
+      keywords: ["רב תחומי", "רב-תחומי", "כללי", "שילוב", "متعدد التخصصات", "مسار مرن", "multidisciplinary", "liberal arts", "general ba"],
+      workFriendly: true
+    },
+    art_history: {
+      weights: { art: 4, creative: 3, reading: 4, visual: 4, research: 3, depth: 3 },
+      keywords: ["תולדות האמנות", "מוזיאון", "אוצרות", "גלריה", "تاريخ الفن", "متاحف", "معارض", "art history", "curation", "museum"],
+      workFriendly: true
     }
   };
 
@@ -1624,6 +2094,30 @@
     return token;
   }
 
+  const NEGATION_RE = /(?:^|[\s,.;:!?()'"״׳\-])(לא|בלי|ללא|שונא|שונאת|מתעב|מתעבת|פחות|אל|נמנע|נמנעת|لا|مش|مو|ما|بدون|غير|أكره|اكره|تجنب|not|no|don't|dont|never|hate|avoid|without|dislike)\s+(?:\S+\s+){0,2}$/i;
+
+  function matchKeywordsWithNegation(text, keywords) {
+    if (!text || !Array.isArray(keywords)) return { positive: false, negated: false };
+    let positive = false;
+    let negated = false;
+    for (const rawKw of keywords) {
+      const kw = String(rawKw || "").toLowerCase();
+      if (!kw) continue;
+      let idx = text.indexOf(kw);
+      while (idx !== -1) {
+        const prefix = text.slice(Math.max(0, idx - 32), idx);
+        if (NEGATION_RE.test(prefix)) {
+          negated = true;
+        } else {
+          positive = true;
+        }
+        idx = text.indexOf(kw, idx + kw.length);
+      }
+    }
+    return { positive, negated };
+  }
+
+  const reachable = new Set(Q.flatMap(q => q.o.map(([key]) => key)));
   function analyzeMajor(m) {
     const prof = MAJOR_PROFILES[m.id];
     const picks = allPicks();
@@ -1639,7 +2133,9 @@
         matchedTokens.push(tk);
       }
     }
-    if (prof.keywords.some(kw => text.includes(kw))) {
+    matchedTokens.sort((a,b) => prof.weights[b] - prof.weights[a]);
+    const kwMatch = matchKeywordsWithNegation(text, prof.keywords);
+    if (kwMatch.positive) {
       score += 4;
       keywordMatched = true;
     }
@@ -1649,6 +2145,14 @@
     const locPicks = choicesAt(8);
     const challenges = [];
     const checks = [];
+
+    if (kwMatch.negated && !kwMatch.positive) {
+      challenges.push({
+        he: `בהערות שלך ציינת הסתייגות מתחומי ${m.name.he}.`,
+        ar: `في ملاحظاتك أشرتَ إلى عدم تفضيل مجال ${m.name.ar}.`,
+        en: `Your written notes indicated a preference against ${m.name.en}.`
+      });
+    }
 
     // Duration impact
     if (dur === "short3") {
@@ -1804,10 +2308,21 @@
       };
     }
 
-    const totalSignals = picks.length + (Object.values(notesByKey).some(v => v.trim()) ? 1 : 0);
+    // Weighted overlap: compare each field to its own reachable profile.
+    // Extra choices lower specificity. Constraints only adjust this evidence.
+
+    const possible = Object.entries(prof.weights).reduce((sum,[key,w]) => sum + (reachable.has(key) ? w : 0), 0);
+    const common = new Set(matchedTokens);
+    const earned = [...common].reduce((sum,key) => sum + prof.weights[key], 0);
+    const extra = Q.slice(0,6).reduce((sum,q,i) => sum + choicesAt(i).filter(key => !common.has(key)).length, 0);
+    const overlap = earned / Math.max(1, possible + extra * 2);
+    const adjustment = score - earned - (keywordMatched ? 4 : 0);
+    const evidence = earned > 0 || keywordMatched;
+    const rankValue = evidence ? overlap + (keywordMatched ? 0.12 : kwMatch.negated ? -0.12 : 0) + adjustment * 0.025 : 0;
+    const totalSignals = Q.slice(0,6).filter((q,i) => choicesAt(i).length || notesByKey[q.k]?.trim()).length;
     return {
       ...m,
-      score,
+      score, rankValue,
       totalSignals,
       matchedTokens: [...new Set(matchedTokens)],
       keywordMatched,
@@ -1818,7 +2333,7 @@
   }
 
   function smartRank() {
-    return majors.map(analyzeMajor).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    return majors.map(analyzeMajor).sort((a, b) => b.rankValue - a.rankValue || b.matchedTokens.length - a.matchedTokens.length || a.id.localeCompare(b.id));
   }
 
   window.pmSimulationInterest = id => {
@@ -1841,16 +2356,9 @@
 
   function buildRecs() {
     const list = smartRank();
-    const enoughData = list[0].totalSignals >= 2;
-    const topScore = Math.max(1, list[0].score || 1);
-    const secondScore = list[1]?.score ?? 0;
-    const qualifiedCount = enoughData
-      ? list.filter(m => m.score >= 3).length
-      : 0;
-    // Show genuinely strong/good matches (score >= 3), bounded to [2, 6]
-    const dynamicTopLimit = enoughData
-      ? Math.min(6, Math.max(2, qualifiedCount))
-      : 6;
+    const enoughData = list[0].totalSignals >= 2 && list.some(m => m.rankValue > 0);
+    const qualifiedCount = list.filter(m => m.rankValue > 0).length;
+    const dynamicTopLimit = enoughData ? Math.min(6, Math.max(2, qualifiedCount)) : list.length;
     window.__pmTopMatchCount = dynamicTopLimit;
 
     el("reasons").textContent = enoughData ? T("recBannerEnough") : T("recBannerLow");
@@ -1860,7 +2368,6 @@
       if (!enoughData) notice.textContent = T("recBannerLow");
     }
 
-    const fitLabel = language === "he" ? "מדד התאמה משוער" : language === "en" ? "Indicative fit" : "مؤشر توافق إرشادي";
     const root = el("majorCards");
     root.replaceChildren();
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1871,42 +2378,19 @@
       b.type = "button";
       b.className = "major" + (isSel ? " selected" : "");
       b.dataset.rank = String(i);
-      b.dataset.score = String(m.score);
+      b.dataset.score = String(m.rankValue);
       b.dataset.majorId = m.id;
       b.dataset.selected = isSel ? "1" : "0";
-      b.dataset.fitQualified = (enoughData && m.score >= 3) ? "1" : "0";
-
-      let badgeCls = "explore", badgeText = T("fitExplore");
-      if (!enoughData) {
-        badgeCls = "explore";
-        badgeText = T("fitInsufficient");
-      } else if (m.score >= 5 && (i < 2 || m.score >= secondScore)) {
-        badgeCls = "strong";
-        badgeText = T("fitStrong");
-      } else if (m.score >= 3) {
-        badgeCls = "good";
-        badgeText = T("fitGood");
-      }
-
-      const showMeter = enoughData && m.score > 0;
-      const meterPct = showMeter
-        ? Math.round(Math.max(15, Math.min(96, (m.score / topScore) * 95)))
-        : 0;
-      const meterHtml = showMeter
-        ? `<div class="pm-rec-meter">
-            <div class="pm-rec-meter-head"><span>${esc(fitLabel)}</span><b>${meterPct}%</b></div>
-            <div class="pm-rec-meter-track"><div class="pm-rec-meter-fill" style="width:${meterPct}%"></div></div>
-          </div>`
-        : "";
-
+      b.dataset.fitQualified = (enoughData && m.rankValue > 0) ? "1" : "0";
+      const badgeText = enoughData && m.rankValue > 0 ? ({he:"בחירות משותפות", ar:"اختيارات متوافقة", en:"Matching choices"})[language] + " · " + m.matchedTokens.length : T("fitExplore");
+      const badgeCls = "explore";
       const influences = smartReason(m);
       b.innerHTML = `
         <div class="pm-rec-top">
           <span class="pm-rec-badge ${badgeCls}">${esc(badgeText)}</span>
-          <span class="pm-rec-rank">#${i + 1}</span>
+          ${enoughData && m.rankValue > 0 ? `<span class="pm-rec-rank">#${i + 1}</span>` : ""}
         </div>
         <h3>${m.icon} ${esc(t(m.name))}</h3>
-        ${meterHtml}
         <div class="pm-rec-block">
           <strong>${esc(T("whyLabel"))}</strong> ${esc(t(m.study))}
           <strong>${esc(T("influencesLabel"))}</strong> ${esc(influences)}
@@ -1946,7 +2430,7 @@
       activeMajor = null;
       qi = 0;
       returnToSummary = false;
-      if (accountState !== "signed") { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
+      if (accountState === "guest") { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
       go("questions");
       draw();
     });

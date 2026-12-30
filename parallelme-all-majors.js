@@ -1125,13 +1125,13 @@
         city: { he: "חיפה", ar: "حيفا", en: "Haifa" },
         program: { he: "הנדסת חשמל ומחשבים (B.Sc.)", ar: "هندسة الكهرباء والحاسوب (B.Sc.)", en: "B.Sc. Electrical & Computer Engineering" },
         duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
-        admission: { he: "סכם טכניון ~89+, מתמטיקה ופיזיקה 5 יח״ל.", ar: "سخم تخنيون ~89+، رياضيات وفيزياء 5 وحدات.", en: "Technion composite ~89+, 5u math & physics." },
-        psychoBagrut: { he: "סכם טכניון ~89+", ar: "سخم ~89+", en: "Composite ~89+" },
-        languageReq: { he: "אנגלית ויע״ל.", ar: "إنجليزية وיעيل.", en: "English & YAEL." },
+        admission: { he: "בדקו את דרישות המתמטיקה והפיזיקה במסלול הנדסת חשמל באתר המוסד.", ar: "تحقّق من متطلبات الرياضيات والفيزياء لهندسة الكهرباء بموقع الجامعة.", en: "Check the university’s math and physics requirements for electrical engineering." },
+        psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
+        languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
         tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
         scholarships: { he: "מלגות הצטיינות וסיוע.", ar: "منح تفوق ومساعدة.", en: "Merit & need grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
-        url: "https://ece.technion.ac.il/"
+        url: "https://admissions.technion.ac.il/"
       },
       {
         id: "bgu_ee", region: "south", type: "university", funded: true,
@@ -1139,13 +1139,13 @@
         city: { he: "באר שבע", ar: "بئر السبع", en: "Beer Sheva" },
         program: { he: "הנדסת חשמל ומחשבים (B.Sc.)", ar: "هندسة الكهرباء والحاسوب (B.Sc.)", en: "B.Sc. Electrical & Computer Engineering" },
         duration: { he: "4 שנים", ar: "4 سنوات", en: "4 years" },
-        admission: { he: "סכם הנדסה כמותי גבוה + פיזיקה 5 יח״ל (או סיווג).", ar: "سخم هندسي كمي عالٍ + فيزياء 5 وحدات.", en: "High quantitative score + 5u physics." },
-        psychoBagrut: { he: "סכם הנדסה ~530+ (בסולם אב״ג)", ar: "سخم هندسة حسب بن غوريون", en: "BGU engineering cutoff" },
-        languageReq: { he: "אנגלית ויע״ל.", ar: "إنجليزية وיעيل.", en: "English & YAEL." },
+        admission: { he: "בדקו את דרישות המתמטיקה והפיזיקה במסלול הנדסת חשמל באתר המוסד.", ar: "تحقّق من متطلبات الرياضيات والفيزياء لهندسة الكهرباء بموقع الجامعة.", en: "Check the university’s math and physics requirements for electrical engineering." },
+        psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
+        languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
         tuition: { he: "מתוקצב — ~12,203 ₪/שנה.", ar: "مموّل — ~12,203 ₪/سنة.", en: "Publicly funded ~₪12,203/yr." },
         scholarships: { he: "מלגות נגב וסיוע.", ar: "منح النقب ومساعدة.", en: "Negev & need grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
-        url: "https://in.bgu.ac.il/"
+        url: "https://www.bgu.ac.il/welcome/ba/calculator/"
       }
     ],
     medicine: [
@@ -1155,9 +1155,9 @@
         city: { he: "ירושלים", ar: "القدس", en: "Jerusalem" },
         program: { he: "רפואה (M.D. — מסלול 6 שנתי)", ar: "الطب البشري (M.D. — 6 سنوات)", en: "M.D. Medicine (6-year)" },
         duration: { he: "6 שנים + שנת סטאז׳", ar: "6 سنوات + سنة ستاج", en: "6 years + internship" },
-        admission: { he: "בגרות ופסיכומטרי גבוהים מאוד (לרוב 720+) + מרק״ם.", ar: "بجروت وبسيخومتري مرتفعان جدًا (عادةً 720+) + ميركم.", en: "Very high Bagrut & Psychometric (720+) + MIRKAM." },
-        psychoBagrut: { he: "פסיכומטרי ~720+ ומרק״ם", ar: "بسيخومتري ~720+ وميركم", en: "Psychometric ~720+ & MIRKAM" },
-        languageReq: { he: "עברית (יע״ל גבוה) ואנגלית.", ar: "عبرية (يعيل مرتفع) وإنجليزية.", en: "High Hebrew YAEL & English." },
+        admission: { he: "בדקו את שלבי המיון לרפואה ואת מועדי ההרשמה באתר הפקולטה.", ar: "تحقّق من مراحل الفرز للطب ومواعيد التسجيل لدى الكلية.", en: "Check medical selection stages and deadlines with the faculty." },
+        psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
+        languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
         tuition: { he: "מתוקצב — ~12,203 ₪/שנה בשנים הקדם-קליניות (תעריף תואר שני/גבוה בשנים הקליניות).", ar: "مموّل — ~12,203 ₪/سنة في السنوات الأولى.", en: "Publicly funded (~₪12,203/yr pre-clinical)." },
         scholarships: { he: "מלגות מצוינות וסיוע.", ar: "منح تفوّق ومساعدة.", en: "Merit & need grants." },
         dorms: { he: "מעונות עין כרם.", ar: "سكن عين كارم.", en: "Ein Kerem dorms." },
@@ -1169,9 +1169,9 @@
         city: { he: "תל אביב-יافו", ar: "تل أبيب-يافا", en: "Tel Aviv" },
         program: { he: "רפואה (M.D.)", ar: "الطب البشري (M.D.)", en: "M.D. Medicine" },
         duration: { he: "6 שנים + שנת סטאז׳", ar: "6 سنوات + سنة ستاج", en: "6 years + internship" },
-        admission: { he: "סכם רפואה גבוה מאוד + מבחן מו״ר.", ar: "سخم طب مرتفع جدًا + اختبار مور.", en: "Top medical composite + MOR assessment." },
-        psychoBagrut: { he: "פסיכומטרי ~725+ ומו״ר", ar: "بسيخومتري ~725+ ومور", en: "Psychometric ~725+ & MOR" },
-        languageReq: { he: "עברית ואנגלית ברמה גבוהה.", ar: "عبرية وإنجليزية بمستوى عالٍ.", en: "High Hebrew & English." },
+        admission: { he: "בדקו את שלבי המיון לרפואה ואת מועדי ההרשמה באתר הפקולטה.", ar: "تحقّق من مراحل الفرز للطب ومواعيد التسجيل لدى الكلية.", en: "Check medical selection stages and deadlines with the faculty." },
+        psychoBagrut: { he: "הספים משתנים לפי שנה ומסלול. בדקו במחשבון הקבלה הרשמי.", ar: "تختلف الشروط حسب السنة والمسار. راجع حاسبة القبول الرسمية.", en: "Thresholds vary by year and route. Use the official admissions calculator." },
+        languageReq: { he: "בדקו דרישות עברית ואנגלית באתר המוסד.", ar: "راجع شروط العبرية والإنجليزية في موقع الجامعة.", en: "Check the institution’s Hebrew and English requirements." },
         tuition: { he: "מתוקצב — בסיס אוניברסיטאי.", ar: "مموّل — قسط جامعي أساسي.", en: "Publicly funded base." },
         scholarships: { he: "מלגות סיוע והצטיינות.", ar: "منح مساعدة وتفوّق.", en: "Need & merit grants." },
         dorms: { he: "יש מעונות.", ar: "يتوفر سكن.", en: "Dorms available." },
@@ -1717,10 +1717,13 @@
   const p = s => `<p>${E(s)}</p>`;
   const ul = items => `<ul>${items.map(v => `<li>${E(v)}</li>`).join("")}</ul>`;
 
+  const guestCosts = {};
   function loadCalcMap() {
+    if (window.pmIsGuest?.()) return guestCosts;
     try { return JSON.parse(localStorage.getItem(CALC_STORAGE_KEY) || "{}"); } catch (_) { return {}; }
   }
   function saveCalcFor(id, vals) {
+    if (window.pmIsGuest?.()) { guestCosts[id] = vals; return; }
     try {
       const all = loadCalcMap();
       all[id] = vals;
