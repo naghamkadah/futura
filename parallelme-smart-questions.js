@@ -1060,12 +1060,14 @@
 
   function stopListening() {
     if (speech) {
-      try { speech.stop(); } catch (_) {}
+      const active = speech;
       speech = null;
+      try { active.abort(); } catch (_) {}
     }
     listening = false;
     const btn = document.getElementById("pm-voice-btn");
     if (btn) {
+      btn.disabled = false;
       btn.setAttribute("aria-pressed", "false");
       btn.textContent = T("micStart");
     }
@@ -1089,92 +1091,103 @@
     status.append(details);
   }
 
+  function dictationHelp(status, reason) {
+    const [focus, tip, network, silent] = {
+      ar:["الانتقال لخانة الإجابة","داخل ChatGPT، اضغط على خانة الإجابة ثم استخدم مايك لوحة المفاتيح على الهاتف أو Win + H على ويندوز. يمكنك أيضًا فتح الموقع في Chrome أو Safari.","تعذّر الاتصال بخدمة التعرّف على الصوت.","لم نلتقط كلامًا. جرّب مرة أخرى."],
+      he:["מעבר לשדה התשובה","בתוך ChatGPT לחצו על שדה התשובה והשתמשו במיקרופון במקלדת הטלפון או ב־Win + H ב-Windows. אפשר גם לפתוח את האתר ב-Chrome או ב-Safari.","לא ניתן להתחבר לשירות זיהוי הדיבור.","לא נקלט דיבור. נסו שוב."],
+      en:["Focus answer field","Inside ChatGPT, tap the answer field and use your phone keyboard’s microphone or Win + H on Windows. You can also open the site in Chrome or Safari.","Could not connect to the speech service.","No speech detected. Try again."]
+    }[language];
+    if (reason === "denied" || reason === "capture") micHelp(status, reason);
+    else status.textContent = reason === "network" ? network : reason === "no-speech" ? silent : T("micUnsupported");
+    const hint = document.createElement("p");
+    hint.textContent = tip;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pm-voice";
+    button.textContent = focus;
+    button.onclick = () => document.getElementById("pm-question-note")?.focus();
+    status.append(hint, button);
+  }
+
   function voiceClick() {
     const status = document.getElementById("pm-voice-status");
+    const area = document.getElementById("pm-question-note");
+    const btn = document.getElementById("pm-voice-btn");
+    if (!status || !area || !btn) return;
     if (listening) {
-      stopListening();
+      // stop() can deliver the final result asynchronously. Keep the session alive until end.
+      const active = speech;
+      if (!active || btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = "…";
+      try { active.stop(); } catch (_) { active.onend(); }
+      setTimeout(() => { if (speech === active) active.onend(); }, 3000);
       return;
     }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      if (status) status.textContent = T("micUnsupported");
-      return;
-    }
-    const langCandidates = language === "he"
-      ? ["he-IL", "he", "en-US"]
-      : language === "en"
-        ? ["en-US", "en-GB"]
-        : ["ar-IL", "ar-SA", "ar", "en-US"];
-
-    const area = document.getElementById("pm-question-note");
-    const baseText = area ? area.value.trim() : "";
-
-    function startWithLang(idx) {
+    if (!SR) return dictationHelp(status, "unsupported");
+    const languages = {he:["he-IL","he"], ar:["ar-IL","ar-SA","ar"], en:["en-US","en-GB"]}[language];
+    const base = area.value;
+    let last = base;
+    function start(idx) {
       let rec;
       try { rec = new SR(); } catch (_) {
-        if (status) status.textContent = T("micUnsupported");
-        return;
+        stopListening();
+        return dictationHelp(status, "unsupported");
       }
       speech = rec;
-      rec.lang = langCandidates[idx] || "en-US";
+      rec.lang = languages[idx];
       rec.continuous = false;
       rec.interimResults = true;
       rec.maxAlternatives = 1;
-      let finalChunk = "";
-
-      rec.onresult = (event) => {
-        if (speech !== rec || accountState === "loading" || accountState === "loadError") return;
-        let interim = "";
-        let finalized = "";
-        for (let i = 0; i < event.results.length; i++) {
-          const res = event.results[i];
-          const txt = String(res?.[0]?.transcript || "").trim();
-          if (!txt) continue;
-          if (res.isFinal) finalized += (finalized ? " " : "") + txt;
-          else interim += (interim ? " " : "") + txt;
-        }
-        if (finalized) finalChunk = finalized;
-        const curArea = document.getElementById("pm-question-note");
-        if (curArea && finalChunk) {
-          curArea.value = [baseText, finalChunk].filter(Boolean).join(" ");
-          syncCurrentInputs();
-          showSaveBadge(true);
-        }
-        if (status) {
-          status.textContent = interim ? `🎙️ ${interim}` : (finalChunk ? T("micTranscriptReady") : T("micListening"));
-        }
+      const current = () => speech === rec && area.isConnected;
+      const fail = reason => {
+        if (!current()) return;
+        stopListening();
+        dictationHelp(status, reason);
       };
-      rec.onerror = (event) => {
-        const err = String(event?.error || "");
-        if (err === "language-not-supported" && idx + 1 < langCandidates.length) {
+      rec.onresult = event => {
+        if (!current()) return;
+        // Never overwrite manual edits, or write a late result into the next question.
+        if (area.value !== last) { stopListening(); return; }
+        const parts = Array.from(event.results || []).map(r => r[0]?.transcript?.trim()).filter(Boolean);
+        if (!parts.length) return;
+        last = base + (base && !/\s$/.test(base) ? " " : "") + parts.join(" ");
+        area.value = last;
+        area.dispatchEvent(new Event("input", {bubbles:true}));
+        status.textContent = T("micTranscriptReady");
+      };
+      rec.onerror = event => {
+        if (!current()) return;
+        const err = event.error;
+        if (err === "language-not-supported" && languages[idx+1] && !btn.disabled) {
           speech = null;
-          startWithLang(idx + 1);
+          start(idx+1);
           return;
         }
-        if (status) {
-          if (err === "not-allowed" || err === "service-not-allowed") micHelp(status, "denied");
-          else if (err === "audio-capture") micHelp(status, "capture");
-          else status.textContent = T("micError");
-        }
-        stopListening();
+        if (err === "aborted" && last !== base) return rec.onend();
+        fail(["not-allowed","service-not-allowed"].includes(err) ? "denied" : err === "audio-capture" ? "capture" : err);
       };
-      rec.onend = () => { if (speech === rec) stopListening(); };
-      try {
-        rec.start();
-        listening = true;
-        const btn = document.getElementById("pm-voice-btn");
-        if (btn) {
-          btn.setAttribute("aria-pressed", "true");
-          btn.textContent = T("micListening");
-        }
-        if (status) status.textContent = T("micListening");
-      } catch (_) {
-        micHelp(status, "error");
+      rec.onend = () => {
+        if (!current()) return;
+        speech = null;
         stopListening();
+        if (last === base) dictationHelp(status, "no-speech");
+        else status.textContent = T("micTranscriptReady");
+      };
+      let started = false;
+      rec.onstart = () => { started = true; };
+      listening = true;
+      btn.setAttribute("aria-pressed", "true");
+      btn.textContent = T("micListening");
+      status.textContent = T("micListening");
+      try { rec.start(); } catch (e) {
+        fail(["NotAllowedError","SecurityError"].includes(e.name) ? "denied" : "unsupported");
+        return;
       }
+      setTimeout(() => { if (current() && !started && last === base) fail("network"); }, 12000);
     }
-
-    startWithLang(0);
+    start(0);
   }
 
   function buildExtraInputsForQuestion(extraRoot, qKey) {
